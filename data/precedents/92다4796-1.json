@@ -145,11 +145,9 @@
   }
  ],
  "verified": {
-  "date": "2026-11-28",
+  "date": "2026-11-30",
   "guide": "v3.2",
   "hash": "ad24e68db4ba4398",
-  "open": [
-   "same_rule 66다2173: 원문 없음"
-  ]
+  "open": []
  }
 }

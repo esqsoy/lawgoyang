@@ -225,7 +225,7 @@ def split_n(t):
     """'[1] … [2] …' 또는 '가. … 나. …' 꼴의 글을 {번호: 글}로. 번호가 없으면 {'1': 글}."""
     t = t or ''
     out = collections.OrderedDict()
-    ms = list(re.finditer(r'\[(\d+)\]', t))
+    ms = list(re.finditer(r'[\[［](\d+)[\]］]', t))  # 전각 괄호(［1］)도 받는다(26.11.30)
     if ms:
         for i, m in enumerate(ms):
             out[m.group(1)] = out.get(m.group(1), '') + t[m.end(): ms[i + 1].start() if i + 1 < len(ms) else len(t)]
@@ -849,7 +849,9 @@ def check_card(ctx, c):
         n, hn = same_rule_parts(raw)
         clean = True
         if hn and ctx.srcs.get(n) is not None:
-            nums = list(split_n((ctx.srcs[n].rec.get('headnote') or {}).get('판결요지') or (ctx.srcs[n].rec.get('headnote') or {}).get('판시사항') or ''))
+            hd = ctx.srcs[n].rec.get('headnote') or {}
+            # 판결요지와 판시사항의 번호를 합쳐 본다(26.11.30: 요지 첫 갈래에 '가.'가 빠진 판결, 요지 칸만 덜 잘린 판결이 있다)
+            nums = list(dict.fromkeys(list(split_n(hd.get('판결요지') or '')) + list(split_n(hd.get('판시사항') or ''))))
             if nums and hn not in nums:
                 R(cid, C(f'same_rule[{i}]'), 'same_rule', 'same_rule 요지 번호', CAND, f'{raw}: 그 판결에 요지 [{hn}]가 없다(요지 번호: {", ".join(nums)}). 번호[요지] 꼴의 요지 번호를 다시 본다(지침서 8-3의 3)')
                 clean = False
