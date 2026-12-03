@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>법학고양 · 민법 사례 연습</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#1d3332;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header,main,footer{width:min(92%,800px);margin:auto}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:24px 0 16px;border-bottom:2px solid #254a43}header strong{font-size:22px;letter-spacing:-1px}header svg{width:35px;vertical-align:middle;margin-right:8px}main{padding:24px 0 36px}footer{padding:20px 0 42px;border-top:1px solid #ccd3c9}
+h1,h2{font-family:"AppleMyungjo","Noto Serif KR",serif;letter-spacing:-.045em;line-height:1.4;margin:12px 0 18px}h1{font-size:clamp(29px,5vw,41px)}h2{font-size:25px}p{margin:12px 0 20px;white-space:pre-line}small,footer,figcaption{font-size:14px;color:#526962}a,b{color:#17604f}button,textarea{color:inherit;font:inherit}button,summary,label{cursor:pointer}button{background:#fffef9;border:1px solid #98afa4;padding:9px 16px;border-radius:9px;font-size:16px}button:hover{background:#e3eee4}.primary,button[aria-current=step]{color:white;background:#15594f;border-color:#15594f}.primary:hover{background:#0e4137}
+nav{gap:6px;justify-content:flex-start;margin-bottom:28px}nav button{padding:7px 12px;font-size:15px}button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #c06a31;outline-offset:3px}section{border-top:1px solid #b8c8bf;padding:18px 0;margin-top:22px}details{border-bottom:1px solid #cfd9d0}summary{padding:13px 0;font-weight:650;color:#185c51}details p{margin:0 0 18px}textarea{width:100%;resize:vertical;padding:13px;background:#fffefa;border:1px solid #a8bbb0;border-radius:8px}figure{margin:20px 0;background:#edf1e8;padding:16px;border-radius:14px}figure svg{display:block;width:100%;max-width:620px;margin:auto}figcaption{text-align:center}blockquote{margin:15px 0;padding-left:15px;border-left:3px solid #b4c5b8}article{padding:18px 20px;background:#fffefa;border-radius:10px;margin:14px 0}.ask{border-left:4px solid #b55730;font-weight:bold;background:#fffefa;padding:16px 20px;margin:20px 0}.lead{font-weight:650;font-size:20px;color:#175448}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.quiet{color:#596d61;font-size:15px}.score{display:block;background:#e3efe7;padding:12px 18px;border-radius:8px;font-weight:650}label.check{display:block;padding:14px 0;border-top:1px solid #cdd7ce}input{accent-color:#15594f;width:20px;height:20px;vertical-align:middle;margin-right:8px}label small{display:block;margin:5px 0 0 30px}.end{margin:24px 0 0}.tag{font-size:14px;letter-spacing:.03em;color:#9a4326;font-weight:650} [hidden]{display:none!important}
+@media(max-width:550px){body{font-size:16px}figure{padding:12px 3px}figcaption{padding:0 12px}nav{gap:4px}nav button{font-size:14px;padding:8px 10px}header strong{font-size:19px}article{padding:14px}header{padding-top:14px}}
+</style>
+<header><strong><svg viewBox="0 0 38 38" aria-hidden="true"><path fill="#18584d" d="M3 4l10 6q6-2 12 0l10-6v17c0 17-32 17-32 0Z"/><path fill="none" stroke="#fffcef" stroke-width="2" d="M11 17v4m16-4v4m-11 2q3 4 6 0"/></svg>법학고양</strong><small>민법　/　사례 연습</small></header>
+<main><nav aria-label="사례 선택"></nav><div id="page"></div></main>
+<footer>창작 사례 · 판결 원문은 국가법령정보센터에서 열려. 답안과 자기 채점은 이 창에서만 유지돼. 새로고침하거나 창을 닫으면 사라져.</footer>
+<script>
+const {cases,law,version}=@@DATA@@;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fold=(name,body)=>'<details><summary>'+esc(name)+'</summary>'+body+'</details>';
+const stages=['공방','공유 창고','빵집','새 창고','종합 연습'];
+const states=cases.map(()=>({memo:'',solving:false,reveal:false,marks:[false,false,false]}));
+const captions=['설정 때는 외관을, 대금을 다 낼 때는 독립된 건물인지 살펴봐.','땅은 갑 혼자 소유했지만, 창고는 처음부터 두 사람의 것이었어.','첫 경매는 땅, 두 번째 경매는 건물을 따라가 봐.','붉은 선은 은행이 담보로 잡은 재산이야. 새 창고에는 저당권이 없어.'];
+const diagrams=[
+ [['3월 2일','골조와 벽면','갑의 토지','설정등기'],['10월 8일','갑의 공방','을의 토지','대금 완납']],
+ [['저당권 설정','갑 + 을','갑 단독','토지에만 설정'],['경매 뒤','갑 + 을','병 단독','토지 소유자 변경']],
+ [['설정 때','갑의 빵집','갑의 땅','토지 담보'],['첫 경매','갑의 빵집','을의 땅','땅 매각'],['둘째 경매','병의 빵집','을의 땅','건물 매각']],
+ [['공동저당','옛 창고','갑의 토지','건물과 땅'],['철거 후 신축','새 창고','갑의 토지','땅만 담보']]];
+function figure(i){
+ const scenes=diagrams[i],w=170*scenes.length;
+ const text=(y,t,size=16)=>'<text x="76" y="'+y+'" text-anchor="middle" font-weight="600" font-size="'+(i===2?size+4:size)+'" fill="#173f39">'+t+'</text>';
+ let drawing='';
+ scenes.forEach(([when,house,land,event],j)=>{
+ const frame=i===0&&j===0,bakery=i===2;
+ drawing+='<g transform="translate('+(j*170+8)+' 0)">'+text(21,when,17);
+ drawing+='<rect x="19" y="62" width="114" height="56" rx="2" fill="'+(frame?'none':i===3&&j?'#f5d6a5':'#fffdf6')+'" stroke="#376258" stroke-width="2"/>';
+ if(!frame)drawing+='<path d="M12 63 L76 33 L140 63Z" fill="'+(bakery?'#c47748':'#507d70')+'"/>';
+ else drawing+='<path d="M19 62V42M133 62V42M19 49H133" stroke="#597e73" stroke-width="3"/>';
+ drawing+=text(96,house,16)+'<rect x="5" y="119" width="142" height="37" rx="4" fill="#c7decc"/>'+text(143,land)+text(188,event,15);
+ if(i===3)drawing+='<rect x="2" y="'+(j?116:30)+'" width="148" height="'+(j?43:129)+'" rx="7" fill="none" stroke="#b54125" stroke-dasharray="6 3" stroke-width="2.6"/>';
+ if(j<scenes.length-1)drawing+='<path d="M147 86h26m-8-7 8 7-8 7" stroke="#92502f" fill="none" stroke-width="2.5"/>';
+ drawing+='</g>';
+ });
+ return '<figure><svg role="img" aria-label="'+esc(scenes.map(x=>x.join(', ')).join(' → '))+'" viewBox="0 0 '+w+' 202">'+drawing+'</svg><figcaption>'+captions[i]+'</figcaption></figure>';
+}
+function refs(c){
+ const sources=c.sources||cases[0].sources.concat(cases[1].sources.slice(0,1));
+ return fold('조문과 판결 원문','<p><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=900141458" target="_blank" rel="noopener">민법 제366조 · 법정지상권 ↗</a><br><small>'+esc(version)+'</small></p><blockquote>'+esc(law)+'</blockquote>'+sources.map(r=>'<p><a target="_blank" rel="noopener" href="'+esc(r.url)+'">'+esc(r.id)+' ↗</a></p><blockquote>'+esc(r.quote)+'</blockquote>').join(''));
+}
+function review(c){
+ return '<section><h2>어떻게 판단할까?</h2><p class="lead">'+esc(c.short)+'</p><b>결정적 사실</b><p>'+esc(c.clue)+'</p><p>'+esc(c.explain)+'</p>'+fold('시험장 답안','<p>'+esc(c.answer)+'</p>')+refs(c)+'</section><section><h2>입장을 바꿔 읽기</h2>'+c.roles.map(x=>fold(x.name,'<p>'+esc(x.text)+'</p>')).join('')+'</section><section><h2>사실이 달라지면?</h2><small>각 변형은 처음 사건에서 출발해. 결론부터 떠올린 다음 해설을 펼쳐 봐.</small>'+c.variants.map((v,n)=>'<article><b>변형 '+(n+1)+'</b><p>'+esc(v.change)+'</p><strong>'+esc(v.question)+'</strong>'+fold('내 결론과 대조하기','<p>'+esc(v.answer)+'</p>')+'</article>').join('')+'</section>';
+}
+function grade(c,state){
+ return '<section><h2>예시 답안</h2><p>'+esc(c.answer)+'</p>'+refs(c)+'</section><section><h2>내 답안 채점하기</h2><p>내가 직접 쓴 답안에 들어간 내용만 체크해 봐. 항목마다 1점이야.</p>'+c.criteria.map((k,j)=>'<label class="check"><input type="checkbox" '+(state.marks[j]?'checked':'')+'>'+esc(k.label)+'<small>'+esc(k.why)+'</small></label>').join('')+'<output class="score" id="score" aria-live="polite"></output><div class="actions" id="retry"></div></section>';
+}
+function show(i,focus=true){
+ const c=cases[i],s=states[i],last=i===4;
+ document.querySelector('nav').innerHTML=stages.map((t,k)=>'<button '+(k===i?'aria-current="step"':'')+'>'+t+'</button>').join('');
+ document.querySelectorAll('nav button').forEach((b,j)=>b.onclick=()=>show(j));
+ $('page').innerHTML='<div class="tag">'+(last?'종합 연습　·　자기 채점 3점':'창작 사례　0'+(i+1)+' / 04')+'</div><h1 tabindex="-1">'+esc(c.title)+'</h1>'+
+ (i===0?fold('처음 읽는다면 · 법정지상권이란?','<p>땅과 건물은 각각 주인이 다를 수 있어. 건물을 남겨 두려면 그 땅을 쓸 근거가 필요해. 일정한 요건에서 법이 건물 소유자에게 그 권리를 인정하는 경우가 있어. 여기서는 저당권 실행으로 생기는 민법 제366조의 법정지상권을 살펴봐.</p><p>저당권은 돈을 갚지 않을 때 담보물을 경매에 부쳐 우선변제를 받을 수 있는 권리야. 지료는 땅을 쓰는 대가야. 법정지상권이 생겨도 땅을 무료로 쓸 수 있다는 뜻은 아니야.</p>'):'')+
+ '<p>'+esc(c.story)+'</p>'+(last?'':figure(i))+'<div class="ask">'+esc(c.question)+'</div><div class="actions"><button class="primary" id="write">먼저 풀기</button><button id="read">'+(last?'예시 답안과 채점 기준 보기':'해설부터 읽기')+'</button></div>'+
+ '<div id="draft" hidden><label for="memo">내 답안</label><textarea rows="5" id="memo" placeholder="결론과 근거가 되는 사실을 함께 적어 봐."></textarea><div class="line"><small>다른 사례를 읽고 돌아와도 이 창에서는 답안이 남아.</small><button class="primary" id="check">답안 대조하기</button></div></div>'+
+ '<div id="solution" hidden tabindex="-1">'+(last?grade(c,s):review(c))+'<div class="line end"><button id="hide">해설 가리고 다시 풀기</button><button class="primary" id="next">'+(last?'처음으로':i===3?'종합 연습으로':'다음 사례로')+' →</button></div></div>';
+ $('memo').value=s.memo;$('memo').oninput=e=>s.memo=e.target.value;
+ $('draft').hidden=!s.solving;$('solution').hidden=!s.reveal;
+ $('write').onclick=()=>{s.solving=true;$('draft').hidden=false;s.reveal=false;$('solution').hidden=true;$('memo').focus()};
+ $('read').onclick=$('check').onclick=()=>{s.reveal=true;$('solution').hidden=false;$('solution').focus();$('solution').scrollIntoView({block:'start'})};
+ $('hide').onclick=()=>{s.reveal=false;s.solving=true;show(i)};
+ $('next').onclick=()=>show((i+1)%5);
+ if(last){
+  function score(){
+   const n=s.marks.filter(Boolean).length;
+   $('score').textContent='자가 채점　'+n+' / 3점　'+(n===3?'두 시점과 권리의 범위를 모두 짚었어.':'놓친 부분은 아래 사례에서 다시 확인해 봐.');
+   $('retry').replaceChildren();
+   for(const idx of new Set([0,0,1].filter((v,j)=>!s.marks[j]))){
+    const b=document.createElement('button');b.textContent=stages[idx]+' 다시 읽기';b.onclick=()=>show(idx);$('retry').append(b)
+   }
+  }
+  document.querySelectorAll('.check input').forEach((b,j)=>b.onchange=()=>{s.marks[j]=b.checked;score()});score();
+ }
+ if(focus){document.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+show(location.hash==='#practice'?4:0,false);
+</script></html>
