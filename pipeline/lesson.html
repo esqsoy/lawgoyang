@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>법학고양 · 민법 사례 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#222f2e;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{width:min(720px,90%);margin:auto;padding:32px 0 80px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:2px solid;padding-bottom:12px;margin-bottom:42px}header strong{font-size:21px;letter-spacing:-1px}svg{width:32px;vertical-align:middle;margin-right:8px}small,footer{color:#586865;font-size:14px}b,a{color:#146454}h1,h2{font-family:"AppleMyungjo","Noto Serif KR",serif;letter-spacing:-.045em;line-height:1.42}h1{font-size:clamp(28px,5vw,40px);margin:12px 0 22px}h2{font-size:25px;margin:0 0 15px}p{white-space:pre-line;margin:12px 0 18px}section{border-top:1px solid #bcc9bf;padding:30px 0;margin-top:30px}button,textarea{font:inherit;color:inherit}button{background:#fffcf6;border:1px solid #99afa4;border-radius:9px;padding:9px 17px;cursor:pointer;font-size:16px}button:hover,button[aria-pressed=true]{background:#d9ebe3}.main{background:#125747;color:white;border-color:#125747}.main:hover{background:#084334}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.question,article{padding:20px 22px;background:#fffdf8;border-radius:12px;margin:18px 0}.question{border-left:4px solid #bb613b;font-weight:650}summary{cursor:pointer;font-weight:650;padding:12px 0;color:#155b4e}details{border-bottom:1px solid #d4dbd3}textarea{width:100%;border:1px solid #9db2a7;border-radius:9px;background:white;padding:15px;margin:10px 0;resize:vertical}blockquote{margin:18px 0;padding-left:18px;border-left:3px solid #becfc5;font-size:16px}footer{margin:12px 0}.lead{font-size:20px;font-weight:650;color:#14584b}.hint{padding:14px;background:#f8e9ca;border-radius:8px}.hint:empty{display:none}[hidden]{display:none}button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #be602f;outline-offset:3px}
+</style>
+<main>
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#175c4f" d="M3 4l10 6q5-2 10 0L33 4v17c0 16-30 16-30 0Z"/><path stroke="#f8f6ef" stroke-width="2" fill="none" d="M10 17v4m16-4v4m-11 2q3 4 6 0"/></svg>법학고양</strong><small>민법 사례집　/　01</small></header>
+<b>창작 사례　·　기초에서 응용까지</b><h1>@@title@@</h1>
+<p>@@story@@</p><div class="question">@@question@@</div>
+<div class="actions"><button class="main" id="solve">먼저 풀기</button><button id="read">해설부터 읽기</button></div>
+<div id="draft" hidden><label for="memo">누가, 어떤 근거로, 무엇을 주장할 수 있을까?</label><textarea id="memo" rows="5" placeholder="결론과 이유를 적어 봐."></textarea>
+<div class="row"><small>답안은 이 화면에만 남아. 새로고침하면 사라져.</small><button class="main" id="compare">답안 대조하기</button></div></div>
+<div id="reveal" hidden>
+<section><h2 tabindex="-1" id="result">한 줄 결론</h2><p class="lead">@@short@@</p>
+<b>결론을 가르는 사실</b><p>@@clue@@</p><p>@@explain@@</p>
+<details id="exam"><summary>시험장 답안</summary><p>@@answer@@</p></details>
+<details id="refs"><summary>판결 원문과 출처</summary>@@sources@@</details></section>
+<section id="roles"><h2>입장을 바꿔 읽기</h2>@@roles@@</section>
+<section id="variants"><h2>사실이 달라지면?</h2><small>각 변형은 처음 사건에서 출발해. 바뀐 사실만 반영해 봐.</small>@@variants@@</section>
+<section><h2>어디에서 막혔어?</h2><div class="actions" id="tips"><button>쟁점 찾기</button><button>법리 기억</button><button>사실 적용</button><button>답안 쓰기</button></div>
+<p class="hint" id="tip" aria-live="polite"></p><button id="again">해설 가리고 다시 풀기</button></section>
+</div></main>
+<script>
+const el=id=>document.getElementById(id);
+function solve(){el('draft').hidden=false;el('memo').focus()}
+function reveal(){el('reveal').hidden=false;el('result').focus();el('result').scrollIntoView({block:'center'})}
+el('solve').onclick=solve;el('read').onclick=el('compare').onclick=reveal;
+const feedback=['당사자별로 누가 이익을 얻고 잃는지 표시하고, 각자 주장할 수 있는 내용을 다시 적어 봐.','판결 원문을 읽고 창을 접은 다음, 법리가 적용되는 조건과 그 효과를 한 문장으로 말해 봐.','두 변형에서 바뀐 사실만 표로 적어 봐. 그 사실이 결론을 바꾸는 이유까지 설명해 봐.','시험장 답안을 접고 결론, 법리, 이 사건의 사실, 최종 판단 순서로 네 문장을 써 봐.'];
+const tips=[...el('tips').children];tips.forEach((b,i)=>b.onclick=()=>{tips.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));el('tip').textContent=feedback[i]});
+el('again').onclick=()=>{document.querySelectorAll('details').forEach(d=>d.open=false);el('reveal').hidden=true;el('draft').hidden=true;el('solve').focus();window.scrollTo(0,0)};
+</script></html>
