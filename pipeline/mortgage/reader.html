@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>법학고양 · 저당권과 가등기담보</title>
+<style>
+:root{--ink:#203633;--pine:#145b4f;--mute:#556b64;--paper:#fbfaf5;--line:#cbd6cd;--terra:#a14b2d}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:17px/1.86 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:var(--paper);word-break:keep-all;overflow-wrap:anywhere}
+header,.wrap{max-width:1150px;width:92%;margin:auto}header,.row,.foot,.navline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:23px 0 17px;border-bottom:2px solid var(--ink)}header strong{font-size:22px;letter-spacing:-1px}header svg{width:34px;vertical-align:middle;margin-right:9px}header span,small,.muted{color:var(--mute);font-size:14px}.wrap{display:grid;grid-template-columns:248px minmax(0,1fr);gap:clamp(22px,5vw,76px);padding:32px 0 66px}aside{position:sticky;top:10px;align-self:start;max-height:94vh;overflow:auto;padding:0 8px 12px 0;scrollbar-width:thin}main{max-width:755px;min-width:0}h1,h2,h3{font-family:"AppleMyungjo","Noto Serif KR",serif;letter-spacing:-.045em;line-height:1.42;margin:12px 0 19px}h1{font-size:clamp(28px,3.3vw,40px)}h2{font-size:25px}h3{font-size:20px}p{margin:10px 0 21px;white-space:pre-line}button,textarea,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid #9db1a8;border-radius:9px;background:#fffefa;font-size:15px;padding:9px 15px}button:hover{background:#e4ede7}.main{background:var(--pine);color:white;border-color:var(--pine)}.main:hover{background:#103d36}a,b{color:var(--pine)}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c6703e;outline-offset:3px}
+aside button{font-size:15px;border:0;text-align:left;border-radius:7px;width:100%;background:none;padding:7px 10px;line-height:1.5}aside button[aria-current=page]{background:#dceae0;color:#10483d;font-weight:700}aside summary{font-size:16px}summary{cursor:pointer;font-weight:650;padding:12px 0;color:#165f52}details{border-bottom:1px solid var(--line);padding-bottom:3px}details p{margin:2px 0 16px}section{margin:30px 0 0;border-top:1px solid var(--line);padding-top:17px}.kicker{color:var(--terra);font-size:14px;font-weight:700;letter-spacing:.035em}.ask{border-left:4px solid #b65735;font-weight:650;padding:15px 20px;background:#fffefa;margin:17px 0}figure,.box{padding:18px 22px;background:#ebf1e8;border-radius:14px;margin:22px 0}figure svg{display:block;max-width:100%;margin:auto}figcaption{font-size:15px;margin:12px 0 0;color:#344e46}textarea{width:100%;border:1px solid #9db1a8;border-radius:9px;padding:14px;background:#fffefa;resize:vertical}.foot{margin:35px 0 19px;border-top:1px solid var(--line);padding-top:23px}.note{color:#834225;font-weight:bold}article{margin:14px 0;padding:17px 21px;background:#fffefa;border:1px solid #e2e6dd;border-radius:12px}article p:last-child,.box p:last-child{margin-bottom:0}label{display:block;cursor:pointer}input{accent-color:var(--pine)}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px}.check{margin-bottom:12px}.bars{display:flex;border-radius:7px;overflow:hidden;height:16px;background:#cfd6ce;margin:6px 0 14px}.bars i{background:var(--pine)}.bars em{background:#bd6138}.calc label{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.calc input{max-width:100%;width:52%}.calc output{display:block;margin-top:16px}#choose{display:none}iframe{display:block;width:100%;height:80vh;min-height:520px;border:1px solid var(--line);border-radius:12px;background:#faf8f1}progress{width:100%;height:8px;accent-color:var(--pine)}.refs a{display:block;margin:8px 0}.law{font-size:16px}.law p{margin:7px 0}.indent{padding-left:17px}.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.toc button{text-align:left}h1:focus{outline:none}.wide{display:block}.lineage{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.step{flex:1;min-width:110px;padding:10px;background:#fffefa;border-radius:8px}.step small{display:block}.step b{font-size:16px}.unseen{display:none}
+@media(max-width:820px){.wrap{display:block;padding-top:14px}aside{display:none}main{margin:auto}#choose{display:block;width:100%;margin-bottom:21px;min-width:0;max-width:100%}header{padding:15px 0 12px}header strong{font-size:19px}body{font-size:16px}figure,.box,article{padding:14px}header span{font-size:13px}.foot button{padding:8px 10px}.step{min-width:122px}.calc input{width:42%}}
+@media print{aside,header,#choose,textarea,.foot,button,.muted{display:none}.wrap{display:block;width:100%}body{background:white;font-size:12pt}article,figure{break-inside:avoid}}
+</style></head>
+<body><header><strong><svg viewBox="0 0 38 38" aria-hidden="true"><path fill="#18584d" d="M3 4l10 6q6-2 12 0l10-6v17c0 17-32 17-32 0Z"/><path fill="none" stroke="#fffcef" stroke-width="2" d="M11 17v4m16-4v4m-11 2q3 4 6 0"/></svg>법학고양</strong><span>민법　/　저당권과 가등기담보</span></header>
+<div class="wrap"><aside aria-label="목차"></aside><main><select id="choose" aria-label="목차에서 이동"></select><div id="content"></div><div id="land" hidden><h1 tabindex="-1">땅과 건물의 주인이 갈릴 때</h1><p>아래 사례집에서 공방부터 새 창고까지 순서대로 읽어 보자. 마지막에는 두 쟁점이 함께 나오는 냉동창고 사례를 풀 수 있다.</p><iframe title="법정지상권 사례집"></iframe></div><div class="foot"></div><small>작성한 답안과 진도는 이 창에서만 유지돼. 새로고침하거나 창을 닫으면 사라져. 조문은 교재 작성 시점의 자료이며 출처 링크는 인터넷 연결이 필요해.</small></main></div>
+<script>
+const {groups,laws,exam,land}=@@BOOK@@;
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fold=(title,body,cls='')=>'<details class="'+cls+'"><summary>'+esc(title)+'</summary>'+body+'</details>';
+const para=x=>'<p>'+esc(x)+'</p>';
+const parts=['설정과 효력','경매와 권리 행사','공동저당과 배당','가등기담보','종합 연습'];
+const pages=[{title:'읽는 순서',part:-1}];
+groups.forEach((g,part)=>g.forEach((c,j)=>{
+ pages.push({...c,part,j});
+ if(part===1&&c.articles.includes(365)&&!pages.some(x=>x.land))pages.push({title:'법정지상권 사례집',part,land:true});
+}));
+exam.forEach((c,j)=>pages.push({...c,j,part:4}));
+pages.push({title:'조문 찾아보기',part:5});
+const states=pages.map(()=>({answer:'',read:false,marks:[false,false,false],open:[]}));
+let current=0;
+const byArticle=(a,special=false)=>pages.findIndex(c=>c.articles&&(c.part===3)===special&&c.articles.includes(a));
+function lawText(num,n){
+ const d=laws[num],a=d.articles[n];
+ const clauses=(items=[])=>items.map(x=>'<div class="indent">'+esc(x.no)+'. '+esc(x.text)+clauses(x.mok)+clauses(x.sub)+'</div>').join('');
+ return fold(d.law+' 제'+n+'조 · '+a.title,'<small>'+esc(d.header)+'</small>'+a.paras.map(p=>'<p>'+(p.no?String.fromCharCode(9311+p.no)+' ':'')+esc(p.text)+'</p>'+clauses(p.ho)).join('')+'<a target="_blank" rel="noopener" href="https://www.law.go.kr/법령/'+encodeURIComponent(d.law)+'/제'+n+'조">국가법령정보센터에서 확인 ↗</a>','law');
+}
+function menu(){
+ const done=states.filter(x=>x.read).length;
+ let sidebar='<button data-go="0">처음으로</button><small>학습 완료　'+done+' / '+(pages.length-2)+'</small><progress max="'+(pages.length-2)+'" value="'+done+'"></progress>';
+ let options='<option value="0">읽는 순서</option>';
+ parts.forEach((name,k)=>{
+ const label='0'+(k+1)+'　'+name;
+ sidebar+='<details '+(pages[current].part===k?'open':'')+'><summary>'+label+'</summary>';
+ options+='<optgroup label="'+label+'">';
+ pages.forEach((p,i)=>{if(p.part!==k)return;
+ sidebar+='<button data-go="'+i+'" '+(i===current?'aria-current="page"':'')+'>'+(states[i].read?'✓ ':'')+esc(p.title)+'</button>';
+ options+='<option value="'+i+'">'+esc(p.title)+'</option>';
+ });
+ sidebar+='</details>';options+='</optgroup>';
+ });
+ document.querySelector('aside').innerHTML=sidebar+'<button data-go="'+(pages.length-1)+'">조문 찾아보기</button>';
+ $('choose').innerHTML=options+'<option value="'+(pages.length-1)+'">조문 찾아보기</option>';$('choose').value=current;
+}
+function steps(label,items,caption){
+ return '<figure><b>'+esc(label)+'</b><div class="lineage">'+items.map((a,i)=>'<div class="step"><small>0'+(i+1)+'　'+esc(a[0])+'</small><b>'+esc(a[1])+'</b></div>').join('')+'</div><figcaption>'+esc(caption)+'</figcaption></figure>';
+}
+function owners(){
+ return '<figure><svg viewBox="0 0 340 186" width="520" role="img" aria-label="갑이 은행에서 돈을 빌리고, 을은 자기 부동산을 담보로 제공한다. 갑은 채무자이고 을은 물상보증인이다.">'+
+ '<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#18584d"/></marker></defs><g fill="#fffefa" stroke="#83a69b"><rect x="9" y="8" width="119" height="54" rx="10"/><rect x="9" y="124" width="119" height="54" rx="10"/><rect x="234" y="64" width="99" height="59" rx="10"/></g>'+
+ '<g fill="#1b4740" font-size="15" text-anchor="middle"><text x="68" y="31">갑 · 채무자</text><text x="68" y="49" font-size="12">대출금을 갚는다</text><text x="68" y="147">을 · 물상보증인</text><text x="68" y="165" font-size="12">땅을 담보로 제공</text><text x="284" y="90">은행</text><text x="284" y="109" font-size="12">채권자</text><text x="181" y="34" font-size="13">대출금</text><text x="185" y="165" font-size="13">저당권 설정</text></g>'+
+ '<path d="M131 150L234 116" fill="none" stroke="#18584d" stroke-width="1.9" marker-end="url(#arr)"/><path d="M238 74L133 37" stroke="#18584d" stroke-width="1.9" marker-end="url(#arr)"/></svg><figcaption>은행에서 돈을 받은 사람과 담보를 내놓은 사람이 다르다. 을은 별도로 보증하거나 채무를 인수하지 않았다고 가정한다.</figcaption></figure>';
+}
+function diagram(c){
+ if(!c.j&&c.part===0)return owners();
+ if(c.part===3&&c.articles.includes(3))return steps('통지를 보낸 날과 받은 날을 구별한다',[['변제기 경과','실행 통지'],['통지 도달','2개월의 출발점'],['청산기간 경과','등기 상태와 청산금 확인']],'소유권이전등기를 이미 마친 경우와 담보가등기만 한 경우에는 다음 절차가 다르다.');
+ if(c.part===2&&c.j===2)return steps('물상보증인의 땅이 먼저 팔린 경우',[['매각대금','은행이 변제받음'],['구상권','병이 갑에게 청구'],['변제자대위','갑의 땅에 선순위권 행사']],'병이 은행을 대위하는 범위는 갑에게 구상할 수 있는 금액으로 제한된다.');
+ if(c.part===2&&c.j===1)return '<figure class="calc"><b>배당 순서를 바꿔 보기</b><p>갑의 두 땅에 배당할 돈이 각각 6억 원과 4억 원 있다. 은행은 두 땅에 1순위, 을은 동쪽에만 2순위다. 다른 권리자와 비용은 없다.</p><label>은행 채권 <span id="senior"></span><input aria-label="은행 채권 억 원" id="sen" type="range" min="1" max="6" value="5"></label><label>을의 채권 <span id="junior"></span><input aria-label="을의 채권 억 원" id="jun" type="range" min="1" max="6" value="4"></label><output id="result" aria-live="polite"></output><small>초록은 은행, 주황은 을, 회색은 갑의 잉여금이다. 금액 단위는 억 원이다.</small></figure>';
+ return '';
+}
+function calc(){
+ const a=+$('sen').value,b=+$('jun').value;
+ const fmt=n=>String(+n.toFixed(2));
+ $('senior').textContent=a+'억 원';$('junior').textContent=b+'억 원';
+ function line(name,total,bank,junior){
+  return '<div>'+name+'　은행 '+fmt(bank)+' · 을 '+fmt(junior)+' · 갑 '+fmt(total-bank-junior)+'</div><div class="bars"><i style="width:'+bank*100/total+'%"></i><em style="width:'+junior*100/total+'%"></em></div>';
+ }
+ const first=Math.min(b,6-a),sub=Math.min(b-first,a*.4);
+ $('result').innerHTML='<b>동시에 나누면</b>'+line('동쪽',6,.6*a,Math.min(b,6-.6*a))+line('서쪽',4,.4*a,0)+'<b>동쪽부터 나누면</b>'+line('동쪽',6,a,first)+line('서쪽',4,0,sub)+'<p>을의 미회수액 '+fmt(b-first)+'억 원과 서쪽 분담액 '+fmt(.4*a)+'억 원 중 작은 금액인 '+fmt(sub)+'억 원까지 대위한다. 을은 합계 '+fmt(first+sub)+'억 원을 받는다.</p>';
+}
+function intro(){
+ return '<div class="kicker">민법 제356조부터 제372조까지　·　가등기담보법</div><h1>빚을 갚지 못하면<br>누가 땅값을 먼저 받을까?</h1>'+
+ '<p>갑은 빵집을 열려고 은행에서 돈을 빌렸다. 땅은 친구 을이 담보로 내놓았다. 갑이 돈을 갚지 못하면 은행은 누구에게 청구할 수 있을까? 을이 그 땅을 팔거나, 그 위에 새 건물이 들어서면 답이 달라질까?</p>'+
+ '<p>이 책에서는 먼저 <b>누가 빚을 졌는지</b>, 그다음 <b>무엇을 담보로 잡았는지</b>, 마지막으로 <b>누가 어떤 순서로 돈을 받는지</b>를 따라간다.</p>'+
+ '<div class="row"><button class="main" data-go="1">첫 사례부터 읽기 →</button><button data-go="'+pages.findIndex(c=>c.part===4)+'">종합 문제 먼저 풀기</button></div>'+
+ '<section><h2>어디부터 읽을까?</h2>'+parts.map((p,i)=>'<article><b>0'+(i+1)+'　'+p+'</b>'+para(['남의 빚을 담보한 사람의 책임부터 근저당권이 확정되는 날까지 살펴본다.','경매로 주인이 바뀔 때 남는 권리를 추적한다. 법정지상권 네 사례를 중간에 이어서 읽을 수 있다.','두 땅의 배당 순서를 바꾸고 은행과 후순위자의 몫을 직접 계산한다.','채권자가 부동산을 넘겨받는 길과 경매로 돈을 받는 길을 비교한다.','세 사건을 풀고, 답안에서 빠진 판단을 찾아 해당 본문으로 돌아간다.'][i])+'<button data-go="'+pages.findIndex(c=>c.part===i)+'">'+p+' 열기 →</button></article>').join('')+'</section><p class="muted">모든 연습 사건은 학습용으로 구성했다. 실제 판결의 판단 범위는 각 절의 출처에서 확인할 수 있다. 법령 확인일은 2026년 12월 4일이다.</p>';
+}
+function question(c){
+ return '<section><div class="kicker">창작 사례</div><h2>사건을 풀어 보자</h2>'+para(c.story)+'<div class="ask">'+esc(c.question)+'</div><label for="answer">내 답안</label><textarea id="answer" rows="4" placeholder="결론, 근거, 결정적인 사실을 적어 봐."></textarea><button class="main" id="reveal" aria-expanded="false">답안과 대조하기</button></section>';
+}
+function lesson(c){
+ const k=+(c.part===3);
+ const numbers=[...new Set([...c.articles,...(c.articles.includes(370)?[214,321,333,340,341,342]:[]),...(c.articles.includes(367)?[203]:[])])];
+ const sources=c.refs.filter(x=>!/^민법 제\d+조$/.test(x.name)||!numbers.includes(+x.name.match(/\d+/)[0]));
+ return '<div class="kicker">'+parts[c.part]+'　/　'+(k?'가등기담보법':'민법')+' '+c.articles.map(x=>'제'+x+'조').join(' · ')+'</div><h1 tabindex="-1">'+esc(c.title)+'</h1>'+c.body.map(para).join('')+diagram(c)+
+ fold('조문과 출처 펼치기',numbers.map(n=>lawText(k,n)).join('')+'<div class="refs">'+sources.map(r=>'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.name)+' ↗</a>').join('')+'</div>')+
+ question(c)+'<div id="solution" hidden tabindex="-1"><h2>예시 답안</h2>'+para(c.answer)+'<div class="box"><b class="note">놓치기 쉬운 점</b>'+para(c.pitfall)+'</div><article><b>사실을 바꾸면</b>'+para(c.variant)+fold('변형 해설 보기',para(c.solution))+'</article></div>';
+}
+function finalCase(c){
+ return '<div class="kicker">종합 연습　0'+(c.j+1)+' / 03</div><h1 tabindex="-1">'+esc(c.title)+'</h1>'+question(c)+
+ '<div id="solution" hidden tabindex="-1"><h2>예시 답안</h2>'+para(c.answer)+'<h3>내가 쓴 부분에만 표시하기</h3>'+c.criteria.map((x,j)=>'<label class="check"><input type="checkbox" '+(states[current].marks[j]?'checked':'')+'>'+esc(x)+'</label>').join('')+'<div class="box"><output id="score" aria-live="polite"></output><div class="toc" id="retry"></div></div></div>';
+}
+function score(){
+ const c=pages[current],marks=states[current].marks;
+ const total=states.reduce((s,x)=>s+x.marks.filter(Boolean).length,0);
+ $('score').textContent='이 사건 '+marks.filter(Boolean).length+' / 3점　·　세 사건 누적 '+total+' / 9점';
+ const ids=c.review.map((n,j)=>marks[j]?-1:c.j===1?pages.findIndex(p=>p.part===2&&p.j===j):n===366?pages.findIndex(p=>p.land):byArticle(n,c.j===2));
+ $('retry').innerHTML=[...new Set(ids.filter(x=>x>0))].map(id=>'<button data-go="'+id+'">'+esc(pages[id].title)+' 복습</button>').join('');
+}
+function render(index){
+ const old=states[current];old.open=[...document.querySelectorAll('#content details')].map(x=>x.open);
+ if($('solution'))old.visible=!$('solution').hidden;
+ current=index;
+ const c=pages[index],state=states[index];
+ menu();
+ $('land').hidden=!c.land;
+ if(c.land&&!document.querySelector('iframe').srcdoc)document.querySelector('iframe').srcdoc=land;
+ $('content').innerHTML=!index?intro():c.land?'':c.part===5?'<h1 tabindex="-1">조문 찾아보기</h1><p>저당권 규정과 본문에서 함께 읽는 관련 조문을 모았다.</p>'+laws.map((d,k)=>'<h2>'+esc(d.law)+'</h2>'+Object.keys(d.articles).map(n=>lawText(k,n)).join('')).join(''):c.part===4?finalCase(c):lesson(c);
+ if($('sen')){$('sen').oninput=$('jun').oninput=calc;calc()}
+ document.querySelectorAll('#content details').forEach((d,j)=>d.open=!!state.open[j]);
+ if($('answer')){
+  $('answer').value=state.answer;$('answer').oninput=e=>state.answer=e.target.value;
+  const toggle=visible=>{$('solution').hidden=!visible;$('reveal').textContent=visible?'답안 가리기':'답안과 대조하기';$('reveal').setAttribute('aria-expanded',String(visible))};
+  toggle(!!state.visible);
+  $('reveal').onclick=()=>{toggle($('solution').hidden);if(!$('solution').hidden){$('solution').focus();$('solution').scrollIntoView({block:'start'})}};
+ }
+ if(c.part===4){document.querySelectorAll('.check input').forEach((x,j)=>x.onchange=()=>{state.marks[j]=x.checked;score()});score()}
+ document.querySelector('.foot').innerHTML=(index?'<button data-go="'+(index-1)+'">← 이전</button>':'')+
+ (index&&c.part!==5?'<button id="done">'+(state.read?'✓ 학습 완료':'완료 표시')+'</button>':'')+
+ '<button class="main" data-go="'+((index+1)%pages.length)+'">'+(c.part===5?'첫 화면':index===pages.length-2?'조문 찾아보기':'다음으로')+' →</button>';
+ if($('done'))$('done').onclick=()=>{state.read=!state.read;$('done').textContent=state.read?'✓ 학습 완료':'완료 표시';menu()};
+ window.scrollTo(0,0);
+ const heading=document.querySelector(c.land?'#land h1':'#content h1');heading.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)render(+t.dataset.go)});
+$('choose').onchange=e=>render(+e.target.value);
+render(0);
+</script></body></html>
