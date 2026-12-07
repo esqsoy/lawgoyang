@@ -148,12 +148,25 @@ function studyPage(key){
  <h2>${standing?'2011년 기출 · 당시 판례로 쓴 답안':'판결 이유와 주문을 풀어 읽기'}</h2>
  <p class="notice">${esc(d.boundary)}</p>
  ${prose(d.judgment,standing?key:d.no)}
- <h2>판결의 어느 부분을 이어 쓸까</h2>${d.chain.map(([no,t,s])=>`<section class="unit"><h3>${esc(t)}</h3>${ref(no)}${d.refs[no].quote?`<blockquote class="source">${esc(d.refs[no].quote)}</blockquote>`:''}<p class="prose">${esc(s)}</p></section>`).join('')}
+ <h2>판결의 어느 부분을 이어 쓸까</h2>${d.chain.map(([no,t,s])=>`<section class="unit"><h3>${esc(t)}</h3>${ref(no)}${d.refs[no].quote?`<blockquote class="source">${esc(d.refs[no].quote)}</blockquote>`:`<p class="caption">원문에서 찾기</p>${d.refs[no].extracts.map(t=>`<p class="source">“${esc(t)}”</p>`).join('')}`}<p class="prose">${esc(s)}</p></section>`).join('')}
  ${d.model.map(([title,...ps])=>`<h2>${esc(title)}</h2><div class="prose">${ps.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`).join('')}
  ${standing?auditAmounts()+button('2021다252977#1','전원합의체 판례문언 연습'):''}
+ <h2>답안에서 다시 쓸 문장</h2><p class="caption">${standing?'2025년 판례 변경 이후 · ':''}법리를 정리한 암기 문장</p>
+ <p class="standard" id="studyRule">${esc(d.memory[0])}</p>
+ <h3>사건을 보고 쓸 부분</h3><p class="prose">${esc(d.memory[1])}</p>
+ <h3>내가 쓴 답과 대조하기</h3>
+ <div id="studyCopy" class="prose"></div>
+ <div class="checklist" id="studyChecks">${d.check.map((t,i)=>`<label class="tick"><input type="checkbox" value="${i}">${esc(t)}</label>`).join('')}</div>
  <h2>조문과 적용 시점</h2><p class="caption">출제연도 말과 2015년 말의 문언을 함께 읽는다. 이 사건에 적용할 법은 시행일과 경과규정에 따라 정한다.</p>
  ${d.laws.map(c=>historicalLaw(c,d.group.split('-')[1])).join('')}`;
  emphasize();
- const el=$('studyNote');el.value=get('study-'+key);el.oninput=()=>put('study-'+key,el.value);
+ const el=$('studyNote');el.value=get('study-'+key);const checks=[...$('studyChecks').querySelectorAll('input')];
+ const copy=()=>{$('studyCopy').textContent=el.value||'위의 작성란에 답을 쓰면 여기에도 보여.'};
+ copy();
+ for(const c of checks){
+  const k='study-check-'+key+'-'+fingerprint(d.check[c.value]);
+  c.checked=get(k)==='1';c.onchange=()=>put(k,c.checked?'1':'0')
+ }
+ el.oninput=()=>{put('study-'+key,el.value);copy();for(const c of checks)if(c.checked){c.checked=false;c.onchange()}};
  $('next').innerHTML=`<button data-group="${d.group}">${material.groups[d.group].nodes.length}개 판단으로 나누어 쓰기</button><button data-route="${standing?'registration':'standing'}">${standing?'먼저 집행된 가처분':'추심명령과 판례 변경'}</button>`
 }

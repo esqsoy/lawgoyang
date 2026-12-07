@@ -20,3 +20,4 @@ textarea,input[type=search],select{background:white;width:100%;border:1px solid 
 @media(max-width:540px){.routes{display:none}.compactRoute{display:flex;align-items:center;gap:14px;margin:0 0 20px;color:var(--mute);font-size:.94rem}.compactRoute select{width:auto;flex:1;min-width:0;color:var(--pine);font-size:1rem;font-weight:600}.routeSelect{margin-top:8px}.unit .prose{margin-top:8px}}
 #pairAnswer{padding-top:1px}.routeStep .standard{margin-bottom:10px}.routeStep a{font-size:.96rem}
 .changeNote{margin:30px 0 12px;padding:2px 18px 18px;border-left:3px solid #608575;background:#eff5ef;overflow-wrap:anywhere}.changeNote h3{margin-top:14px}.changeNote p{line-height:1.85}.changeNote a{font-size:.94rem}
+#studyCopy{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);border-radius:8px;padding:15px;margin-bottom:18px}

@@ -50,6 +50,10 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    assert.equal(await p.locator('#page .timeline li').count(),8);
    await p.fill('#studyNote','압류 시점');await p.reload();
    assert.equal(await p.inputValue('#studyNote'),'압류 시점');
+   assert.equal(await p.innerText('#studyCopy'),'압류 시점');
+   await p.check('#studyChecks input[value="0"]');await p.reload();assert.ok(await p.isChecked('#studyChecks input[value="0"]'));
+   await p.fill('#studyNote','송달 시점 수정');assert.equal(await p.locator('#studyChecks input:checked').count(),0);
+   assert.match(await p.innerText('#studyRule'),/당사자적격/);
    for(const v of ['1,526,893원','3,215,934원','312,328원','2022다299829','경합'])assert.ok((await p.innerText('#page')).includes(v),v);
    assert.equal(await p.locator('#page blockquote').count(),2);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -57,6 +61,8 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    await click('#page [data-route="standing"]');await click('#next [data-route="registration"]');
    await p.reload();assert.equal(await p.inputValue('#studyNote'),'');
    assert.match(await p.innerText('#page'),/직권으로 말소/);
+   assert.match(await p.innerText('#studyRule'),/집행 순서/);
+   assert.ok(!(await p.innerText('#page [data-role="주장"]')).includes('원심은'));
    assert.equal(await p.locator('#page .diagram').count(),1);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await route('changes');

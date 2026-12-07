@@ -172,12 +172,14 @@ def assemble():
         group = questions['groups'][item['group']]
         require(set(item['laws'])<={c for n in group['nodes'] for c in n['laws']},key)
         require(set(r for r,_ in item['judgment'])==set('사실관계 주장 쟁점 조문 법리 적용 주문'.split()),key)
+        require(len(item['memory'])==2 and all(item['memory']) and len(item['check'])>=3,key)
         refs = {r['no']:r for r in questions['cases'] if item['group'] in r['targets']}
         item['refs'] = {}
         for no,_,_ in item['chain']:
             if no in refs:
                 r = refs[no]
-                item['refs'][no] = dict(date=r['date'],serial=r['serial'])
+                extracts = [x['needle'] for x in questions['cases'] if x['no']==no and item['group'] in x['targets']]
+                item['refs'][no] = dict(date=r['date'],serial=r['serial'],extracts=extracts)
             else:
                 r = links.case_document(no)
                 needle = '채무자의 제3채무자에 대한 채권에 관하여 추심명령이 있더라도'
