@@ -1,6 +1,6 @@
 # 법학고양 인수인계
 
-2026년 12월 8일 기준. [판단과 기록 기준](PRINCIPLES.md#8-기록하는-법) · [공동 원칙](PRINCIPLES.md#0-0-판례의-계보를-따라-쓰는-암기장) · [작업 기록](WORK_LOG.md) · [열람본](index.html) · [원고와 검사 방법](pipeline/reading/README.md)
+2026년 12월 8일 기준. [판단과 기록 기준](PRINCIPLES.md#8-기록하는-법) · [공동 원칙](PRINCIPLES.md#0-0-판례의-계보를-따라-쓰는-암기장) · [작업 기록](WORK_LOG.md) · [정리 전 원본](history/README.md) · [열람본](index.html) · [원고와 검사 방법](pipeline/reading/README.md)
 
 ## 다음 검수
 

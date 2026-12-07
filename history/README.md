@@ -1,0 +1,19 @@
+# 법학고양 기록 보관소
+
+[현재 인계로 돌아가기](../HANDOFF.md) · [현행 기록 원칙](../PRINCIPLES.md#8-기록하는-법)
+
+## 2026년 12월 8일 장부 정리 직전
+
+당시 문서 본문과 연결된 자료를 함께 읽으려면 [그날의 저장소](https://github.com/esqsoy/lawgoyang/tree/bbb447b2bb59c9a125f9c74ce9ccb9742d499292)를 연다. 아래에는 원문을 찾기 쉬운 위치를 적었다.
+
+- [분리 전후의 결정과 통합 뒤의 다섯 검수 과제](https://github.com/esqsoy/lawgoyang/blob/bbb447b2bb59c9a125f9c74ce9ccb9742d499292/HANDOFF.md#L5-L43)
+- [조문별 이견과 직접 검수 대상](https://github.com/esqsoy/lawgoyang/blob/bbb447b2bb59c9a125f9c74ce9ccb9742d499292/HANDOFF.md#L166-L214)
+- [독학 교재에서 판례 암기장으로 방향을 바꾼 경위와 재검수 결과](https://github.com/esqsoy/lawgoyang/blob/bbb447b2bb59c9a125f9c74ce9ccb9742d499292/WORK_LOG.md#L832-L911)
+
+오프라인에서도 원래 문구와 순서를 확인할 수 있게 네 파일을 그대로 보관했다. 원본에 적힌 상대 경로가 현재 경로와 혼동되지 않도록 파일명에만 .txt를 붙였다.
+
+[안내](20261208-bbb447b/README.md.txt) · [인계](20261208-bbb447b/HANDOFF.md.txt) · [원칙](20261208-bbb447b/PRINCIPLES.md.txt) · [작업 기록](20261208-bbb447b/WORK_LOG.md.txt)
+
+## 시기별로 읽기
+
+[11월 작업 기록](work-202611.md) · [12월 5일까지의 인계](handoff-20261205.md) · [12월 이후 작업 기록](../WORK_LOG.md)
