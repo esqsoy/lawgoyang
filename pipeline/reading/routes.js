@@ -1,6 +1,6 @@
 // 출제된 설문을 연도별로 다시 읽되 한 설문에 붙은 판시는 함께 둔다.
 function examTabs(){
- const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 폐점'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
+ const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 ① 폐점'],['rent','커피숍 ② 차임 압류'],['delay','커피숍 ③ 지체'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
  return '<nav class="choice routes" aria-label="기출과 판결 대조 방식">'+items.map(([k,t])=>
  `<button class="${k===examView?'on':''}" aria-pressed="${k===examView}" data-exam-view="${k}">${t}</button>`).join('')+
  '</nav><label class="compactRoute">읽을 내용<select id="examRoute">'+items.map(([k,t])=>`<option value="${k}" ${k===examView?'selected':''}>${t}</option>`).join('')+'</select></label>'
@@ -140,7 +140,7 @@ function auditAmounts(){
  <section class="unit"><b>변경된 판단 · 전액의 같은 기간</b>${line(net,full)}<p>인도일 당일을 제외한 계산은 <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=119869" target="_blank" rel="noopener">서울고법 94나9568</a>의 대금이자 계산과 대조했다.</p></section>`
 }
 function studyPage(key){
- const d=BOOK.studies[key],next={tenant:'registration',registration:'permit',permit:'wages',wages:'benefit',benefit:'shop',shop:'standing',standing:'tenant'}[key],standing=key==='standing',ref=no=>{const r=d.refs[no];return source(no,'대법원 '+lawDate(r.date)+' '+no,r.serial)};
+ const d=BOOK.studies[key],next={tenant:'registration',registration:'permit',permit:'wages',wages:'benefit',benefit:'shop',shop:'rent',rent:'delay',delay:'standing',standing:'tenant'}[key],standing=key==='standing',ref=no=>{const r=d.refs[no];return source(no,'대법원 '+lawDate(r.date)+' '+no,r.serial)};
  $('intro').innerHTML=`<div class="tagline">${esc(groupName(d.group))} · ${material.groups[d.group].points}점</div><h1>${esc(d.title)}</h1><p class="lead">${esc(d.lead)}</p>`;
  $('page').innerHTML=examTabs()+`<p class="caption">${standing?'기출의 사실을 간추렸다. 날짜와 금액은 설문에 따른다.':'먼저 '+ref(d.no)+'의 사실을 읽고, 이어서 기출과 대조한다.'}</p>
  <ol class="timeline">${d.timeline.map(([t,s])=>`<li><b>${esc(t)}</b><p>${esc(s)}</p></li>`).join('')}</ol>

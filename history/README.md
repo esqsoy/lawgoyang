@@ -2,6 +2,10 @@
 
 [현재 인계로 돌아가기](../HANDOFF.md) · [현행 기록 원칙](../PRINCIPLES.md#8-기록하는-법)
 
+## 2026년 12월 8일 · 커피숍의 압류 대상을 바로잡기 전
+
+[수정 전 인계](https://github.com/esqsoy/lawgoyang/blob/74f48cb1081ce268ddc413f91cff74356cc46795/HANDOFF.md) · [당시 원장](https://github.com/esqsoy/lawgoyang/blob/74f48cb1081ce268ddc413f91cff74356cc46795/data/reading/questions.json). 2008년 법무사 민법 제2문 (2)의 옛 제목은 압류 대상을 잘못 표시했다. 현재 원장과 구별해 읽는다.
+
 ## 2026년 12월 8일 · 기출 암기장과 분기별 판결을 합치기 전
 
 [당시 인계 원문](https://github.com/esqsoy/lawgoyang/blob/665becfcdf4f3da7ead488e64ab597a4597a357f/HANDOFF.md) · [판단별 근거와 시점](https://github.com/esqsoy/lawgoyang/blob/665becfcdf4f3da7ead488e64ab597a4597a357f/data/reading/questions.json) · [당시 열람본의 전체 원고](https://github.com/esqsoy/lawgoyang/tree/665becfcdf4f3da7ead488e64ab597a4597a357f/data/reading). 허가구역과 임금 사건을 고른 이유 및 교차 검수 질문을 그대로 보존했다.

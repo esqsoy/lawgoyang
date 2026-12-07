@@ -46,20 +46,29 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    assert.equal(await p.locator('#page .routeStep').count(),4);
    await click('#next [data-group]');assert.equal(await p.locator('#paper textarea').count(),6);
    await click('#examCheck');assert.equal(await p.locator('#paper [data-route="deposit"]').count(),6);
-   for(const [key,events,term] of [['shop',3,'1억 9,500만 원'],['benefit',0,'7,488만 9,848원'],['tenant',2,'2008다65617'],['permit',4,'98다40459'],['wages',3,'제37조']]){
+   for(const [key,events,term] of [['rent',1,'2004다56554'],['delay',1,'97다54604'],['shop',3,'1억 9,500만 원'],['benefit',0,'7,488만 9,848원'],['tenant',2,'2008다65617'],['permit',4,'98다40459'],['wages',3,'제37조']]){
     await route(key);await p.reload();
     assert.equal(await p.locator('.event').count(),events);
     assert.ok((await p.innerText('#page')).includes(term));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    assert.equal(await p.locator('#page .event a').count(),{shop:4,benefit:0,tenant:3,permit:5,wages:6}[key]);
+    assert.equal(await p.locator('#page .event a').count(),{rent:2,delay:3,shop:4,benefit:0,tenant:3,permit:5,wages:6}[key]);
     await p.check('#every');
-    assert.equal(await p.locator('.annotated span.active').count(),{shop:14,benefit:7,tenant:20,wages:21,permit:48}[key]);
+    assert.equal(await p.locator('.annotated span.active').count(),{rent:10,delay:7,shop:14,benefit:7,tenant:20,wages:21,permit:48}[key]);
     await p.locator('.annotated sup a').first().click();await p.reload();
     assert.ok(await p.locator('.notes li:target').count());
     await p.click('.notes li:target a[href^="#"]');
     assert.equal(await p.locator('sup:target').count(),1);
     if(key==='permit')assert.equal(await p.locator('#studyRule ~ .standard').count(),3);
    }
+   await route('shop');
+   for(const [k,no] of [['rent','2004다56554'],['delay','87다카98']]){
+    await click('#next [data-route="'+k+'"]');assert.match(await p.innerText('#page'),new RegExp(no));
+    assert.equal(await p.inputValue('#studyNote'),'');await p.fill('#studyNote',k);await p.reload();
+    assert.equal(await p.inputValue('#studyNote'),k)
+   }
    await route('notebook');assert.equal(await p.locator('.bookOpen').count(),102);
+   await p.fill('#bookQuery','2004다56554');
+   assert.equal(await p.locator('.bookOpen').count(),1);
+   assert.equal(await p.innerText('.bookOpen'),'압류된 차임도 보증금에서 뺄 수 있을까?');
    await p.fill('#bookQuery','2008다 65617');await p.selectOption('#bookYear','2009');await p.selectOption('#bookExam','법무사');
    await click('#bookRows .bookOpen');await p.reload();assert.equal(await p.inputValue('#groups'),'법무사-2009-민법-1-1');
    await p.fill('#q0','열쇠를 건넨 경위');await click('#examCheck');await p.selectOption('#grade0','again');

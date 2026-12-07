@@ -199,7 +199,7 @@ def assemble():
                          and any(row['code'] in n['laws'] for n in v['nodes'])]
         require(row['groups'],row['code'])
     studies = {}
-    for key in ['registration','standing','wages','permit','tenant','benefit','shop']:
+    for key in ['registration','standing','wages','permit','tenant','benefit','shop','rent','delay']:
         item = read(EDIT/(key+'.json'))
         studies[key] = item
         group = questions['groups'][item['group']]
