@@ -77,7 +77,7 @@ def render():
             out.append(f'- {year}년 · {len(groups)}개 중 이전 연도 {sum(y<year for y in earliest)}, 같은 해 {earliest.count(year)}, 이후만 {sum(y>year for y in earliest)}')
     rows = [r for rs in quarters.values() for r in rs]
     out.extend(['', '## 판결을 분기 순서로 대조하기', '',
-        f'2016년 이후 카드에 실린 대법원 판결 {len(rows)}건의 본문을 조사했다. 소장한 대법원 판결 중 2015년 말까지 선고된 사건번호가 등장한 판결은 {sum(bool(r[1]) for r in rows)}건이다. 각 판결 직전 분기까지 대상을 넓히면 {sum(bool(r[1] or r[2]) for r in rows)}건이다. 두 수치는 누적 관계다. 판결 결과나 이유를 맞힌 횟수로 해석할 수 없다.', '',
+        f'2016년 이후 카드에 실린 대법원 판결·결정 {len(rows)}건의 본문을 조사했다. 소장한 대법원 판결 중 2015년 말까지 선고된 사건번호가 등장한 재판은 {sum(bool(r[1]) for r in rows)}건이다. 각 판결 직전 분기까지 대상을 넓히면 {sum(bool(r[1] or r[2]) for r in rows)}건이다. 두 수치는 누적 관계다. 판결 결과나 이유를 맞힌 횟수로 해석할 수 없다.', '',
         '괄호 안은 직전 분기까지로 범위를 넓혔을 때 추가로 찾은 사건번호다. 본문 언급에는 변경 대상, 별개의견, 절차 경과도 포함될 수 있다. 표시가 없어도 근거가 없다는 뜻은 아니다. 카드가 없는 분기는 빠뜨리지 않고 표시했다.', ''])
     for y in range(2016, END.year+1):
         for i in range(1,5):

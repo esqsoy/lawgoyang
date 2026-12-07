@@ -1,6 +1,6 @@
 // 출제된 설문을 연도별로 다시 읽되 한 설문에 붙은 판시는 함께 둔다.
 function examTabs(){
- const items=[['group','판단별 쓰기'],['years','연도별 기출'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['registration','가처분'],['standing','추심명령'],['changes','조문 연혁']];
+ const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 폐점'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
  return '<nav class="choice routes" aria-label="기출과 판결 대조 방식">'+items.map(([k,t])=>
  `<button class="${k===examView?'on':''}" aria-pressed="${k===examView}" data-exam-view="${k}">${t}</button>`).join('')+
  '</nav><label class="compactRoute">읽을 내용<select id="examRoute">'+items.map(([k,t])=>`<option value="${k}" ${k===examView?'selected':''}>${t}</option>`).join('')+'</select></label>'
@@ -110,6 +110,7 @@ function depositPage(){
 }
 
 function studyLink(g){
+ if(g===BOOK.deposit.group)return `<div class="related"><button data-route="deposit">사건 읽기 · ${esc(BOOK.deposit.title)}</button></div>`;
  const entry=Object.entries(BOOK.studies).find(([,v])=>v.group===g);
  return entry?`<div class="related"><button data-route="${entry[0]}">사건 읽기 · ${esc(entry[1].title)}</button></div>`:''
 }
@@ -139,25 +140,25 @@ function auditAmounts(){
  <section class="unit"><b>변경된 판단 · 전액의 같은 기간</b>${line(net,full)}<p>인도일 당일을 제외한 계산은 <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=119869" target="_blank" rel="noopener">서울고법 94나9568</a>의 대금이자 계산과 대조했다.</p></section>`
 }
 function studyPage(key){
- const d=BOOK.studies[key],standing=key==='standing',ref=no=>{const r=d.refs[no];return source(no,'대법원 '+lawDate(r.date)+' '+no,r.serial)};
+ const d=BOOK.studies[key],next={tenant:'registration',registration:'permit',permit:'wages',wages:'benefit',benefit:'shop',shop:'standing',standing:'tenant'}[key],standing=key==='standing',ref=no=>{const r=d.refs[no];return source(no,'대법원 '+lawDate(r.date)+' '+no,r.serial)};
  $('intro').innerHTML=`<div class="tagline">${esc(groupName(d.group))} · ${material.groups[d.group].points}점</div><h1>${esc(d.title)}</h1><p class="lead">${esc(d.lead)}</p>`;
- $('page').innerHTML=examTabs()+`<p class="caption">${standing?'기출의 사실을 간추렸다. 날짜와 금액은 설문에 따른다.':'먼저 '+ref(d.no)+'의 사실을 읽고, 이어서 아파트 분양에 관한 기출과 대조한다.'}</p>
+ $('page').innerHTML=examTabs()+`<p class="caption">${standing?'기출의 사실을 간추렸다. 날짜와 금액은 설문에 따른다.':'먼저 '+ref(d.no)+'의 사실을 읽고, 이어서 기출과 대조한다.'}</p>
  <ol class="timeline">${d.timeline.map(([t,s])=>`<li><b>${esc(t)}</b><p>${esc(s)}</p></li>`).join('')}</ol>
  <h2><label for="studyNote">${esc(d.prompt)}</label></h2>
  <textarea id="studyNote" rows="5" placeholder="사실과 그에 따른 판단을 이어서 써 봐."></textarea><small>작성한 내용은 이 브라우저에 저장돼.</small>
  <h2>${standing?'2011년 기출 · 당시 판례로 쓴 답안':'판결 이유와 주문을 풀어 읽기'}</h2>
  <p class="notice">${esc(d.boundary)}</p>
- ${prose(d.judgment,standing?key:d.no)}
- <h2>판결의 어느 부분을 이어 쓸까</h2>${d.chain.map(([no,t,s])=>`<section class="unit"><h3>${esc(t)}</h3>${ref(no)}${d.refs[no].quote?`<blockquote class="source">${esc(d.refs[no].quote)}</blockquote>`:`<p class="caption">원문에서 찾기</p>${d.refs[no].extracts.map(t=>`<p class="source">“${esc(t)}”</p>`).join('')}`}<p class="prose">${esc(s)}</p></section>`).join('')}
- ${d.model.map(([title,...ps])=>`<h2>${esc(title)}</h2><div class="prose">${ps.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`).join('')}
+ ${prose(d.judgment,standing?key:d.no,d.model.some(([, ...ps])=>ps.some(p=>p.some(([role])=>role==='보론')))?['보론']:[])}
+ <h2>판결의 어느 부분을 이어 쓸까</h2>${d.chain.map(([no,t,s])=>`<section class="unit"><h3>${esc(t)}</h3>${ref(no)}${d.refs[no].date.slice(0,4)>d.group.split('-')[1]?'<small> · 후행판결로 대조</small>':d.refs[no].date.slice(0,4)===d.group.split('-')[1]?'<small> · 같은 해 선고</small>':''}${d.refs[no].quote?`<blockquote class="source">${esc(d.refs[no].quote)}</blockquote>`:`<p class="caption">원문에서 찾기</p>${d.refs[no].extracts.map(t=>`<p class="source">“${esc(t)}”</p>`).join('')}`}<p class="prose">${esc(s)}</p></section>`).join('')}
+ ${modelAnswer(d,key,ref)}
  ${standing?auditAmounts()+button('2021다252977#1','전원합의체 판례문언 연습'):''}
  <h2>답안에서 다시 쓸 문장</h2><p class="caption">${standing?'2025년 판례 변경 이후 · ':''}법리를 정리한 암기 문장</p>
- <p class="standard" id="studyRule">${esc(d.memory[0])}</p>
+ <p class="standard" id="studyRule">${esc(d.memory[0])}</p>${(d.rules||[]).map(t=>`<p class="standard">${esc(t)}</p>`).join('')}
  <h3>사건을 보고 쓸 부분</h3><p class="prose">${esc(d.memory[1])}</p>
  <h3>내가 쓴 답과 대조하기</h3>
  <div id="studyCopy" class="prose"></div>
  <div class="checklist" id="studyChecks">${d.check.map((t,i)=>`<label class="tick"><input type="checkbox" value="${i}">${esc(t)}</label>`).join('')}</div>
- <h2>조문과 적용 시점</h2><p class="caption">출제연도 말과 2015년 말의 문언을 함께 읽는다. 이 사건에 적용할 법은 시행일과 경과규정에 따라 정한다.</p>
+ ${eventLaws(d)}<h2>조문과 적용 시점</h2><p class="caption">출제연도 말과 2015년 말의 문언을 함께 읽는다. 이 사건에 적용할 법은 시행일과 경과규정에 따라 정한다.</p>
  ${d.laws.map(c=>historicalLaw(c,d.group.split('-')[1])).join('')}`;
  emphasize();
  const el=$('studyNote');el.value=get('study-'+key);const checks=[...$('studyChecks').querySelectorAll('input')];
@@ -168,5 +169,127 @@ function studyPage(key){
   c.checked=get(k)==='1';c.onchange=()=>put(k,c.checked?'1':'0')
  }
  el.oninput=()=>{put('study-'+key,el.value);copy();for(const c of checks)if(c.checked){c.checked=false;c.onchange()}};
- $('next').innerHTML=`<button data-group="${d.group}">${material.groups[d.group].nodes.length}개 판단으로 나누어 쓰기</button><button data-route="${standing?'registration':'standing'}">${standing?'먼저 집행된 가처분':'추심명령과 판례 변경'}</button>`
+ $('next').innerHTML=`<button data-group="${d.group}">${material.groups[d.group].nodes.length}개 판단으로 나누어 쓰기</button><button data-route="${next}">다음 사건 · ${esc(BOOK.studies[next].title)}</button>`
+}
+
+function eventLaws(d){
+ if(!d.events)return '';
+ const bundles=new Map();
+ for(const v of d.events){
+  if(!bundles.has(v.day))bundles.set(v.day,[]);
+  bundles.get(v.day).push(v)
+ }
+ return '<h2>사건 당시 시행본</h2><p class="caption">각 날짜에 시행 중이던 조문을 출제연도 말과 대조했다. 실제 적용에는 부칙과 경과규정도 살펴야 한다. 문언이 같으면 아래에 한 번만 싣는다.</p>'+
+ [...bundles].map(([day,list])=>`<section class="unit event"><h3>${day.length===6?day.slice(0,4)+'년 '+Number(day.slice(4))+'월':lawDate(day)}　${esc(list[0].why)}</h3>${list.map(v=>`<p>${v.why!==list[0].why?esc(v.why)+'<br>':''}<a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=${v.mst}&amp;efYd=${v.ef}" target="_blank" rel="noopener">${esc(v.name)} ${v.number==='0'?'본문':'제'+esc(v.number)+'조'}</a><br><small>${lawDate(v.ef)} 시행 · ${v.same?'문언 동일':'출제연도 말과 다름'}</small></p>${v.same?'':'<p class="law">'+esc(v.text)+'</p>'}`).join('')}</section>`).join('')
+}
+const notebook={query:'',filter:'',year:'',exam:''};
+function notebookPage(){
+ const norm=t=>t.normalize('NFC').replace(/\s/g,'').toLowerCase();
+ const rows=groups.map(g=>{
+  const d=material.groups[g],[exam,year]=g.split('-'),size=d.nodes.length;
+  let written=0,read=0,again=0;
+  for(const n of d.nodes){
+   if(get('exam-'+g+'-'+n.key).trim())written++;
+   const a=get('grade-'+g+'-'+n.key);
+   if(a==='read')read++;if(a==='again')again++
+  }
+  const names=d.nodes.flatMap(n=>[n.label,...n.laws.map(c=>{const l=material.laws[c][year];return l?l.name+l.label:'등기예규 제1061호'})]);
+  const refs=[...material.cases,...material.lower].filter(r=>r.targets[g]).map(r=>r.no);
+  return {g,d,exam,year,size,written,read,again,text:norm([groupName(g),d.title,d.structure,...names,...refs].join('|'))}
+ });
+ const sum=k=>rows.reduce((s,r)=>s+r[k],0);
+ $('intro').innerHTML=`<div class="tagline">민법　·　2006–2015</div><h1>기출 암기장</h1><p class="lead">${rows.length}개 설문에 담긴 판단 ${sum('size')}개 중 ${sum('written')}개를 썼어. 근거를 대조한 판단은 ${sum('read')}개, 다시 볼 판단은 ${sum('again')}개야.</p>`;
+ const opts=k=>[...new Set(rows.map(r=>r[k]))].map(v=>`<option>${esc(v)}</option>`).join('');
+ $('page').innerHTML=examTabs()+`<div class="bookTools"><input type="search" id="bookQuery" placeholder="쟁점, 조문, 사건번호로 찾기" aria-label="기출 검색"><select id="bookYear" aria-label="출제 연도"><option value="">모든 연도</option>${opts('year')}</select><select id="bookExam" aria-label="시험 종류"><option value="">모든 시험</option>${opts('exam')}</select><select id="bookFilter" aria-label="검토 상태"><option value="">전체 설문</option><option value="new">미작성</option><option value="started">작성 중</option><option value="written">모두 작성</option><option value="again">다시 볼 판단이 있는 설문</option><option value="read">모든 근거 대조 마침</option></select></div><p class="caption">직접 쓴 답과 검토 표시는 이 브라우저에만 남아. 답을 고치면 해당 판단의 검토 표시가 풀려.</p><div id="bookTotal" role="status"></div><div id="bookRows"></div>`;
+ $('next').innerHTML='';
+ function refresh(){
+  const q=notebook,words=q.query.trim().split(/\s+/).map(norm);
+  const keep=rows.filter(r=>(!q.year||r.year===q.year)&&(!q.exam||r.exam===q.exam)&&words.every(w=>r.text.includes(w))&&(!q.filter||{new:!r.written,started:r.written>0&&r.written<r.size,written:r.written===r.size,again:r.again>0,read:r.read===r.size}[q.filter]));
+  $('bookTotal').textContent=keep.length?'설문 '+keep.length+'개':'조건에 맞는 설문이 없어. 검색어나 범위를 바꿔 봐.';
+  $('bookRows').innerHTML=keep.map(r=>`<section class="unit"><small>${esc(groupName(r.g))} · ${r.d.points}점</small><button class="bookOpen" data-group="${esc(r.g)}">${esc(r.d.title)}</button><p class="caption">${esc(r.d.structure)}</p><small>작성 ${r.written}/${r.size}　대조 ${r.read}/${r.size}${r.again?'　다시 보기 '+r.again:''}</small>${studyLink(r.g)}</section>`).join('')
+ }
+ for(const [id,k] of Object.entries({bookQuery:'query',bookYear:'year',bookExam:'exam',bookFilter:'filter'})){
+  const el=$(id);el.value=notebook[k];el.oninput=()=>{notebook[k]=el.value;refresh()}
+ }
+ refresh()
+}
+
+function quarterPage(){
+ const list=BOOK.quarters,rows=list.flatMap(q=>q.items);
+ const count=f=>rows.filter(f).length;
+ $('intro').innerHTML=`<div class="tagline">2016년부터 2026년 12월 8일까지</div><h1>앞선 판결로 어디까지 설명할 수 있을까</h1><p class="lead">기존 카드에 담긴 대법원 판결 ${count(r=>r.kind.includes('판결'))}건과 결정 ${count(r=>r.kind.includes('결정'))}건을 시간순으로 다시 읽는다. 먼저 2016년 세 사건에서 선례의 어떤 사실이 달라졌는지 살펴보자.</p>`;
+ $('page').innerHTML=examTabs()+'<div class="routeSelect"><select id="routeList" aria-label="선고 분기"></select></div><div id="routeText"></div>';
+ const label=q=>q.key.slice(0,4)+'년 '+q.key.slice(-1)+'분기'+(q===list.at(-1)?' (진행 중)':'')+' · '+(q.items.length?q.items.length+'건':'수록 없음');
+ const links=refs=>refs.map(n=>source(n,n)).join(' · ');
+ function show(key){
+  const {row}=routeMenu(list,key,label,show,'앞 분기','다음 분기');
+  put('quarter',row.key);
+  if(hash().startsWith('quarters/')&&hash()!=='quarters/'+row.key)history.replaceState(null,'','#quarters/'+row.key);
+  $('routeText').innerHTML=(row.items.length?row.items.map(r=>{
+   const d=r.note,extra=d?d.refs.filter(n=>!r.old.includes(n)&&!r.new.includes(n)):[];
+   return `<section class="unit"><h2>${esc(d?.title||r.name)}</h2>${source(r.no,'대법원 '+lawDate(r.date)+' '+r.no+' '+r.kind,r.serial)}
+   ${d?`<h3>앞서 알 수 있던 것</h3><p class="prose">${esc(d.prior)}</p>`:''}
+   ${r.old.length?'<p>2015년 말까지 선고된 판결<br>'+links(r.old)+'</p>':''}
+   ${extra.length?'<p>원문을 따로 찾아 대조한 선례<br>'+links(extra)+'</p>':''}
+   ${r.new.length?'<p>2016년부터 직전 분기까지 추가된 판결<br>'+links(r.new)+'</p>':''}
+   ${!r.old.length&&!r.new.length?'<p class="caption">보유한 자료 중 앞선 분기까지의 사건번호가 본문에서 확인되지 않았다.</p>':''}
+   ${d?`<h3><label for="q-${r.serial}">${esc(d.question)}</label></h3><textarea id="q-${r.serial}" rows="4" placeholder="결론을 가르는 사실과 그 이유"></textarea><small>이 브라우저에만 저장돼.</small><h3>대법원의 판단과 주문</h3><p class="prose">${esc(d.decision)}</p><p class="standard">${esc(d.limits)}</p>
+   <label class="grade">내 답과 대조<select id="review-${r.serial}"><option value="">검토 전</option><option value="again">결론부터 다시 보기</option><option value="decision">결론만 일치</option><option value="reason">이유까지 일치</option></select></label>`:''}
+   ${button(r.card,'이 사건의 판례문언 읽기')}</section>`
+  }).join(''):'<p>이 분기에 선고된 판결이 현재 카드에 없어. 다음 분기로 넘어가면 돼.</p>')+
+  `<p class="caption">보유 판결의 사건번호를 본문에서 찾은 결과야. 2015년 말까지 선고된 판결이 등장한 사건은 ${count(r=>r.old.length)}건이고, 직전 분기까지 넓히면 총 ${count(r=>r.old.length||r.new.length)}건이야. 별도로 찾은 선례는 이 수치에서 뺐어. 번호만으로는 판례를 따랐는지 알 수 없어. ${count(r=>r.note)}건은 이유와 주문까지 대조했어. 독립 평가와 기준 도달 시점은 아직 측정하지 않았어.</p>`;
+  const year=row.key.slice(0,4);
+  $('routeText').insertAdjacentHTML('beforeend','<div id="yearReview"></div>');
+  const tally=()=>{$('yearReview').innerHTML=yearReview(year)};
+  tally();
+  for(const r of row.items)if(r.note){
+   const el=$('q-'+r.serial),k='quarter-note-'+r.no,review=$('review-'+r.serial),g='quarter-grade-'+r.no;
+   el.value=get(k);review.value=get(g);review.disabled=!el.value.trim();
+   review.onchange=()=>{put(g,review.value);tally()};
+   el.oninput=()=>{put(k,el.value);review.disabled=!el.value.trim();if(review.value){review.value='';review.onchange()}}
+  }
+ }
+ show(get('quarter')||'2016Q3')
+}
+
+function modelAnswer(d,key,ref){
+ const notes=[];
+ function sentence([role,t,no,note]){
+  const [tone,stripe]=colors[roles.indexOf(role)];
+  let marker='';
+  if(no){
+   const i=notes.length+1;
+   marker=`<sup id="${key}-ref-${i}"><a href="#${key}-note-${i}" aria-label="근거 각주 ${i}">${i}</a></sup>`;
+   notes.push(`<li id="${key}-note-${i}">${esc(note)} ${ref(no)} <a href="#${key}-ref-${i}" aria-label="근거 각주 ${i}에서 돌아가기">본문</a></li>`)
+  }
+  return `<span data-role="${role}" style="--tone:${tone};--stripe:${stripe}">${esc(t)}</span>${marker}`
+ }
+ const answer=d.model.map(([title,...ps])=>`<h2>${esc(title)}</h2><div class="prose annotated">${ps.map(p=>`<p>${p.map(sentence).join(' ')}</p>`).join('')}</div>`).join('');
+ return '<p class="caption">위에서 체크한 항목은 답안에도 같은 색으로 표시돼. 조문은 문맥에 맞게 풀어 썼어. 정확한 문언은 아래 시행본에서 확인해.</p>'+answer+'<h3>답안의 근거</h3><ol class="notes">'+notes.join('')+'</ol>'
+}
+
+function yearReview(year){
+ const papers=paperList.filter(r=>String(r.a.year)===year&&['법','원'].includes(r.a.exam));
+ const reviewed=papers.filter(r=>get('checked-'+r.key)==='1').length;
+ const qs=BOOK.quarters.filter(q=>q.key.startsWith(year));
+ const lines=qs.map(q=>{
+  const done=q.items.filter(r=>get('quarter-grade-'+r.no)).length;
+  const result=q.items.filter(r=>['decision','reason'].includes(get('quarter-grade-'+r.no))).length;
+  const reason=q.items.filter(r=>get('quarter-grade-'+r.no)==='reason').length;
+  return `<li><a href="#quarters/${q.key}">${q.key.slice(-1)}분기</a>　${q.items.length?'대조 '+done+'/'+q.items.length+' · 결론 일치 '+result+' · 이유까지 '+reason:'수록 없음'}</li>`
+ });
+ return `<h2>${year}년 복습 기록</h2><p class="caption">이 브라우저에서 직접 대조한 기록이야. 결론이 맞은 건수에는 이유까지 맞은 사건도 들어가. 별도 평가에는 합산하지 않아.</p><ol class="notes yearTally">${lines.join('')}</ol>
+ <h3>같은 해의 법행·법무사 기출</h3>
+ <p class="caption">${papers.length?'기존 카드에 연결된 '+papers.length+'개 설문 중 '+reviewed+'개를 검토했어. 그해의 전 문항을 조사한 수치는 아니야.':'기존 카드에 연결된 설문이 없어.'}</p>${papers.map(r=>`<button class="inline" data-paper="${paperList.indexOf(r)}">${esc(examName(r.a))}${get('checked-'+r.key)==='1'?' · 검토함':''}</button>`).join('')}`
+}
+function restoreSection(k){
+ const m=/^([a-z]+)-(?:note|ref)-[1-9]\d*$/.exec(k);
+ if(m&&Object.hasOwn(BOOK.studies,m[1])){
+  if(!$(k))startView(m[1],false);
+  $(k)?.scrollIntoView();return true
+ }
+ if(k.startsWith('quarters/')&&BOOK.quarters.some(q=>q.key===k.slice(9))){
+  put('quarter',k.slice(9));startView('quarters',false);return true
+ }
+ return false
 }

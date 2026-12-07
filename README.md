@@ -4,6 +4,10 @@
 
 **[민법 판결 읽기](index.html)** · 파일을 내려받아 브라우저에서 연다. 첫 판결은 금고가 상속인들의 재산을 가압류한 사건이다. 직접 빌린 돈과 남의 빚을 보증한 부분을 나누어 읽고, 두 부분의 결론을 직접 써 본다. ‘목차와 검색’에서 사건번호·조문·기출 연도로 찾을 수 있다.
 
+**[기출 암기장](index.html#notebook)** · 설문 102개를 연도, 시험, 쟁점과 사건번호로 찾는다. 답을 쓴 뒤 근거를 대조하면 다시 읽을 판단을 표시할 수 있다. [분기별 판결](index.html#quarters)에서는 선례와 다른 사실을 쓰고 실제 주문과 대조한다.
+
+[커피숍 폐점](index.html#shop) · [창호공사와 부당이득](index.html#benefit) · [아파트 임차인](index.html#tenant) · [체불임금과 버스](index.html#wages) · [토지거래허가구역 해제](index.html#permit)
+
 [추심명령과 상계 · 2011년 법행](index.html#standing) · [가압류와 가처분 · 2009년 법무사](index.html#registration) · [조문 연혁과 경과규정](index.html#changes)
 
 [공탁금 사건과 2007년 법무사 시험](index.html#deposit) · [두 사건 비교](index.html#pairs) · [연도별 기출](index.html#years) · [판단별 쓰기](index.html#group) · [선행판결 대조](index.html#compare)

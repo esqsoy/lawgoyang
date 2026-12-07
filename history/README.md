@@ -2,6 +2,10 @@
 
 [현재 인계로 돌아가기](../HANDOFF.md) · [현행 기록 원칙](../PRINCIPLES.md#8-기록하는-법)
 
+## 2026년 12월 8일 · 기출 암기장과 분기별 판결을 합치기 전
+
+[당시 인계 원문](https://github.com/esqsoy/lawgoyang/blob/665becfcdf4f3da7ead488e64ab597a4597a357f/HANDOFF.md) · [판단별 근거와 시점](https://github.com/esqsoy/lawgoyang/blob/665becfcdf4f3da7ead488e64ab597a4597a357f/data/reading/questions.json) · [당시 열람본의 전체 원고](https://github.com/esqsoy/lawgoyang/tree/665becfcdf4f3da7ead488e64ab597a4597a357f/data/reading). 허가구역과 임금 사건을 고른 이유 및 교차 검수 질문을 그대로 보존했다.
+
 ## 2026년 12월 8일 · 추심명령과 가처분을 검수하기 전
 
 [검수 전 인계 원문](https://github.com/esqsoy/lawgoyang/blob/ad384d5c863fd40ef1875fbcd7b92b00d96e2aaf/HANDOFF.md) · [당시의 판단과 근거](https://github.com/esqsoy/lawgoyang/blob/ad384d5c863fd40ef1875fbcd7b92b00d96e2aaf/data/reading/questions.json). 당시에는 문언 차이 23개 배점 묶음만 세었고 2009년의 등기 절차는 미확인이었다.

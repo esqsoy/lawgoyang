@@ -139,7 +139,40 @@ def assemble():
     questions = read(EDIT/'questions.json')
     summary = question_check.check(questions,apps)
     print('배점 묶음·판단·판결 연결', *summary)
-    _, _, traces = history.audit()
+    periods, _, traces = history.audit()
+    notes = {}
+    for file in sorted(EDIT.glob('quarter-????.json')):
+        year=file.stem[-4:]
+        reviewed=read(file)
+        require(set(reviewed)=={no for q,rows in periods.items() if q.startswith(year) for no,_,_ in rows},year+' 분기 대조')
+        notes.update(reviewed)
+    require(set(notes)=={n for rows in periods.values() for n,_,_ in rows},'분기별 판결 누락')
+    quarters = []
+    for y in range(2016,history.END.year+1):
+        for i in range(1,5):
+            key = f'{y}Q{i}'
+            if key>history.quarter(history.END.strftime('%Y%m%d')): break
+            items = []
+            for no,old,new in periods[key]:
+                doc = links.case_document(no)
+                note = notes.get(no)
+                if note:
+                    decision=note['decision']+note['limits']
+                    order=doc['body'].split('【주 문】',1)[1].split('【이 유】',1)[0]
+                    for term in ('파기','기각','각하','취소','이송'):
+                        require(term not in order or term in decision, (no,term))
+                    require('환송' not in order or any(t in decision for t in ('돌려보','환송','돌려 보','돌아','다시 심리')),no)
+                    require(all(note[k].strip() for k in ('title','prior','question','decision','limits')),no)
+                    require(set(note['refs'])<=history.numbers(doc['body']+chr(10)+doc['refs_cases']),no)
+                    require(note['refs']==old+new+(['2002다52657'] if no=='2016다211309' else []),no)
+                for n in old+new:
+                    before = links.case_document(n)
+                    require(history.quarter(before['date'])<key and (n in old)==(before['date']<'20160101'),n)
+                    sources[n] = before['serial']
+                items.append(dict(no=no,date=doc['date'],serial=doc['serial'],name=doc['name'],kind=doc['kind'],
+                                  old=old,new=new,note=note,card=next(k for k,c in cards.items() if c['case']['no']==no)))
+            quarters.append(dict(key=key,items=sorted(items,key=lambda v:v['date'])))
+    sources['2002다52657']='194367'
     for n, row in traces.items():
         for m in row['mentions']:
             sources[m['no']] = m['serial']
@@ -166,12 +199,13 @@ def assemble():
                          and any(row['code'] in n['laws'] for n in v['nodes'])]
         require(row['groups'],row['code'])
     studies = {}
-    for key in ['registration','standing']:
+    for key in ['registration','standing','wages','permit','tenant','benefit','shop']:
         item = read(EDIT/(key+'.json'))
         studies[key] = item
         group = questions['groups'][item['group']]
         require(set(item['laws'])<={c for n in group['nodes'] for c in n['laws']},key)
         require(set(r for r,_ in item['judgment'])==set('사실관계 주장 쟁점 조문 법리 적용 주문'.split()),key)
+        require(all(t.strip() for t in item.get('rules',[])),key)
         require(len(item['memory'])==2 and all(item['memory']) and len(item['check'])>=3,key)
         refs = {r['no']:r for r in questions['cases'] if item['group'] in r['targets']}
         item['refs'] = {}
@@ -180,6 +214,10 @@ def assemble():
                 r = refs[no]
                 extracts = [x['needle'] for x in questions['cases'] if x['no']==no and item['group'] in x['targets']]
                 item['refs'][no] = dict(date=r['date'],serial=r['serial'],extracts=extracts)
+            elif no in questions['later']:
+                later=questions['later'][no]
+                require(later['date'][:4]>item['group'].split('-')[1] and later['serial'].isdigit() and later['quote'],no)
+                item['refs'][no] = later
             else:
                 r = links.case_document(no)
                 needle = '채무자의 제3채무자에 대한 채권에 관하여 추심명령이 있더라도'
@@ -188,7 +226,32 @@ def assemble():
                         ('99다23888' if no=='2021다252977' else '2021다252977') in history.numbers(r['body']), no)
                 item['refs'][no] = dict(date=r['date'],serial=r['serial'],quote=quote)
         require(item['no'] in item['refs'],key)
-    return dict(studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
+        for title,*paragraphs in item['model']:
+            require(title and paragraphs and all(paragraphs),key)
+            for para in paragraphs:
+                for sentence in para:
+                    require(len(sentence) in (2,4) and sentence[1].strip() and
+                            sentence[0] in '사실관계 주장 쟁점 조문 법리 적용 주문 보론'.split(),key)
+                    if len(sentence)==4:
+                        require(sentence[2] in item['refs'] and sentence[3].strip(),sentence[2])
+    import hashlib
+    from datetime import datetime
+    for key,items in read(EDIT/'event-laws.json').items():
+        study=studies[key]
+        year=study['group'].split('-')[1]
+        dates=set()
+        for v in items:
+            dt=v['day']+'01' if len(v['day'])==6 else v['day']
+            datetime.strptime(dt,'%Y%m%d')
+            marker=(v['day'],v['code'])
+            require(marker not in dates and v['ef']<=dt and str(v['mst']).isdigit(),marker)
+            dates.add(marker)
+            ref=questions['laws'][v['code']][year]
+            require(v['code'] in study['laws'] and v['name']==ref['name'] and
+                    hashlib.sha256(v['text'].encode()).hexdigest()==v['sha256'] and
+                    v['same']==(''.join(v['text'].split())==''.join(ref['text'].split())),marker)
+        study['events']=items
+    return dict(quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
 
 
 def render():

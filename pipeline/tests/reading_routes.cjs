@@ -46,6 +46,49 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    assert.equal(await p.locator('#page .routeStep').count(),4);
    await click('#next [data-group]');assert.equal(await p.locator('#paper textarea').count(),6);
    await click('#examCheck');assert.equal(await p.locator('#paper [data-route="deposit"]').count(),6);
+   for(const [key,events,term] of [['shop',3,'1억 9,500만 원'],['benefit',0,'7,488만 9,848원'],['tenant',2,'2008다65617'],['permit',4,'98다40459'],['wages',3,'제37조']]){
+    await route(key);await p.reload();
+    assert.equal(await p.locator('.event').count(),events);
+    assert.ok((await p.innerText('#page')).includes(term));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.equal(await p.locator('#page .event a').count(),{shop:4,benefit:0,tenant:3,permit:5,wages:6}[key]);
+    await p.check('#every');
+    assert.equal(await p.locator('.annotated span.active').count(),{shop:14,benefit:7,tenant:20,wages:21,permit:48}[key]);
+    await p.locator('.annotated sup a').first().click();await p.reload();
+    assert.ok(await p.locator('.notes li:target').count());
+    await p.click('.notes li:target a[href^="#"]');
+    assert.equal(await p.locator('sup:target').count(),1);
+    if(key==='permit')assert.equal(await p.locator('#studyRule ~ .standard').count(),3);
+   }
+   await route('notebook');assert.equal(await p.locator('.bookOpen').count(),102);
+   await p.fill('#bookQuery','2008다 65617');await p.selectOption('#bookYear','2009');await p.selectOption('#bookExam','법무사');
+   await click('#bookRows .bookOpen');await p.reload();assert.equal(await p.inputValue('#groups'),'법무사-2009-민법-1-1');
+   await p.fill('#q0','열쇠를 건넨 경위');await click('#examCheck');await p.selectOption('#grade0','again');
+   await route('notebook');await p.selectOption('#bookFilter','again');assert.equal(await p.locator('.bookOpen').count(),1);
+   await click('.bookOpen');await click('#examCheck');assert.equal(await p.inputValue('#grade0'),'again');
+   await p.fill('#q0','인도 경위');assert.equal(await p.inputValue('#grade0'),'');
+   await route('notebook');assert.equal(await p.locator('.bookOpen').count(),0);
+   await route('quarters');assert.equal(await p.locator('#routeList option').count(),44);
+   await p.fill('#q-183411','전부명령');await p.reload();assert.equal(await p.inputValue('#q-183411'),'전부명령');
+   assert.equal(await p.locator('#routeText textarea').count(),2);
+   await p.selectOption('#review-183411','reason');await p.reload();assert.match(await p.innerText('#yearReview'),/이유까지 1/);
+   await p.fill('#q-183411','수령권한');assert.equal(await p.inputValue('#review-183411'),'');
+   await p.fill('#q-183411',' ');assert.ok(await p.isDisabled('#review-183411'));
+   await click('#next button:last-child');assert.match(await p.innerText('#routeText'),/2002다52657/);
+   const qreport=await p.evaluate(()=>{
+    let n=0,bad=[];
+    for(const [i,q] of BOOK.quarters.entries()){
+     $('routeList').selectedIndex=i;$('routeList').dispatchEvent(new Event('change'));
+     n+=$('routeText').querySelectorAll('[data-card]').length;
+     if($('routeText').querySelectorAll('textarea').length!==q.items.length||$('routeText').querySelectorAll('select').length!==q.items.length)bad.push(q.key);
+     if(document.documentElement.scrollWidth>innerWidth||/원문 미확보|undefined/.test($('routeText').innerText))bad.push(q.key)
+    }
+    return [n,bad]
+   });assert.deepEqual(qreport,[79,[]]);
+   await p.goto(url+'#quarters/2016Q4');await p.waitForSelector('#q-183674');await p.reload();
+   assert.match(await p.innerText('#routeText'),/차임/);
+   assert.equal(await p.locator('#yearReview [data-paper]').count(),0);
+   await p.goto(url+'#quarters/2017Q1');await p.waitForSelector('#yearReview [data-paper]');
+   await p.locator('#yearReview [data-paper]').first().click();assert.match(await p.innerText('#routeText h2'),/2017년/);
    await route('standing');await p.reload();
    assert.equal(await p.locator('#page .timeline li').count(),8);
    await p.fill('#studyNote','압류 시점');await p.reload();
@@ -58,7 +101,8 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    assert.equal(await p.locator('#page blockquote').count(),2);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await click('#next [data-group]');assert.equal(await p.locator('#paper textarea').count(),9);
-   await click('#page [data-route="standing"]');await click('#next [data-route="registration"]');
+   await click('#page [data-route="standing"]');await click('#next [data-route="tenant"]');
+   await click('#next [data-route="registration"]');
    await p.reload();assert.equal(await p.inputValue('#studyNote'),'');
    assert.match(await p.innerText('#page'),/직권으로 말소/);
    assert.match(await p.innerText('#studyRule'),/집행 순서/);
@@ -115,7 +159,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
     return {overflow,invalid,nodes,refs,comparisons,checks,changes,cited:chronological.length};
    });
    console.log(width,report);assert.deepEqual(errors,[]);assert.deepEqual(report.invalid,[]);assert.deepEqual(report.overflow,[]);
-   assert.equal(report.nodes,445);assert.equal(report.comparisons,250);assert.equal(report.checks,84);
+   assert.equal(report.nodes,445);assert.equal(report.comparisons,250);assert.equal(report.checks,85);
    assert.equal(report.cited,32);assert.equal(report.changes,23);await p.close();
   }
  }finally{await browser.close()}

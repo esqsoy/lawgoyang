@@ -6,8 +6,8 @@ const chapters=['소멸시효','보증과 구상','법정지상권','시효이�
 for(const [no,label] of [['2000다11102','가압류와 확정판결'],['2006다68940','거래와 채무승인'],['2011다76105','판결 뒤의 보증'],['86다카1569','연장된 시효기간']]){
  if(opinions[no]){starter.push(all.find(c=>c.case.no===no).id);chapters.push(label)}
 }
-const roles=['사실관계','주장','쟁점','조문','법리','적용','주문'];
-const colors=[['#e7f1f9','#235978'],['#f4ebfc','#754489'],['#fff3d4','#8c5912'],['#fbe6da','#943f21'],['#e0f2e9','#136352'],['#eaeafa','#49498d'],['#fae4e7','#8e3045']];
+const roles=['사실관계','주장','쟁점','조문','법리','적용','주문','보론'];
+const colors=[['#e7f1f9','#235978'],['#f4ebfc','#754489'],['#fff3d4','#8c5912'],['#fbe6da','#943f21'],['#e0f2e9','#136352'],['#eaeafa','#49498d'],['#fae4e7','#8e3045'],['#e9ecef','#485767']];
 const exams={법:'법무사',원:'법원행정고시',입:'입법고시',변:'변호사시험',리:'변리사'};
 const prefix='lawgoyang-reading-v1-',memory=new Map();
 let mode='read',id=starter[0],timer,selected=new Set(),task='rule',queue=[],position=-1,storeOK=true;
@@ -52,6 +52,11 @@ function diagram(n){
  const data={
  '2000다62476':['아내와 세 자녀가 물려받은 두 채무',['망인이 빌린 돈','상속인들이 주채무자'],['다른 세 사람이 빌린 돈','상속인들은 연대보증인']],
  '2003다33004':['매수인 명의의 같은 땅',['매도인 · 1996. 9. 11.','이전등기 말소청구권을 가처분으로 보전'],['공사대금 채권자 · 1998. 5. 27.','공사대금을 받으려고 가압류']],
+ '98다8554':['계약 종료와 폐점',['볼링장 · 실제 판결','계약이 끝난 뒤에도 영업했다'],['커피숍 · 기출','계약이 끝나기 전에 폐점했다']],
+ '99다66564':['수급인 · 창호공사를 마친 피고',['도급인 · 지분 ¼','일을 맡기고 대금을 약속했다'],['원고 · 지분 ½','동의하지 않았지만 지분 가치가 올랐다']],
+ '2006다33357':['실제 사건 · 근로자의 체불임금',['근로자 대표','회사의 버스를 대물변제로 받았다'],['근로복지공단','체당금을 지급하고 양도계약의 취소를 구했다']],
+ '98다40459':['서로 다른 두 해제',['계약 해제','매도인의 의사표시가 계약을 없앴는가'],['허가구역 지정 해제','공법상 제한이 사라진 뒤 계약은 어떻게 되는가']],
+ '2008다65617':['분양계약과 임대차',['분양회사와 수분양자','분양계약 해제로 소유권에 어떤 영향이 있는가'],['수분양자와 임차인','임대할 권한과 대항요건이 있었는가']],
  'standing':['갑이 을에게 받을 부품 대금 7,000만 원',['병 · 압류와 추심명령','2,500만 원에 관해 직접 추심할 권한'],['정 · 가압류','4,500만 원에 대한 보전처분']],
  '2000나4135':['공탁금 3,210만 원',['회수 · 원고가 도로 찾을 권리','공탁 유효 판결 확정으로 소멸'],['출급 · 피고가 받을 권리','다른 채권자에게 돈이 지급되어 상실']],
  '91다37553':['보증인 한 사람과 신용보증기금',['실제로 갚은 돈','얼마가 남았는가'],['기금이 면제한 돈','누구에게 효력이 미치는가']],
@@ -59,8 +64,8 @@ function diagram(n){
  }[n];if(!data)return '';
  return `<div class="diagram"><b>${data[0]}</b><div class="fork">${data.slice(1).map(([t,s])=>`<div><strong>${t}</strong><span>${s}</span></div>`).join('')}</div></div>`
 }
-function prose(rows,n){
- const labels=roles.filter(k=>rows.some(r=>r[0]===k));
+function prose(rows,n,extra=[]){
+ const labels=roles.filter(k=>extra.includes(k)||rows.some(r=>r[0]===k));
  const style=k=>`--tone:${colors[roles.indexOf(k)][0]};--stripe:${colors[roles.indexOf(k)][1]}`;
  const notes=opinions[n]?.noteAt||[];
  const first=rows.findIndex(r=>r[0]!=='사실관계');
@@ -220,7 +225,13 @@ function practice(c){
 const material=BOOK.questions;
 const groups=Object.keys(material.groups).sort((a,b)=>a.split('-')[1].localeCompare(b.split('-')[1])||a.localeCompare(b,'ko',{numeric:true}));
 let chosen='',examView='group';
-const views=['group','years','compare','pairs','deposit','registration','standing','changes'];
+const views=['quarters','notebook','group','years','compare','pairs','deposit','changes',...Object.keys(BOOK.studies)];
+function openGroup(g,remember=true){
+ if(!Object.hasOwn(material.groups,g))return;
+ chosen=g;startView('group',false);
+ if(remember&&hash()!=='group/'+g)location.hash='group/'+encodeURIComponent(g)
+}
+function isGroup(k){return k.startsWith('group/')&&Object.hasOwn(material.groups,k.slice(6))}
 function startView(view,remember=true){
  if(!views.includes(view))return;
  $('library').close();mode='exam';examView=view;
@@ -248,6 +259,8 @@ function historicalLaw(code,y){
  return `<section class="changeNote"><h3>${esc(change.kind)} · ${esc(b.name)} ${esc(b.label)}</h3><p>${esc(change.change)}</p><p>${esc(change.effect)}</p><a href="${esc(change.url)}" target="_blank" rel="noopener">${a?'개정 근거와 부칙':'등기예규 제1061호 원문'}</a>${later}</section>`+earlier+print(b,a?'2015년 말 · 문언 차이':'2015년 말 · 비교용')
 }
 function exerciseGroup(c){
+ if(examView==='quarters'){quarterPage();return}
+ if(examView==='notebook'){notebookPage();return}
  if(Object.hasOwn(BOOK.studies,examView)){studyPage(examView);return}
  if(examView==='changes'){changePage();return}
  if(examView==='deposit'){depositPage();return}
@@ -267,12 +280,17 @@ function exerciseGroup(c){
  <p class="caption">${a.middle?'중간 판단　':''}${a.parents.length?'먼저 볼 판단 '+a.parents.map(k=>questions.findIndex(q=>q.key===k)+1).join(', '):''}</p>
  <textarea id="q${i}" rows="3" placeholder="누구의 어떤 권리가 문제일까?"></textarea><div id="model${i}"></div></div>`).join('')}</div>
  <div class="row"><small>작성한 내용은 이 브라우저에 저장돼.</small><button class="primary" id="examCheck">판단별 근거 대조</button></div><div id="appendix"></div>`;
- $('groups').onchange=()=>{chosen=$('groups').value;exerciseGroup(c)};
- questions.forEach((a,i)=>{const el=$('q'+i),key='exam-'+g+'-'+a.key;el.value=get(key);el.oninput=()=>put(key,el.value)});
+ $('groups').onchange=()=>openGroup($('groups').value);
+ questions.forEach((a,i)=>{const el=$('q'+i),key='exam-'+g+'-'+a.key;el.value=get(key);el.oninput=()=>{put(key,el.value);put('grade-'+g+'-'+a.key,'');const status=$('grade'+i);if(status)status.value=''}});
  $('examCheck').onclick=()=>{
  questions.forEach((a,i)=>{
- const names=a.laws.map(code=>{const v=material.laws[code][year];return v?v.name+' '+v.label:'해당 연도 조문 미확인'}).join(' · ');
+ const names=a.laws.map(code=>{const v=material.laws[code][year];return v?v.name+' '+v.label:'등기예규 제1061호 2. 나.'}).join(' · ');
  $('model'+i).innerHTML=`<small>${esc(names)}</small>`+references(g,a)+rows.filter(x=>x.key===a.key).map(x=>`<div class="standard"><span class="pill">${x.status}${x.separate?' · 다른 대목':''}${x.period>year?' · 후행판결':x.period===year?' · 같은 해 선고':''}</span>${esc(x.reason)}<div class="related">${button(x.card,x.card.replace('#',' 판시 ')+' 읽기')}</div></div>`).join('')
+ });
+ questions.forEach((a,i)=>{
+  const k='grade-'+g+'-'+a.key;
+  $('model'+i).insertAdjacentHTML('beforeend',`<label class="grade">내 검토 <select id="grade${i}"><option value="">아직 표시 안 함</option><option value="again">다시 볼 판단</option><option value="read">근거 대조 마침</option></select></label>`);
+  const status=$('grade'+i);status.value=get(k);status.onchange=()=>put(k,status.value)
  });
  const related=material.relations.filter(e=>e.source===g||e.target===g);
  $('appendix').innerHTML=`<h2>한 배점에 묶인 이유</h2><p>${esc(group.structure)}</p><small>편집 과정에서 세운 가설이야.</small>`+
@@ -287,7 +305,7 @@ function exerciseGroup(c){
 let sequence=starter.slice();
 function render(){
  const c=cards[id],n=number(c),o=opinions[n];
- document.title=(mode==='exam'?{group:'판단별 쓰기',years:'연도별 기출',compare:'선행판결 대조',pairs:'두 사건 비교',deposit:BOOK.deposit.title,changes:'조문 연혁',standing:BOOK.studies.standing.title,registration:BOOK.studies.registration.title}[examView]:title(c))+' · 법학고양';
+ document.title=(mode==='exam'?BOOK.studies[examView]?.title||{quarters:'분기별 판결',notebook:'기출 암기장',group:'판단별 쓰기',years:'연도별 기출',compare:'선행판결 대조',pairs:'두 사건 비교',deposit:BOOK.deposit.title,changes:'조문 연혁'}[examView]:title(c))+' · 법학고양';
  $('chapters').innerHTML=starter.map((key,i)=>`<button data-card="${key}" class="${id===key?'on':''}"><strong>${chapters[i]}</strong><span>${esc(number(cards[key]))}</span></button>`).join('');
  $('intro').innerHTML=`<div class="tagline"><span>${esc(c.case.court)} ${date(c.case.date)} ${esc(n)}${c.case.en_banc?' 전원합의체':''}</span>${source(n,'판결 전문')}</div><h1>${esc(mode==='read'?title(c):chapter(c))}</h1><p class="lead">${esc(mode==='read'?(o?.lead||c.cue):mode==='write'?'판결의 사실관계를 읽고, 쟁점에 대한 판단을 직접 써 봐.':c.cue)}</p>${mode==='read'?warning(c):!c.status.current?'<p class="notice">변경 전 판례를 당시 기준으로 재현하는 연습이야. 대조할 때 변경된 법리도 함께 확인해.</p>':c.confidence!=='확실'?'<p class="notice">추가 확인이 필요한 카드야.</p>':''}`;
  document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('on',mode===b.dataset.mode);b.setAttribute('aria-pressed',String(mode===b.dataset.mode))});
@@ -308,13 +326,18 @@ function navigate(key){
  render();window.scrollTo(0,0);$('main').focus({preventScroll:true})
 }
 function hash(){try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}}
-window.addEventListener('hashchange',()=>{const k=hash()||starter[0];if(views.includes(k)){if(mode!=='exam'||examView!==k)startView(k,false);return}if((k!==id||mode==='exam')&&Object.hasOwn(cards,k)){id=k;mode='read';render();window.scrollTo(0,0)}});
+window.addEventListener('hashchange',()=>{const k=hash()||starter[0];if(restoreSection(k))return;if(isGroup(k)){if(mode!=='exam'||examView!=='group'||chosen!==k.slice(6))openGroup(k.slice(6),false);return}if(views.includes(k)){if(mode!=='exam'||examView!==k)startView(k,false);return}if((k!==id||mode==='exam')&&Object.hasOwn(cards,k)){id=k;mode='read';render();window.scrollTo(0,0)}});
 document.querySelector('.brand').onclick=e=>{e.preventDefault();sequence=starter.slice();navigate(starter[0])};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.paper!==undefined){
+  const row=paperList[Number(b.dataset.paper)];if(!row)return;
+  if(!['all','court',row.a.exam].includes(track))track='court';
+  put('track',track);put('question-'+track,row.key);startView('years');return
+ }
  if(b.dataset.examView){startView(b.dataset.examView);return}
  if(b.dataset.route){startView(b.dataset.route);return}
- if(b.dataset.group){examView='group';if(location.hash!=='#group')location.hash='group';chosen=b.dataset.group;render();window.scrollTo(0,0);return}
+ if(b.dataset.group){openGroup(b.dataset.group);return}
  if(b.dataset.card){
  if(b.closest('#hits')){sequence=queue.slice();$('library').close()}
  else if(b.closest('#chapters'))sequence=starter.slice();
@@ -322,7 +345,7 @@ document.addEventListener('click',e=>{
  }else if(b.dataset.list)browse(b.dataset.list);
  else if(b.dataset.mode){
    if(b.dataset.mode==='exam'){startView(examView);return}
-   if(views.includes(hash()))history.replaceState(null,'','#'+encodeURIComponent(id));
+   if(views.includes(hash())||isGroup(hash()))history.replaceState(null,'','#'+encodeURIComponent(id));
    mode=b.dataset.mode;render()
  }
 });
@@ -336,4 +359,4 @@ $('page').addEventListener('change',e=>{
 });
 try{selected=new Set(JSON.parse(get('roles')||'[]').filter(r=>roles.includes(r)))}catch{}
 const first=Object.hasOwn(cards,hash())?hash():get('last');if(Object.hasOwn(cards,first))id=first;
-if(views.includes(hash()))startView(hash(),false);else render();
+if(restoreSection(hash())){}else if(isGroup(hash()))openGroup(hash().slice(6),false);else if(views.includes(hash()))startView(hash(),false);else render();
