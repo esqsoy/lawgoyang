@@ -97,9 +97,18 @@ def report():
                 lines.append(f"- {year}년 {exam} {subject} 제{num}문 ({sub}) · {labels}")
             lines.append('')
     lines.extend([f'## 같은 사건에서 근거 구절 전체를 포함하지 않는 카드 {len(pending)}장', '',
-        '같은 쟁점을 다른 말로 설명했을 수도 있다. 원문에서 두 대목을 읽기 전에는 합치거나 버리지 않는다.', ''])
-    for file, c, _ in pending:
+        '[판단별 재검토](../reading/secondary.json)에서 같은 사건의 다른 대목을 실제로 적용할 수 있는지 확인했다. 아래 카드마다 판단 번호와 직접·보충·구별을 표시했다. 같은 판단이 두 검색어에 걸리면 한 번만 센다.', ''])
+    secondary = load(LAW/'data/reading/secondary.json')
+    mixed = [item for item in linked if any(a['card']==item[1]['id'] for a in secondary)]
+    for file, c, _ in pending+mixed:
+        if mixed and file==mixed[0][0]:
+            lines.extend(['', '## 일부 판단만 구절이 일치하여 나머지를 따로 검토한 카드', ''])
         lines.append(f"- [{c['id']}](../precedents/{file}) · {c['rule_parts'][0]['part']}")
+        for a in secondary:
+            if a['card']==c['id']:
+                exam, year, _, num, sub = a['group'].split('-')
+                name = index['labels'][a['group']][a['key']]
+                lines.append(f"  - {year}년 {exam} 제{num}문 ({sub}) · 판단 {name} · **{a['status']}** · {a['reason']}")
     lines.extend(['', '## 다시 확인하는 법', '',
         '카드의 인용문과 위 검색 구절을 같은 판결 이유에서 찾는다. 기출의 판단별 적용 여부와 수정 이유는 [공동 장부](../../WORK_LOG.md)에 남긴다. 이 목록은 법학고양에서 `python3 -I pipeline/reading_links.py --check`로 대조하고, 원장 수정 뒤 `--write`로 갱신한다.'])
     return '\n'.join(lines)+'\n'

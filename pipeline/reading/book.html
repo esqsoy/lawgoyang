@@ -12,6 +12,8 @@
 <div class="layout">
 <aside id="rail"><h2>판결을 따라 읽기</h2><nav id="chapters"></nav>
 <button class="catalogButton" id="browse">전체 판례 찾기</button>
+<button class="catalogButton lower" data-route="deposit">공탁금 사건 · 하급심</button>
+<button data-route="years" class="inline">연도별 기출 읽기</button>
 <section id="progress"></section>
 <div class="archive"><a href="proto.html">기존 조문 훈련</a><a href="land.html">법정지상권 사례집</a><a href="mortgage.html">저당권과 가등기담보</a><a href="study.html">이전 독학판</a></div>
 @TRANSFER@
@@ -27,7 +29,7 @@
 <div class="catalogHead"><div class="row"><h2 id="catalogTitle">판례 찾기</h2><button id="close">닫기</button></div>
 <input type="search" id="query" placeholder="사건번호, 조문, 쟁점, 기출 연도" aria-label="판례 검색">
 <div class="row"><select id="filter" aria-label="학습 범위"></select><span id="count" role="status"></span></div></div>
-<div id="hits"></div></dialog>
+<div class="choice quick"><button data-route="years">연도별 기출 읽기</button><button data-route="compare">선행판결 대조</button><button data-route="pairs">두 사건 비교</button><button data-route="deposit">공탁금 사건</button></div><div id="hits"></div></dialog>
 <div id="toast" role="status"></div>
 <script>const BOOK=@DATA@;
 var RT_CONFIG={game:'법학고양',app:'lawgoyang-records',prefix:'lawgoyang-',skip:[],kinds:{progress:'^lawgoyang-progress-v1$',missed:'^lawgoyang-(stage|missed)-v1$'}};

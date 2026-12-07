@@ -8,6 +8,9 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
 import reading_links as links
 import check_lineage
+sys.path.insert(0,str(HERE))
+import history
+import question_check
 
 read = links.load
 DATA = ROOT / 'data'
@@ -58,6 +61,8 @@ def assemble():
         out['slots'] = [[s['frame'][2:], frames[s['frame']][s['node']], s['status']] for s in c['slots']]
         out['articles'] = []
         refs = [(a['law'],a['jo']) for a in c['articles']]
+        if no=='2011다76105':
+            refs.extend([('민법','165'),('상법','3')])
         if no=='2000다62476':
             refs.insert(1, ('민법','440'))
         if no=='91다37553':
@@ -82,13 +87,25 @@ def assemble():
     apps = read(EDIT/'applications.json')
     require(len(apps)==len(expected) and {(a['card'],a['group'],a['key']) for a in apps}==expected,
             '기출 판단과 검수 내역 불일치')
+    pending = links.match_cards()[3]
+    more = read(EDIT/'secondary.json')
+    needed = {(c['id'],g,k) for _,c,_ in pending+links.match_cards()[2] for r in index['references']
+              if r['no']==c['case']['no'] for g,keys in r['targets'].items() for k in keys} - expected
+    require(len(more)==len(needed) and {(a['card'],a['group'],a['key']) for a in more}==needed,
+            '사건번호만 일치한 카드와 검토 내역 불일치')
+    for a in more:
+        a['separate'] = True
+    apps.extend(more)
     for a in apps:
         require(a['reason'] and a['status'] in ('직접','보충','구별','보류'),a)
         a['label'] = index['labels'][a['group']][a['key']]
         year = a['group'].split('-')[1]
         a['period'] = cards[a['card']]['case']['date'][:4]
         require(a['period']<=year or a['status']!='직접', a)
-    opinions = {d['no']:d for d in read(EDIT/'opinions.json')}
+    edited = read(EDIT/'opinions.json') + read(EDIT/'waiver.json')
+    edited.extend(read(EDIT/'limitation.json'))
+    opinions = {d['no']:d for d in edited}
+    require(len(opinions)==len(edited), '중복 판결 편집본')
     discharge = read(EDIT/'discharge.json')
     for no, quote, focus in discharge['quotes']:
         require(no=='91다37553' and links.case_document(no)['body'].count(quote)==1 and quote.count(focus)==1, no)
@@ -106,14 +123,38 @@ def assemble():
             citations.append(dict(edge,target=line['target']))
     if (EDIT/'extra-citations.json').exists():
         citations.extend(read(EDIT/'extra-citations.json'))
+    for x in read(EDIT/'comparisons.json'):
+        before = links.case_document(x['source'])
+        require(before['date']<='20151231' and links.case_document(x['target'])['date']>='20160101'
+                and x['observation'].strip(),x['card'])
+        citations.append(dict(x, serial=before['serial'],date=before['date'],link='선행 문언과 대조'))
+    require(len({(x['target'],x['source'],x['card'],x['target_text']) for x in citations})==len(citations),'중복 계보')
     for e in citations:
         before, after = [links.case_document(e[k]) for k in ('source','target')]
         require(e['card'] in cards and cards[e['card']]['case']['no']==e['target'] and
                 e['source_text'] in before['body'] and e['target_text'] in after['body'] and
-                e['source'] in after['body'] and e['shared'] and
+                e['source'] in history.numbers(after['body']) and e['shared'] and
                 all(e['shared'] in e[k] for k in ('source_text','target_text')) and
                 e['serial']==before['serial'] and e['date']==before['date']<after['date'],e['source'])
-    return dict(cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
+    questions = read(EDIT/'questions.json')
+    summary = question_check.check(questions,apps)
+    print('배점 묶음·판단·판결 연결', *summary)
+    _, _, traces = history.audit()
+    for n, row in traces.items():
+        for m in row['mentions']:
+            sources[m['no']] = m['serial']
+    pairs = read(EDIT/'pairs.json')
+    require(len({(x['first'],x['second']) for x in pairs})==len(pairs),'중복 비교')
+    for pair in pairs:
+        require(all(pair[k] in cards for k in ('first','second')) and
+                cards[pair['first']]['case']['no']!=cards[pair['second']]['case']['no'] and
+                all(pair[t].strip() for t in 'title question firstFact secondFact firstReason secondReason common boundary'.split()), pair)
+    deposit = read(EDIT/'deposit.json')
+    require(set(r for r,_ in deposit['judgment'])==set('사실관계 주장 쟁점 조문 법리 적용 주문'.split()),'공탁 사건 서술')
+    require(all(all(deposit[k]==r[k] for k in ('no','date','court','serial')) for r in questions['lower']), '하급심 표제')
+    keys = [k for r in questions['lower'] for k in r['targets'][deposit['group']]]
+    require(sorted(keys)==sorted(n['key'] for n in questions['groups'][deposit['group']]['nodes']), '하급심 대조 범위')
+    return dict(deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
 
 
 def render():
@@ -124,7 +165,7 @@ def render():
     require(len(transfer)<3000,'기록 옮기기 범위')
     for key, value in [('CSS',(HERE/'book.css').read_text()),('TRANSFER',transfer),
                        ('RECORDS',(HERE.parent/'record-transfer.js').read_text()),
-                       ('JS',(HERE/'book.js').read_text()),
+                       ('JS',(HERE/'book.js').read_text().replace('/* ROUTES */',(HERE/'routes.js').read_text())),
                        ('DATA',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))]:
         require(shell.count('@'+key+'@')==1,key)
         shell = shell.replace('@'+key+'@',value)
