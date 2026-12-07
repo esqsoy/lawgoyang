@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>법학고양 · 민법 판결 읽기</title><style>@CSS@</style></head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#2000다62476%231" aria-label="법학고양 첫 판결"><svg viewBox="0 0 44 40" width="37" height="34" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M9 21Q6 17 9 4L17 10Q22 8 27 10L35 4Q38 16 35 21M4 21Q14 20 22 26Q30 20 40 21L39 34Q30 33 22 38Q14 33 5 34Z M22 26V37 M15 16v2M29 16v2M20 20l2 1 2-1"/></g></svg>법학고양</a>
+<span class="sub">민법 판례 읽기</span>
+<button id="contents" aria-haspopup="dialog">목차와 검색</button>
+<button id="font" aria-label="글자 크기 바꾸기">가<span>가</span></button>
+<button id="save" aria-label="책갈피" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></button>
+</div></header>
+<div class="layout">
+<aside id="rail"><h2>판결을 따라 읽기</h2><nav id="chapters"></nav>
+<button class="catalogButton" id="browse">전체 판례 찾기</button>
+<section id="progress"></section>
+<div class="archive"><a href="proto.html">기존 조문 훈련</a><a href="land.html">법정지상권 사례집</a><a href="mortgage.html">저당권과 가등기담보</a><a href="study.html">이전 독학판</a></div>
+@TRANSFER@
+<small class="merge">기록 파일에 작성한 글도 포함돼. 두 기기의 같은 항목은 이 기기 내용을 유지해.</small>
+</aside>
+<main id="main" tabindex="-1">
+<div id="intro"></div>
+<nav id="modes" aria-label="학습 방식"><button data-mode="read">판결 읽기</button><button data-mode="recall">문장 암기</button><button data-mode="write">답안 쓰기</button><button data-mode="exam">기출 대조</button></nav>
+<div id="page"></div>
+<nav id="next"></nav><footer>법학고양 · 민법<br>판결문을 읽기 쉽게 편집한 학습 자료야. 조문은 표시된 시행일의 수록본이고, 판결의 효력과 적용 시점은 각 사건의 원문과 부칙을 함께 확인해.</footer>
+</main></div>
+<dialog id="library" aria-labelledby="catalogTitle">
+<div class="catalogHead"><div class="row"><h2 id="catalogTitle">판례 찾기</h2><button id="close">닫기</button></div>
+<input type="search" id="query" placeholder="사건번호, 조문, 쟁점, 기출 연도" aria-label="판례 검색">
+<div class="row"><select id="filter" aria-label="학습 범위"></select><span id="count" role="status"></span></div></div>
+<div id="hits"></div></dialog>
+<div id="toast" role="status"></div>
+<script>const BOOK=@DATA@;
+var RT_CONFIG={game:'법학고양',app:'lawgoyang-records',prefix:'lawgoyang-',skip:[],kinds:{progress:'^lawgoyang-progress-v1$',missed:'^lawgoyang-(stage|missed)-v1$'}};
+@RECORDS@
+</script><script>@JS@</script></body></html>
