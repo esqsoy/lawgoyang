@@ -13,6 +13,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    const errors=[];p.on('pageerror',err=>errors.push(String(err)));
    await p.goto(url);
    const click=s=>p.click(s);
+   const route=k=>width<=540?p.selectOption('#examRoute',k):click('[data-exam-view="'+k+'"]');
    const mode=m=>click('[data-mode="'+m+'"]');
    await mode('recall');
    await p.fill('#draft','과거 답안');await click('#compare');
@@ -30,13 +31,13 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    await mode('exam');await p.selectOption('#groups','법무사-2012-민법-1-2');await click('#examCheck');
    assert.match(await p.innerText('#page'),/효력이 계속되는 동안/);
    assert.equal(await p.locator('#paper textarea').count(),4);
-   await click('[data-exam-view="years"]');assert.equal(await p.locator('#routeList option').count(),60);
+   await route('years');assert.equal(await p.locator('#routeList option').count(),60);
    await p.fill('#positionMemo','다음 해에 다시 볼 판단');await click('#checked');
    await click('#next button:last-child');assert.equal(await p.inputValue('#positionMemo'),'');
    await click('#next button:first-child');assert.equal(await p.inputValue('#positionMemo'),'다음 해에 다시 볼 판단');
    await p.selectOption('#track','all');
    assert.equal(await p.locator('#routeList option').count(),104);
-   await click('[data-exam-view="deposit"]');await p.reload();
+   await route('deposit');await p.reload();
    assert.match(await p.innerText('#main'),/상고기각/);
    await p.check('#every');assert.equal(await p.locator('.prose p.active').count(),11);
    assert.equal(await p.locator('.diagram .fork > div').count(),2);
@@ -45,7 +46,32 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    assert.equal(await p.locator('#page .routeStep').count(),4);
    await click('#next [data-group]');assert.equal(await p.locator('#paper textarea').count(),6);
    await click('#examCheck');assert.equal(await p.locator('#paper [data-route="deposit"]').count(),6);
-   await click('[data-exam-view="pairs"]');
+   await route('standing');await p.reload();
+   assert.equal(await p.locator('#page .timeline li').count(),8);
+   await p.fill('#studyNote','압류 시점');await p.reload();
+   assert.equal(await p.inputValue('#studyNote'),'압류 시점');
+   for(const v of ['1,526,893원','3,215,934원','312,328원','2022다299829','경합'])assert.ok((await p.innerText('#page')).includes(v),v);
+   assert.equal(await p.locator('#page blockquote').count(),2);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await click('#next [data-group]');assert.equal(await p.locator('#paper textarea').count(),9);
+   await click('#page [data-route="standing"]');await click('#next [data-route="registration"]');
+   await p.reload();assert.equal(await p.inputValue('#studyNote'),'');
+   assert.match(await p.innerText('#page'),/직권으로 말소/);
+   assert.equal(await p.locator('#page .diagram').count(),1);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await route('changes');
+   const results=await p.evaluate(()=>{
+    const groupsSeen=new Set(),bad=[];
+    for(const [i,r] of BOOK.changes.entries()){
+     $('routeList').selectedIndex=i;$('routeList').dispatchEvent(new Event('change'));
+     const panel=$('routeText');
+     if(!panel.innerText.includes(r.kind)||!panel.innerText.includes(r.effect)||document.documentElement.scrollWidth>innerWidth)bad.push(i);
+     panel.querySelectorAll('[data-group]').forEach(b=>groupsSeen.add(b.dataset.group))
+    }
+    return [BOOK.changes.length,groupsSeen.size,bad]
+   });assert.deepEqual(results,[23,24,[]]);
+   await click('#routeText [data-group]');await click('#examCheck');assert.ok(await p.locator('#appendix .changeNote').count());
+   await route('pairs');
    assert.equal(await p.locator('#routeList option').count(),6);
    for(let i=0;i<6;i++){
     await p.selectOption('#routeList',{index:i});await p.fill('#pairNote','비교 '+i);
@@ -53,7 +79,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    }
    await p.reload();assert.equal(await p.inputValue('#pairNote'),'비교 5');
-   await click('[data-exam-view="compare"]');
+   await route('compare');
    const report=await p.evaluate(()=>{
     const overflow=[],invalid=[];
     const check=key=>{
@@ -84,7 +110,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    });
    console.log(width,report);assert.deepEqual(errors,[]);assert.deepEqual(report.invalid,[]);assert.deepEqual(report.overflow,[]);
    assert.equal(report.nodes,445);assert.equal(report.comparisons,250);assert.equal(report.checks,84);
-   assert.equal(report.cited,32);assert.ok(report.changes>0);await p.close();
+   assert.equal(report.cited,32);assert.equal(report.changes,23);await p.close();
   }
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

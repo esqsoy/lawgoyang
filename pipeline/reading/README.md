@@ -12,6 +12,8 @@
 7. questions.json은 원장에서 편집한 판단, 조문 시행본, 판결의 근거 위치와 연결만 내보낸다. 하급심은 lower로 분리한다. deposit.json은 공탁 사건 편집본과 설문용 답안, pairs.json은 두 사건의 비교, comparisons.json은 선후 문장의 대조다. routes.js에서 읽기 순서를 다룬다. historicalLaw의 두 시점은 연도 말 기준이다.
 8. 기존 카드의 연도별·분기별 수록 범위는 history.py --write로 다시 만든다. 원장 갱신 시에는 별도 자료 폴더에서 pipeline/publish_questions.py --check와 pipeline/team.py --check를 먼저 실행한다. 차이와 출처를 검토한 뒤 --write로 갱신한다.
 
+9. standing.json은 추심명령에 관한 기출 복원안, registration.json은 실제 판결과 가처분 설문의 대조다. 후행판결 원문은 조립할 때 사건번호와 인용 관계를 확인한다. law-changes.json은 연도별 문언이 다른 조문과 당시 별도 근거가 필요한 조문을 함께 담는다. 출제연도와 조문 코드로 설문을 연결하므로 같은 조문을 쓴 설문은 모두 열어 본다. 연도 말의 차이는 해당 사건의 준거법을 곧바로 정해 주지 않는다.
+
 ~~~sh
 python3 -I pipeline/precedent_check.py
 python3 -I pipeline/check_lineage.py

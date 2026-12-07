@@ -2,6 +2,10 @@
 
 [현재 인계로 돌아가기](../HANDOFF.md) · [현행 기록 원칙](../PRINCIPLES.md#8-기록하는-법)
 
+## 2026년 12월 8일 · 추심명령과 가처분을 검수하기 전
+
+[검수 전 인계 원문](https://github.com/esqsoy/lawgoyang/blob/ad384d5c863fd40ef1875fbcd7b92b00d96e2aaf/HANDOFF.md) · [당시의 판단과 근거](https://github.com/esqsoy/lawgoyang/blob/ad384d5c863fd40ef1875fbcd7b92b00d96e2aaf/data/reading/questions.json). 당시에는 문언 차이 23개 배점 묶음만 세었고 2009년의 등기 절차는 미확인이었다.
+
 ## 2026년 12월 8일 장부 정리 직전
 
 당시 문서 본문과 연결된 자료를 함께 읽으려면 [그날의 저장소](https://github.com/esqsoy/lawgoyang/tree/bbb447b2bb59c9a125f9c74ce9ccb9742d499292)를 연다. 아래에는 원문을 찾기 쉬운 위치를 적었다.

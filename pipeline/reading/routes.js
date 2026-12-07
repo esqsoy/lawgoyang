@@ -1,8 +1,9 @@
 // 출제된 설문을 연도별로 다시 읽되 한 설문에 붙은 판시는 함께 둔다.
 function examTabs(){
- return '<nav class="choice routes" aria-label="기출과 판결 대조 방식">'+
- [['group','판단별 쓰기'],['years','연도별 기출'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건']].map(([k,t])=>
- `<button class="${k===examView?'on':''}" aria-pressed="${k===examView}" data-exam-view="${k}">${t}</button>`).join('')+'</nav>'
+ const items=[['group','판단별 쓰기'],['years','연도별 기출'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['registration','가처분'],['standing','추심명령'],['changes','조문 연혁']];
+ return '<nav class="choice routes" aria-label="기출과 판결 대조 방식">'+items.map(([k,t])=>
+ `<button class="${k===examView?'on':''}" aria-pressed="${k===examView}" data-exam-view="${k}">${t}</button>`).join('')+
+ '</nav><label class="compactRoute">읽을 내용<select id="examRoute">'+items.map(([k,t])=>`<option value="${k}" ${k===examView?'selected':''}>${t}</option>`).join('')+'</select></label>'
 }
 const byPaper=new Map();
 for(const c of all)for(const a of c.asked){
@@ -106,4 +107,53 @@ function depositPage(){
  emphasize();
  const note=$('depositNote');note.value=get('deposit-note');note.oninput=()=>put('deposit-note',note.value);
  $('next').innerHTML=`<button data-group="${esc(d.group)}">이 설문의 여섯 판단 쓰기와 조문 대조</button>`
+}
+
+function studyLink(g){
+ const entry=Object.entries(BOOK.studies).find(([,v])=>v.group===g);
+ return entry?`<div class="related"><button data-route="${entry[0]}">사건 읽기 · ${esc(entry[1].title)}</button></div>`:''
+}
+function changePage(){
+ const list=BOOK.changes.map(d=>({...d,key:d.year+'-'+d.code}));
+ const name=d=>{const law=material.laws[d.code],v=law[d.year]||law['2015'];return d.year+'년 · '+(d.code==='등94'?'가처분 후 등기 말소':d.code==='율0'?'소송촉진법상 이율':v.name+' '+v.label)+' · '+d.kind};
+ $('intro').innerHTML=`<div class="tagline">기출과 법령 연혁</div><h1>그날의 법을 찾아 읽기</h1><p class="lead">출제연도 말과 2015년 말의 법령을 비교했어. 사건에 적용할 법은 행위일과 시행일, 부칙까지 보고 정해. 2015년 말은 비교 기준일이야.</p>`;
+ $('page').innerHTML=examTabs()+'<div class="routeSelect"><select id="routeList" aria-label="연도별 조문 차이"></select></div><div id="routeText"></div>';
+ const {pos,row}=routeMenu(list,get('change'),name,key=>{put('change',key);changePage()},'앞 조문','다음 조문');
+ $('routeText').innerHTML=`<small>${pos+1} / ${list.length} 대조</small>
+ ${historicalLaw(row.code,row.year)}<h2>이 조문을 쓰는 기출</h2>`+
+ row.groups.map(g=>`<div class="unit"><p class="caption">${esc(groupName(g))}</p><p>${esc(material.groups[g].title)}</p><button class="inline" data-group="${esc(g)}">판단별로 쓰기</button>${studyLink(g)}</div>`).join('')
+}
+function auditAmounts(){
+ const days=(a,b)=>1+(Date.parse(b)-Date.parse(a))/86400000;
+ const start='2010-04-16',before=days(start,'2010-06-30'),full=days(start,'2011-05-31');
+ const offset=20000000+20000000*2*6/100,net=70000000-offset,held=25000000;
+ const fmt=n=>n.toLocaleString('ko-KR')+'원';
+ const line=(p,d)=>`<p>${fmt(p)} × 연 6% × ${d}일 ÷ 365일<br><b>${fmt(Math.floor(p*6*d/36500))}</b></p>`;
+ return `<h2>같은 원금에서 갈리는 두 주문</h2><div class="diagram" id="sums"><b>7,000만 원 − 2,240만 원 = 4,760만 원</b>
+ <p>상계 뒤의 대금채권은 같다. 가압류만으로 채권이 줄어들지는 않는다.</p>
+ <div class="fork"><div><strong>종전 판례 · 일부 추심 전제</strong><span>인용 원금 ${fmt(net-held)}</span></div>
+ <div><strong>변경된 원고적격 법리</strong><span>인용 원금 ${fmt(net)}</span></div></div></div>
+ <h3>선고일까지의 부대금 검산</h3><p>각 구간에서 원 미만은 버렸다. 선고 다음 날부터는 완제일이 주어져야 금액을 계산할 수 있다.</p>
+ <section class="unit"><b>종전 주문 · 두 부분을 더한다</b>${line(net-held,full)}${line(held,before)}
+ <p>추심 대상인 2,500만 원도 압류 전에 생긴 이자는 남는다. 2015년 선례와 <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=613037" target="_blank" rel="noopener">수원고법 2021나13130</a>의 계산을 참고해 송달 다음 날부터의 부대채권을 분리했다.</p></section>
+ <section class="unit"><b>변경된 판단 · 전액의 같은 기간</b>${line(net,full)}<p>인도일 당일을 제외한 계산은 <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=119869" target="_blank" rel="noopener">서울고법 94나9568</a>의 대금이자 계산과 대조했다.</p></section>`
+}
+function studyPage(key){
+ const d=BOOK.studies[key],standing=key==='standing',ref=no=>{const r=d.refs[no];return source(no,'대법원 '+lawDate(r.date)+' '+no,r.serial)};
+ $('intro').innerHTML=`<div class="tagline">${esc(groupName(d.group))} · ${material.groups[d.group].points}점</div><h1>${esc(d.title)}</h1><p class="lead">${esc(d.lead)}</p>`;
+ $('page').innerHTML=examTabs()+`<p class="caption">${standing?'기출의 사실을 간추렸다. 날짜와 금액은 설문에 따른다.':'먼저 '+ref(d.no)+'의 사실을 읽고, 이어서 아파트 분양에 관한 기출과 대조한다.'}</p>
+ <ol class="timeline">${d.timeline.map(([t,s])=>`<li><b>${esc(t)}</b><p>${esc(s)}</p></li>`).join('')}</ol>
+ <h2><label for="studyNote">${esc(d.prompt)}</label></h2>
+ <textarea id="studyNote" rows="5" placeholder="사실과 그에 따른 판단을 이어서 써 봐."></textarea><small>작성한 내용은 이 브라우저에 저장돼.</small>
+ <h2>${standing?'2011년 기출 · 당시 판례로 쓴 답안':'판결 이유와 주문을 풀어 읽기'}</h2>
+ <p class="notice">${esc(d.boundary)}</p>
+ ${prose(d.judgment,standing?key:d.no)}
+ <h2>판결의 어느 부분을 이어 쓸까</h2>${d.chain.map(([no,t,s])=>`<section class="unit"><h3>${esc(t)}</h3>${ref(no)}${d.refs[no].quote?`<blockquote class="source">${esc(d.refs[no].quote)}</blockquote>`:''}<p class="prose">${esc(s)}</p></section>`).join('')}
+ ${d.model.map(([title,...ps])=>`<h2>${esc(title)}</h2><div class="prose">${ps.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`).join('')}
+ ${standing?auditAmounts()+button('2021다252977#1','전원합의체 판례문언 연습'):''}
+ <h2>조문과 적용 시점</h2><p class="caption">출제연도 말과 2015년 말의 문언을 함께 읽는다. 이 사건에 적용할 법은 시행일과 경과규정에 따라 정한다.</p>
+ ${d.laws.map(c=>historicalLaw(c,d.group.split('-')[1])).join('')}`;
+ emphasize();
+ const el=$('studyNote');el.value=get('study-'+key);el.oninput=()=>put('study-'+key,el.value);
+ $('next').innerHTML=`<button data-group="${d.group}">${material.groups[d.group].nodes.length}개 판단으로 나누어 쓰기</button><button data-route="${standing?'registration':'standing'}">${standing?'먼저 집행된 가처분':'추심명령과 판례 변경'}</button>`
 }

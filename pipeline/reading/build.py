@@ -154,7 +154,39 @@ def assemble():
     require(all(all(deposit[k]==r[k] for k in ('no','date','court','serial')) for r in questions['lower']), '하급심 표제')
     keys = [k for r in questions['lower'] for k in r['targets'][deposit['group']]]
     require(sorted(keys)==sorted(n['key'] for n in questions['groups'][deposit['group']]['nodes']), '하급심 대조 범위')
-    return dict(deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
+    changes = read(EDIT/'law-changes.json')
+    actual = {(r['code'],r['year']) for r in changes}
+    expected = {(code,year) for code,versions in questions['laws'].items() for year,v in versions.items()
+                if v is None or ''.join(v['text'].split())!=''.join(versions['2015']['text'].split())}
+    require(actual==expected and len(actual)==len(changes),'조문 연혁 대조 누락')
+    for row in changes:
+        require(row['url'].startswith('https://www.law.go.kr/LSW/') and
+                all(row[k].strip() for k in ('change','effect','kind')),row)
+        row['groups'] = [g for g,v in questions['groups'].items() if g.split('-')[1]==row['year']
+                         and any(row['code'] in n['laws'] for n in v['nodes'])]
+        require(row['groups'],row['code'])
+    studies = {}
+    for key in ['registration','standing']:
+        item = read(EDIT/(key+'.json'))
+        studies[key] = item
+        group = questions['groups'][item['group']]
+        require(set(item['laws'])<={c for n in group['nodes'] for c in n['laws']},key)
+        require(set(r for r,_ in item['judgment'])==set('사실관계 주장 쟁점 조문 법리 적용 주문'.split()),key)
+        refs = {r['no']:r for r in questions['cases'] if item['group'] in r['targets']}
+        item['refs'] = {}
+        for no,_,_ in item['chain']:
+            if no in refs:
+                r = refs[no]
+                item['refs'][no] = dict(date=r['date'],serial=r['serial'])
+            else:
+                r = links.case_document(no)
+                needle = '채무자의 제3채무자에 대한 채권에 관하여 추심명령이 있더라도'
+                quote = next(line for line in r['body'].splitlines() if line.startswith(needle)).split('(')[0].split(' 이러한')[0]
+                require('당사자적격을 상실하지 않' in quote and
+                        ('99다23888' if no=='2021다252977' else '2021다252977') in history.numbers(r['body']), no)
+                item['refs'][no] = dict(date=r['date'],serial=r['serial'],quote=quote)
+        require(item['no'] in item['refs'],key)
+    return dict(studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
 
 
 def render():

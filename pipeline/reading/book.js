@@ -51,6 +51,8 @@ $('font').onclick=()=>{put('font',String(((+get('font')||0)+1)%3));font()};font(
 function diagram(n){
  const data={
  '2000다62476':['아내와 세 자녀가 물려받은 두 채무',['망인이 빌린 돈','상속인들이 주채무자'],['다른 세 사람이 빌린 돈','상속인들은 연대보증인']],
+ '2003다33004':['매수인 명의의 같은 땅',['매도인 · 1996. 9. 11.','이전등기 말소청구권을 가처분으로 보전'],['공사대금 채권자 · 1998. 5. 27.','공사대금을 받으려고 가압류']],
+ 'standing':['갑이 을에게 받을 부품 대금 7,000만 원',['병 · 압류와 추심명령','2,500만 원에 관해 직접 추심할 권한'],['정 · 가압류','4,500만 원에 대한 보전처분']],
  '2000나4135':['공탁금 3,210만 원',['회수 · 원고가 도로 찾을 권리','공탁 유효 판결 확정으로 소멸'],['출급 · 피고가 받을 권리','다른 채권자에게 돈이 지급되어 상실']],
  '91다37553':['보증인 한 사람과 신용보증기금',['실제로 갚은 돈','얼마가 남았는가'],['기금이 면제한 돈','누구에게 효력이 미치는가']],
  '2012다73158':['피고가 경매로 취득한 건물',['제1 토지 · 80㎡','근저당권 실행으로 토지 매각'],['제2 토지 · 11㎡','건물만 강제경매로 매각']]
@@ -102,7 +104,8 @@ function precedents(c){
 }
 function examsFor(c){
  const ax=apps.filter(a=>a.card===c.id);
- let s=ax.length?'<h2>기출에서 어디까지 쓸 수 있을까</h2><p class="caption">한 판결도 판단마다 쓰임이 달라. 같은 배점에 묶인 판단은 함께 읽어 봐.</p>':'';
+ let s=c.id==='2021다252977#1'?studyLink(BOOK.studies.standing.group):'';
+ s+=ax.length?'<h2>기출에서 어디까지 쓸 수 있을까</h2><p class="caption">한 판결도 판단마다 쓰임이 달라. 같은 배점에 묶인 판단은 함께 읽어 봐.</p>':'';
  for(const g of new Set(ax.map(a=>a.group))){
  s+=`<h3>${esc(groupName(g))}</h3>`;
  for(const a of ax.filter(a=>a.group===g)){
@@ -217,7 +220,7 @@ function practice(c){
 const material=BOOK.questions;
 const groups=Object.keys(material.groups).sort((a,b)=>a.split('-')[1].localeCompare(b.split('-')[1])||a.localeCompare(b,'ko',{numeric:true}));
 let chosen='',examView='group';
-const views=['group','years','compare','pairs','deposit'];
+const views=['group','years','compare','pairs','deposit','registration','standing','changes'];
 function startView(view,remember=true){
  if(!views.includes(view))return;
  $('library').close();mode='exam';examView=view;
@@ -238,12 +241,15 @@ function references(g,node){
 function historicalLaw(code,y){
  const versions=material.laws[code],a=versions[y],b=versions['2015'];
  const print=(v,when)=>`<h3>${esc(v.name)} ${esc(v.label)} · ${when}</h3><a class="caption" target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=${v.mst}&amp;efYd=${v.ef}">${lawDate(v.ef)} 시행본</a><p class="law">${esc(v.text)}</p>`;
- if(!a)return '<p class="notice"><a target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=94598&amp;efYd=20091210">2009년 말 부동산등기법</a> 제94조는 토지의 분필을 다뤄. 제37조와 제38조는 가등기에 관한 규정이야. 당시 처분금지가처분의 등기 실무는 별도 확인이 필요해. 아래 2015년 조문을 소급해 쓰지 않아.</p>'+print(b,'2015년 말');
- if(y==='2015')return print(a,'2015년 말');
- if(a.text.replace(/\s/g,'')===b.text.replace(/\s/g,''))return print(a,y+'년 말 · 2015년 말과 문언 동일');
- return print(a,y+'년 말')+print(b,'2015년 말 · 문언 차이')
+ const change=BOOK.changes.find(x=>x.code===code&&x.year===y);
+ if(!change)return print(a,y==='2015'?'2015년 말':y+'년 말 · 2015년 말과 문언 동일');
+ const later=code==='율0'?'<p>이후 <a target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=208701">2019년 6월 1일 시행령</a>에서 다시 연 12%로 낮췄다. 그 전에 제1심 변론이 종결된 사건은 부칙의 경과규정을 먼저 본다.</p>':'';
+ const earlier=a?print(a,y+'년 말'):'<p><a target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=91422#J172:0">구 부동산등기법 제172조 제2항</a> · 2009년 7월 31일 시행본</p>';
+ return `<section class="changeNote"><h3>${esc(change.kind)} · ${esc(b.name)} ${esc(b.label)}</h3><p>${esc(change.change)}</p><p>${esc(change.effect)}</p><a href="${esc(change.url)}" target="_blank" rel="noopener">${a?'개정 근거와 부칙':'등기예규 제1061호 원문'}</a>${later}</section>`+earlier+print(b,a?'2015년 말 · 문언 차이':'2015년 말 · 비교용')
 }
 function exerciseGroup(c){
+ if(Object.hasOwn(BOOK.studies,examView)){studyPage(examView);return}
+ if(examView==='changes'){changePage();return}
  if(examView==='deposit'){depositPage();return}
  if(examView==='pairs'){pairPage();return}
  if(examView==='years'){yearPage();return}
@@ -257,7 +263,7 @@ function exerciseGroup(c){
  $('intro').innerHTML=`<div class="tagline">${esc(groupName(g))} · ${group.points}점</div><h1>${esc(group.title)}</h1><p class="lead">이 배점에 묶인 판단 ${questions.length}개를 순서대로 써 봐. 함께 물은 이유와 원문 근거는 작성한 뒤 대조할 수 있어.</p>`;
  $('page').innerHTML=examTabs()+`<div class="row"><select id="groups" aria-label="기출 배점 묶음">${groups.map(x=>`<option value="${esc(x)}" ${g===x?'selected':''}>${esc(groupName(x))} · ${material.groups[x].points}점</option>`).join('')}</select></div>
  <p class="caption examNote">설문을 분석해 나눈 판단 순서야. 공식 세부 배점이나 전체 문제 지문은 포함하지 않았어. 중간 판단은 뒤의 질문을 풀기 위한 전제야.</p>
- <div id="paper">${questions.map((a,i)=>`<div class="unit"><label for="q${i}"><b>${i+1}. ${esc(a.label)}</b></label>
+ ${studyLink(g)}<div id="paper">${questions.map((a,i)=>`<div class="unit"><label for="q${i}"><b>${i+1}. ${esc(a.label)}</b></label>
  <p class="caption">${a.middle?'중간 판단　':''}${a.parents.length?'먼저 볼 판단 '+a.parents.map(k=>questions.findIndex(q=>q.key===k)+1).join(', '):''}</p>
  <textarea id="q${i}" rows="3" placeholder="누구의 어떤 권리가 문제일까?"></textarea><div id="model${i}"></div></div>`).join('')}</div>
  <div class="row"><small>작성한 내용은 이 브라우저에 저장돼.</small><button class="primary" id="examCheck">판단별 근거 대조</button></div><div id="appendix"></div>`;
@@ -281,7 +287,7 @@ function exerciseGroup(c){
 let sequence=starter.slice();
 function render(){
  const c=cards[id],n=number(c),o=opinions[n];
- document.title=(mode==='exam'?{group:'판단별 쓰기',years:'연도별 기출',compare:'선행판결 대조',pairs:'두 사건 비교',deposit:BOOK.deposit.title}[examView]:title(c))+' · 법학고양';
+ document.title=(mode==='exam'?{group:'판단별 쓰기',years:'연도별 기출',compare:'선행판결 대조',pairs:'두 사건 비교',deposit:BOOK.deposit.title,changes:'조문 연혁',standing:BOOK.studies.standing.title,registration:BOOK.studies.registration.title}[examView]:title(c))+' · 법학고양';
  $('chapters').innerHTML=starter.map((key,i)=>`<button data-card="${key}" class="${id===key?'on':''}"><strong>${chapters[i]}</strong><span>${esc(number(cards[key]))}</span></button>`).join('');
  $('intro').innerHTML=`<div class="tagline"><span>${esc(c.case.court)} ${date(c.case.date)} ${esc(n)}${c.case.en_banc?' 전원합의체':''}</span>${source(n,'판결 전문')}</div><h1>${esc(mode==='read'?title(c):chapter(c))}</h1><p class="lead">${esc(mode==='read'?(o?.lead||c.cue):mode==='write'?'판결의 사실관계를 읽고, 쟁점에 대한 판단을 직접 써 봐.':c.cue)}</p>${mode==='read'?warning(c):!c.status.current?'<p class="notice">변경 전 판례를 당시 기준으로 재현하는 연습이야. 대조할 때 변경된 법리도 함께 확인해.</p>':c.confidence!=='확실'?'<p class="notice">추가 확인이 필요한 카드야.</p>':''}`;
  document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('on',mode===b.dataset.mode);b.setAttribute('aria-pressed',String(mode===b.dataset.mode))});
@@ -321,6 +327,7 @@ document.addEventListener('click',e=>{
  }
 });
 $('page').addEventListener('change',e=>{
+ if(e.target.id==='examRoute'){startView(e.target.value);return}
  if(!e.target.closest('#layers'))return;
  if(e.target.id==='every'){
  selected=new Set(e.target.checked?roles:[]);document.querySelectorAll('#layers input').forEach(b=>b.checked=e.target.checked)
