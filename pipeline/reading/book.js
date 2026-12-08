@@ -227,7 +227,7 @@ function practice(c){
 const material=BOOK.questions;
 const groups=Object.keys(material.groups).sort((a,b)=>a.split('-')[1].localeCompare(b.split('-')[1])||a.localeCompare(b,'ko',{numeric:true}));
 let chosen='',examView='group';
-const views=['census','followup','pilot','quarters','notebook','group','years','compare','pairs','deposit','changes',...Object.keys(BOOK.studies)];
+const views=['cycle2','census','followup','pilot','quarters','notebook','group','years','compare','pairs','deposit','changes',...Object.keys(BOOK.studies)];
 function openGroup(g,remember=true){
  if(!Object.hasOwn(material.groups,g))return;
  chosen=g;startView('group',false);
@@ -261,6 +261,7 @@ function historicalLaw(code,y){
  return `<section class="changeNote"><h3>${esc(change.kind)} · ${esc(b.name)} ${esc(b.label)}</h3><p>${esc(change.change)}</p><p>${esc(change.effect)}</p><a href="${esc(change.url)}" target="_blank" rel="noopener">${a?'개정 근거와 부칙':'등기예규 제1061호 원문'}</a>${later}</section>`+earlier+print(b,a?'2015년 말 · 문언 차이':'2015년 말 · 비교용')
 }
 function exerciseGroup(c){
+ if(examView==='cycle2'){cyclePage();return}
  if(examView==='census'){censusPage();return}
  if(examView==='followup'){followupPage();return}
  if(examView==='pilot'){pilotPage();return}
@@ -310,7 +311,7 @@ function exerciseGroup(c){
 let sequence=starter.slice();
 function render(){
  const c=cards[id],n=number(c),o=opinions[n];
- document.title=(mode==='exam'?BOOK.studies[examView]?.title||{census:'보유 판결 전수 대조',followup:'후속 판결 대조',pilot:'첫 가림 진단',quarters:'분기별 판결',notebook:'기출 암기장',group:'판단별 쓰기',years:'연도별 기출',compare:'선행판결 대조',pairs:'두 사건 비교',deposit:BOOK.deposit.title,changes:'조문 연혁'}[examView]:title(c))+' · 법학고양';
+ document.title=(mode==='exam'?BOOK.studies[examView]?.title||{cycle2:'판단과 채점 다시 보기',census:'보유 판결 전수 대조',followup:'후속 판결 대조',pilot:'첫 가림 진단',quarters:'분기별 판결',notebook:'기출 암기장',group:'판단별 쓰기',years:'연도별 기출',compare:'선행판결 대조',pairs:'두 사건 비교',deposit:BOOK.deposit.title,changes:'조문 연혁'}[examView]:title(c))+' · 법학고양';
  $('chapters').innerHTML=starter.map((key,i)=>`<button data-card="${key}" class="${id===key?'on':''}"><strong>${chapters[i]}</strong><span>${esc(number(cards[key]))}</span></button>`).join('');
  $('intro').innerHTML=`<div class="tagline"><span>${esc(c.case.court)} ${date(c.case.date)} ${esc(n)}${c.case.en_banc?' 전원합의체':''}</span>${source(n,'판결 전문')}</div><h1>${esc(mode==='read'?title(c):chapter(c))}</h1><p class="lead">${esc(mode==='read'?(o?.lead||c.cue):mode==='write'?'판결의 사실관계를 읽고, 쟁점에 대한 판단을 직접 써 봐.':c.cue)}</p>${mode==='read'?warning(c):!c.status.current?'<p class="notice">변경 전 판례를 당시 기준으로 재현하는 연습이야. 대조할 때 변경된 법리도 함께 확인해.</p>':c.confidence!=='확실'?'<p class="notice">추가 확인이 필요한 카드야.</p>':''}`;
  document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('on',mode===b.dataset.mode);b.setAttribute('aria-pressed',String(mode===b.dataset.mode))});

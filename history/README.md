@@ -2,6 +2,10 @@
 
 [현재 인계로 돌아가기](../HANDOFF.md) · [현행 기록 원칙](../PRINCIPLES.md#8-기록하는-법)
 
+## 2026년 12월 8일 · 두 번째 전수 대조 전
+
+[첫 전수 대조 직후 인계](https://github.com/esqsoy/lawgoyang/blob/af6e333a2aedf09c9046231a4f9e10ef7a72fd30/HANDOFF.md) · [당시 118건의 결과](https://github.com/esqsoy/lawgoyang/blob/af6e333a2aedf09c9046231a4f9e10ef7a72fd30/data/reading/census.json). 네 답안이 모두 놓친 판단 62개 중 두 검수자의 이견이 없는 49개를 추린 경위와 원래의 점수를 보존했다.
+
 ## 2026년 12월 8일 · 보유 판결 전수 대조 전
 
 [여덟 사건을 대조한 직후 인계](https://github.com/esqsoy/lawgoyang/blob/70572079dd441dcd13505d87f15db7757df70c40/HANDOFF.md) · [당시 채점 결과](https://github.com/esqsoy/lawgoyang/blob/70572079dd441dcd13505d87f15db7757df70c40/data/reading/followup.json). 한 사건에서 미리 고른 한 판단을 본 기준과 영업양도 사건의 출제 결함을 보존한다. 전수 대조에서는 사건마다 두 판단을 물었다.

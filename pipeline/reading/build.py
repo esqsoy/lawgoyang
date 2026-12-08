@@ -312,7 +312,34 @@ def assemble():
         for v in pair:
             require(v['n']==len(post)*2 and v['base']==v['gain']+v['both']
                     and v['lesson']==v['loss']+v['both'] and v['base']+v['loss']<=v['n'],'채점자별 집계')
-    return dict(census=census,followup=followup,pilot=pilot,quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
+    cycle2=read(EDIT/'cycle2.json')
+    outcomes=cycle2['outcome']
+    require(set(outcomes)=={r['no'] for r in rows},'두 번째 전수 대조 사건 범위')
+    expected={(r['no'],i) for r in post for i in (1,2)
+              if not r['disputed'][i-1] and all(s[i*2]=='0' for s in r['scores'])}
+    audit=cycle2['audit']
+    require(len(audit)==len(expected)==49 and {(a['no'],a['item']) for a in audit}==expected,'이견 없는 누락 항목')
+    require(len({a['no'] for a in audit})==43 and
+            [sum(a['kind']==t for a in audit) for t in ['지문','기준','답안']]==[18,13,18],'원인별 대조')
+    for a in audit:
+        require(a['note'].strip() and (a['accepted'] in range(5) if a['kind']=='기준'
+                else a['accepted'] is None),'기존 답안 재채점')
+    for no,r in outcomes.items():
+        require(len(r['scores'])==4 and len(r['disputed'])==2 and
+                all(type(x) is bool for x in [r['known'],*r['disputed']]),'재검수 형식')
+        for x in r['scores']:
+            require(len(x)==5 and x[0] in ('-' if no=='2020다225138' else '01')
+                    and all(x[i:i+2] in ('00','10','11') for i in (1,3)),'재검수 판단과 근거')
+    require(len(cycle2['judges'])==2,'재검수 채점자')
+    for pair in cycle2['judges']:
+        require(len(pair)==2,'재검수 회차')
+        for i,v in enumerate(pair):
+            require(v['n']==214 and v['base']==v['gain']+v['both'] and v['lesson']==v['loss']+v['both']
+                    and v['base']+v['loss']<=v['n'],'재검수자별 집계')
+            for t,name in enumerate(['base','lesson']):
+                require(0<=v[name]<=sum(outcomes[r['no']]['scores'][2*i+t][j]=='0'
+                        for r in post for j in (2,4)),'교집합보다 많은 누락')
+    return dict(cycle2=cycle2,census=census,followup=followup,pilot=pilot,quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
 
 
 def render():

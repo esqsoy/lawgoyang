@@ -102,6 +102,29 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
       !/undefined|NaN|\[object Object\]/.test($('censusResults').innerText)]
    });
    assert.deepEqual(census,[49,36,118,118,true,true,106,106,true,true]);
+   await click('#next [data-route="cycle2"]');await p.reload();await p.waitForSelector('#cycleResults');
+   assert.equal(await p.locator('#cyclePriority a').count(),18);
+   assert.match(await p.innerText('#cycleResults'),/52개 중 31개/);
+   assert.equal(await p.locator('.cycleOpinion [data-role]').count(),9);
+   await p.check('.cycleOpinion #every');
+   assert.equal(await p.locator('.cycleOpinion [data-role].active').count(),9);
+   await p.uncheck('.cycleOpinion #every');
+   assert.equal(await p.locator('.cycleOpinion [data-role].active').count(),0);
+   assert.match(await p.innerText('.cycleOpinion'),/유추 적용/);
+   assert.equal(await p.locator('#cycleResults a[href$="precSeq=605337"]').count()>=2,true);
+   const cycle=await p.evaluate(()=>{
+    const {post,cells,items,outside}=cycleData();
+    const a=items(cells.filter(c=>c.a)),b=items(cells.filter(c=>!c.a)),total=censusPairs(post);
+    document.querySelectorAll('#cycleResults details').forEach(el=>el.open=true);
+    const links=[...document.querySelectorAll('#cycleCases a')];
+    return [post.length,outside.length,document.querySelectorAll('#cycleAudit article').length,
+      document.querySelectorAll('#cycleCases details').length,links.length,new Set(links.map(el=>el.href)).size,
+      total.every((r,i)=>a[i].n===49&&b[i].n===165&&Object.keys(r).every(k=>r[k]===a[i][k]+b[i][k])),
+      document.documentElement.scrollWidth<=innerWidth,
+      !/undefined|NaN|\[object Object\]/.test($('cycleResults').innerText)]
+   });
+   assert.deepEqual(cycle,[107,64,49,11,118,118,true,true,true]);
+   await click('#next [data-route="census"]');await p.waitForSelector('#censusResults');
    await click('#next [data-route="followup"]');
    await click('#next [data-route="pilot"]');await p.waitForSelector('#pilotResults');
    await route('quarters');assert.equal(await p.locator('#routeList option').count(),44);
