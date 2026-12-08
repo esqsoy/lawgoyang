@@ -2,6 +2,10 @@
 
 [현재 인계로 돌아가기](../HANDOFF.md) · [현행 기록 원칙](../PRINCIPLES.md#8-기록하는-법)
 
+## 2026년 12월 8일 · 첫 가림 진단 직전
+
+[이전 인계](https://github.com/esqsoy/lawgoyang/blob/ea909e3e727e6197cfb196438112e815f3c2c2db/HANDOFF.md) · [당시 분기별 원고](https://github.com/esqsoy/lawgoyang/tree/ea909e3e727e6197cfb196438112e815f3c2c2db/data/reading). 이 판본의 2016~2017년 수록 재판을 빠짐없이 대조했다.
+
 ## 2026년 12월 8일 · 커피숍의 압류 대상을 바로잡기 전
 
 [수정 전 인계](https://github.com/esqsoy/lawgoyang/blob/74f48cb1081ce268ddc413f91cff74356cc46795/HANDOFF.md) · [당시 원장](https://github.com/esqsoy/lawgoyang/blob/74f48cb1081ce268ddc413f91cff74356cc46795/data/reading/questions.json). 2008년 법무사 민법 제2문 (2)의 옛 제목은 압류 대상을 잘못 표시했다. 현재 원장과 구별해 읽는다.

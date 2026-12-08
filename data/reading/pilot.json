@@ -1,0 +1,228 @@
+{
+ "closed": {
+  "total": {
+   "cases": 8,
+   "order": 8,
+   "result": 7,
+   "reason": 4,
+   "n": 22,
+   "hits": 21,
+   "why": 18
+  },
+  "quarters": {
+   "2016Q1": {
+    "cases": 0,
+    "order": 0,
+    "result": 0,
+    "reason": 0,
+    "n": 0,
+    "hits": 0,
+    "why": 0
+   },
+   "2016Q2": {
+    "cases": 0,
+    "order": 0,
+    "result": 0,
+    "reason": 0,
+    "n": 0,
+    "hits": 0,
+    "why": 0
+   },
+   "2016Q3": {
+    "cases": 2,
+    "order": 2,
+    "result": 1,
+    "reason": 1,
+    "n": 5,
+    "hits": 4,
+    "why": 4
+   },
+   "2016Q4": {
+    "cases": 1,
+    "order": 1,
+    "result": 1,
+    "reason": 1,
+    "n": 3,
+    "hits": 3,
+    "why": 3
+   },
+   "2017Q1": {
+    "cases": 2,
+    "order": 2,
+    "result": 2,
+    "reason": 1,
+    "n": 6,
+    "hits": 6,
+    "why": 5
+   },
+   "2017Q2": {
+    "cases": 2,
+    "order": 2,
+    "result": 2,
+    "reason": 0,
+    "n": 6,
+    "hits": 6,
+    "why": 4
+   },
+   "2017Q3": {
+    "cases": 1,
+    "order": 1,
+    "result": 1,
+    "reason": 1,
+    "n": 2,
+    "hits": 2,
+    "why": 2
+   },
+   "2017Q4": {
+    "cases": 0,
+    "order": 0,
+    "result": 0,
+    "reason": 0,
+    "n": 0,
+    "hits": 0,
+    "why": 0
+   }
+  },
+  "cross": {
+   "cases": 8,
+   "order": 8,
+   "result": 7,
+   "reason": 5,
+   "n": 22,
+   "hits": 21,
+   "why": 19
+  },
+  "initial": {
+   "cases": 8,
+   "order": 8,
+   "result": 8,
+   "reason": 5,
+   "n": 22,
+   "hits": 22,
+   "why": 19
+  },
+  "common": {
+   "n": 4,
+   "reason": 2
+  },
+  "first": "2016Q4",
+  "missed": {
+   "2016다218713": "원심을 유지했지만 시효가 완성됐다는 판단을 직접 쓰지 않았다. 지급 거절만으로 권리남용이 되지 않는다는 부분은 인정했다.",
+   "2015다217980": "직접 말소를 인정했다. 다만 채권 취득의 기준을 사해행위 전보다 넓은 취소 전으로 적었다.",
+   "2016다204783": "말소와 확정 결정이 양립한다고 했지만 결정과 취소의 효력이 미치는 당사자 관계를 나눠 설명하지 않았다.",
+   "2016다35451": "신청일로 소급한다고 했으나 재판상 청구에 관한 규정을 유추하는 이유가 빠졌다."
+  }
+ },
+ "library": {
+  "total": {
+   "cases": 8,
+   "order": 8,
+   "result": 7,
+   "reason": 6,
+   "n": 22,
+   "hits": 21,
+   "why": 20
+  },
+  "quarters": {
+   "2016Q1": {
+    "cases": 0,
+    "order": 0,
+    "result": 0,
+    "reason": 0,
+    "n": 0,
+    "hits": 0,
+    "why": 0
+   },
+   "2016Q2": {
+    "cases": 0,
+    "order": 0,
+    "result": 0,
+    "reason": 0,
+    "n": 0,
+    "hits": 0,
+    "why": 0
+   },
+   "2016Q3": {
+    "cases": 2,
+    "order": 2,
+    "result": 1,
+    "reason": 1,
+    "n": 5,
+    "hits": 4,
+    "why": 4
+   },
+   "2016Q4": {
+    "cases": 1,
+    "order": 1,
+    "result": 1,
+    "reason": 1,
+    "n": 3,
+    "hits": 3,
+    "why": 3
+   },
+   "2017Q1": {
+    "cases": 2,
+    "order": 2,
+    "result": 2,
+    "reason": 2,
+    "n": 6,
+    "hits": 6,
+    "why": 6
+   },
+   "2017Q2": {
+    "cases": 2,
+    "order": 2,
+    "result": 2,
+    "reason": 1,
+    "n": 6,
+    "hits": 6,
+    "why": 5
+   },
+   "2017Q3": {
+    "cases": 1,
+    "order": 1,
+    "result": 1,
+    "reason": 1,
+    "n": 2,
+    "hits": 2,
+    "why": 2
+   },
+   "2017Q4": {
+    "cases": 0,
+    "order": 0,
+    "result": 0,
+    "reason": 0,
+    "n": 0,
+    "hits": 0,
+    "why": 0
+   }
+  },
+  "cross": {
+   "cases": 8,
+   "order": 8,
+   "result": 7,
+   "reason": 7,
+   "n": 22,
+   "hits": 21,
+   "why": 21
+  },
+  "initial": {
+   "cases": 8,
+   "order": 8,
+   "result": 8,
+   "reason": 7,
+   "n": 22,
+   "hits": 22,
+   "why": 21
+  },
+  "common": {
+   "n": 4,
+   "reason": 3
+  },
+  "first": "2016Q4",
+  "missed": {
+   "2016다218713": "원심을 유지했지만 시효가 완성됐다는 판단을 직접 쓰지 않았다. 지급 거절만으로 권리남용이 되지 않는다는 부분은 인정했다.",
+   "2016다35451": "민사집행법 제23조를 통한 준용을 제시했다. 판결은 재판상 청구와의 유사성에 따라 민사소송법 제265조를 유추 적용했다."
+  }
+ }
+}

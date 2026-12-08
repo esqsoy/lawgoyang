@@ -76,6 +76,11 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    await click('.bookOpen');await click('#examCheck');assert.equal(await p.inputValue('#grade0'),'again');
    await p.fill('#q0','인도 경위');assert.equal(await p.inputValue('#grade0'),'');
    await route('notebook');assert.equal(await p.locator('.bookOpen').count(),0);
+   await route('pilot');await p.reload();
+   assert.equal(await p.locator('#pilotResults .unit').count(),4);
+   assert.equal(await p.locator('.pilotPeriod').count(),8);
+   assert.match(await p.innerText('#pilotResults'),/검색 6|6\/8/);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await route('quarters');assert.equal(await p.locator('#routeList option').count(),44);
    await p.fill('#q-183411','전부명령');await p.reload();assert.equal(await p.inputValue('#q-183411'),'전부명령');
    assert.equal(await p.locator('#routeText textarea').count(),2);

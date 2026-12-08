@@ -251,7 +251,20 @@ def assemble():
                     hashlib.sha256(v['text'].encode()).hexdigest()==v['sha256'] and
                     v['same']==(''.join(v['text'].split())==''.join(ref['text'].split())),marker)
         study['events']=items
-    return dict(quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
+    pilot=read(EDIT/'pilot.json')
+    for arm in ('closed','library'):
+        sample=pilot[arm]
+        spans=sample['quarters']
+        require(set(spans)=={q['key'] for q in quarters if q['key'][:4] in ('2016','2017')},arm)
+        for q in quarters:
+            if q['key'] in spans:
+                v=spans[q['key']]
+                require(0<=v['reason']<=v['result']<=v['order']<=v['cases']==len(q['items'])
+                        and 0<=v['why']<=v['hits']<=v['n'],q['key'])
+        require(all(sum(v[k] for v in spans.values())==t for k,t in sample['total'].items()),arm)
+        require(len(sample['missed'])==sample['total']['cases']-sample['total']['reason'] and set(sample['missed'])<=set(notes),arm)
+        require(sample['first']==next(k for k,v in sorted(spans.items()) if v['reason']==v['cases']>0),arm)
+    return dict(pilot=pilot,quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
 
 
 def render():

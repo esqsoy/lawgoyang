@@ -1,6 +1,6 @@
 // 출제된 설문을 연도별로 다시 읽되 한 설문에 붙은 판시는 함께 둔다.
 function examTabs(){
- const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 ① 폐점'],['rent','커피숍 ② 차임 압류'],['delay','커피숍 ③ 지체'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
+ const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['pilot','첫 측정'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 ① 폐점'],['rent','커피숍 ② 차임 압류'],['delay','커피숍 ③ 지체'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
  return '<nav class="choice routes" aria-label="기출과 판결 대조 방식">'+items.map(([k,t])=>
  `<button class="${k===examView?'on':''}" aria-pressed="${k===examView}" data-exam-view="${k}">${t}</button>`).join('')+
  '</nav><label class="compactRoute">읽을 내용<select id="examRoute">'+items.map(([k,t])=>`<option value="${k}" ${k===examView?'selected':''}>${t}</option>`).join('')+'</select></label>'
@@ -292,4 +292,27 @@ function restoreSection(k){
   put('quarter',k.slice(9));startView('quarters',false);return true
  }
  return false
+}
+
+function pilotPage(){
+ const {closed:a,library:b}=BOOK.pilot;
+ const qs=BOOK.quarters.filter(q=>a.quarters[q.key]);
+ const cases=qs.flatMap(q=>q.items);
+ const score=(x,k)=>x.total[k]+'/'+x.total.cases;
+ $('intro').innerHTML=`<div class="tagline">첫 가림 진단　·　2016–2017년 수록 사건</div><h1>주문은 맞았는데<br>이유도 같았을까?</h1><p class="lead">두 답안 모두 상고 결과 8건을 맞혔다. 결론을 뒷받침한 이유까지 모두 맞힌 사건은 문제만 읽었을 때 4건, 선행판례를 검색할 수 있을 때 6건이었다.</p>`;
+ $('page').innerHTML=examTabs()+`<section id="pilotResults"><div class="diagram"><b>이유까지 맞힌 사건</b><div class="fork">${[[a,'문제만'],[b,'판례 검색 허용']].map(([x,t])=>`<div><strong>${t}</strong><b>${score(x,'reason')}</b><span>결론 ${score(x,'result')} · 주문 ${score(x,'order')}</span></div>`).join('')}</div></div>
+ <p>판단 22개 중 두 답안 모두 21개의 결론을 맞혔다. 결론과 이유를 함께 맞힌 판단은 각각 ${a.total.why}개와 ${b.total.why}개였다. 한 사건에서 한 요소라도 빠지면 그 사건은 완전 일치에서 빠진다.</p>
+ <h2>자료를 보지 않아도 알고 있던 사건</h2>
+ <p>서로 대화를 공유하지 않은 두 응시자가 같은 여덟 사건을 한 번씩 풀었다. 사건번호와 대법원의 판단을 가리고 원심 판단은 제시했다. 한쪽만 2015년 말까지 선고된 판결 350건을 검색할 수 있었다.</p>
+ <p>어느 한쪽이라도 기억한다고 신고한 네 사건을 빼면 이유까지 맞힌 사건은 문제만 본 쪽 ${a.common.reason}/${a.common.n}, 검색을 허용한 쪽 ${b.common.reason}/${b.common.n}였다. 두 응시자의 차이와 자료의 효과를 분리하기에는 표본이 작다.</p>
+ <h2>어디서 점수가 갈렸나</h2>
+ <p>두 채점자는 각자 사전 기준에 따라 판단했다. 그 뒤 두 사람이 모두 인정한 항목만 세기로 했다. 첫 채점은 각각 ${a.initial.reason}건과 ${b.initial.reason}건, 두 번째 채점은 ${a.cross.reason}건과 ${b.cross.reason}건이었지만 인정한 항목이 달랐다.</p>
+ ${cases.filter(r=>a.missed[r.no]||b.missed[r.no]).map(r=>`<section class="unit"><h3>${esc(r.note.title)}</h3>${source(r.no,r.no,r.serial)}
+ ${a.missed[r.no]===b.missed[r.no]?'<p>두 답안 모두　'+esc(a.missed[r.no])+'</p>':[[a,'문제만'],[b,'검색 허용']].map(([x,label])=>`<p><b>${label}</b>　${esc(x.missed[r.no]||'모든 근거를 충족했다.')}</p>`).join('')}</section>`).join('')}
+ <h2>처음 모두 맞힌 분기</h2>
+ <p>두 쪽 모두 2016년 4분기에 처음으로 이유까지 전부 맞혔다. 한 건뿐이었고 양쪽이 모두 기억한 사건이다. 검색을 허용한 쪽은 이듬해 1분기까지 이어졌고 2분기에는 놓친 근거가 있었다.</p>
+ <p class="caption">각 분기의 수록 사건 중 이유까지 일치한 건수다. 분기를 누르면 실제 판결과 대조할 수 있다.</p>
+ ${qs.map(q=>{const u=a.quarters[q.key],v=b.quarters[q.key];return `<p class="pilotPeriod"><a href="#quarters/${q.key}">${q.key.slice(0,4)}년 ${q.key.slice(-1)}분기</a>　${u.cases?'문제만 '+u.reason+'/'+u.cases+'　검색 '+v.reason+'/'+v.cases:'수록 없음 · 미측정'}</p>`}).join('')}
+ <p class="notice">기존 카드에서 고른 문제로 시행한 내부 진단이다. 출제자는 판결을 읽고 사실을 추렸다. 응시자의 사전 기억을 배제할 수 없다. 법행·법무사 시험 성적과 독립 예측의 최초 달성 기록에는 넣지 않는다.</p></section>`;
+ $('next').innerHTML='<button data-route="quarters">분기별 판결 읽기</button>'
 }
