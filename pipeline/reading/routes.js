@@ -1,6 +1,6 @@
 // 출제된 설문을 연도별로 다시 읽되 한 설문에 붙은 판시는 함께 둔다.
 function examTabs(){
- const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['pilot','첫 측정'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 ① 폐점'],['rent','커피숍 ② 차임 압류'],['delay','커피숍 ③ 지체'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
+ const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['pilot','첫 측정'],['followup','후속 측정'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 ① 폐점'],['rent','커피숍 ② 차임 압류'],['delay','커피숍 ③ 지체'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
  return '<nav class="choice routes" aria-label="기출과 판결 대조 방식">'+items.map(([k,t])=>
  `<button class="${k===examView?'on':''}" aria-pressed="${k===examView}" data-exam-view="${k}">${t}</button>`).join('')+
  '</nav><label class="compactRoute">읽을 내용<select id="examRoute">'+items.map(([k,t])=>`<option value="${k}" ${k===examView?'selected':''}>${t}</option>`).join('')+'</select></label>'
@@ -314,5 +314,50 @@ function pilotPage(){
  <p class="caption">각 분기의 수록 사건 중 이유까지 일치한 건수다. 분기를 누르면 실제 판결과 대조할 수 있다.</p>
  ${qs.map(q=>{const u=a.quarters[q.key],v=b.quarters[q.key];return `<p class="pilotPeriod"><a href="#quarters/${q.key}">${q.key.slice(0,4)}년 ${q.key.slice(-1)}분기</a>　${u.cases?'문제만 '+u.reason+'/'+u.cases+'　검색 '+v.reason+'/'+v.cases:'수록 없음 · 미측정'}</p>`}).join('')}
  <p class="notice">기존 카드에서 고른 문제로 시행한 내부 진단이다. 출제자는 판결을 읽고 사실을 추렸다. 응시자의 사전 기억을 배제할 수 없다. 법행·법무사 시험 성적과 독립 예측의 최초 달성 기록에는 넣지 않는다.</p></section>`;
- $('next').innerHTML='<button data-route="quarters">분기별 판결 읽기</button>'
+ $('next').innerHTML='<button data-route="followup">오답을 보완한 뒤의 측정</button><button data-route="quarters">분기별 판결 읽기</button>'
+}
+
+function followupPage(){
+ const {info,main,less,single,withoutR}=BOOK.followup;
+ const labels={완성:'시효가 완성됐는지 썼는가',시점:'누구를 기준으로 언제부터 세었는가',관계:'효력이 누구에게 미치는가',유추:'조문을 넓혀 적용할 이유가 있는가'};
+ const practice={완성:'기간을 계산한 뒤 어느 권리가 남는지 한 문장 더 쓴다.',시점:'행위일과 그 행위를 알게 된 날을 나눈다. 누구의 인식을 기준으로 삼는지도 적는다.',관계:'두 사람 사이에 생긴 효과를 먼저 정한 뒤 다른 사람에게 미치는 근거를 찾는다.',유추:'조문이 직접 정한 범위를 밝힌다. 범위 밖이라면 두 사안에서 같은 이익을 보호할 필요가 있는지 설명한다.'};
+ const states={'00':'양쪽 모두 놓침','01':'보완한 쪽만 충족','10':'기본 쪽만 충족','11':'양쪽 모두 충족'};
+ const rounds=['정순','역순'];
+ const count=(r,s)=>Object.values(r.states).filter(x=>x===s).length;
+ const describe=r=>r.base.n?`${r.base.missed}건 → ${r.lesson.missed}건`:'평가할 사건 없음';
+ const delta=main.map(r=>r.base.missed-r.lesson.missed);
+ const verdict=delta.every(n=>n>0)?'두 번 모두 누락이 줄었다.':delta.every(n=>n<0)?'두 번 모두 누락이 늘었다.':delta.every(n=>!n)?'두 번 모두 누락 수가 같았다.':'핵심 근거 누락은 정순에서 같았고 역순에서 한 건 줄었다. 두 번 모두 줄어들지는 않았다.';
+ const entries=BOOK.quarters.flatMap(q=>q.items.map(x=>({...x,period:q.key})));
+ $('intro').innerHTML=`<div class="tagline">후속 측정　·　2018–2023년 중 8건</div><h1>한 번 놓친 판단을<br>다음 사건에서는 썼을까?</h1><p class="lead">${verdict} 첫 측정에서 놓친 네 가지를 골라 다른 판결 두 건씩으로 확인했다.</p>`;
+ $('page').innerHTML=examTabs()+`<section id="followupResults">
+ <div class="diagram"><b>놓친 핵심 근거 · 8건 중</b><div class="fork">${main.map((r,i)=>`<div><strong>${rounds[i]}</strong><b>${describe(r)}</b><span>기본 → 보완</span></div>`).join('')}</div></div>
+ <p>네 응시자 모두 같은 선행판례 350건을 검색했다. 각 순서에서 한쪽에만 지난 오답 네 개를 고쳐 쓴 자료를 주었다. 사건마다 미리 정한 판단 한 가지의 결론과 근거를 함께 써야 통과한다.</p>
+ <p class="caption">두 번의 비교에 같은 8건을 썼다. 두 채점자가 모두 인정한 부분만 셌다. 응시자도 달라서 자료만의 효과는 분리할 수 없다.</p>
+ <h2>차이가 났던 단 한 사건</h2>
+ <p>채권자가 갚으라고 독촉한 뒤 6개월 안에 채무자가 일부를 갚았다. 역순의 기본 답안은 법에 적힌 후속 조치 목록에 채무 승인이 없다는 이유로 독촉 시점의 시효중단을 부정했다. 보완 답안은 채무자가 스스로 빚을 인정했는데 다시 소송까지 요구할 이유가 없다고 보았다.</p>
+ <p>대법원도 이 점을 들어 민법 제174조를 유추 적용했다. <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=237075" target="_blank" rel="noopener">2020다46663 판결</a>에서 확인할 수 있다. 정순에서는 두 답안 모두 이 근거를 썼다.</p>
+ <h2>서로 다른 곳에서 틀렸을까?</h2>
+ ${main.map((r,i)=>`<p><b>${rounds[i]}</b>　보완한 쪽만 맞힌 사건 ${count(r,'01')}건, 기본 쪽만 맞힌 사건 ${count(r,'10')}건. 양쪽이 모두 놓친 사건은 ${count(r,'00')}건이다.</p>`).join('')}
+ ${Object.entries(labels).map(([kind,title])=>`<h2>${title}</h2><p class="standard">${practice[kind]}</p>${Object.entries(info).filter(([,x])=>x.kind===kind).map(([k,x])=>{
+  const c=entries.find(v=>v.no===x.no);
+  return `<section class="unit followCase"><h3>${esc(c.note.title)}</h3><p class="caption">${source(c.no,c.no,c.serial)}　<a href="#quarters/${c.period}">해당 분기 읽기</a>${x.known?' · 사전 기억 신고':''}</p><p>${esc(x.test)}</p><p class="caption">${main.map((r,i)=>rounds[i]+'　'+states[r.states[k]]).join('<br>')}</p></section>`
+ }).join('')}`).join('')}
+ <h2>주문부터 이유까지 모두 맞힌 사건</h2>
+ <p>한 사건에서 세 가지 판단과 근거, 상고 결과까지 모두 맞아야 한 건으로 세었다. 위에서는 놓친 수를, 여기서는 맞힌 수를 비교한다.</p>
+ ${main.map((r,i)=>`<section class="unit"><h3>${rounds[i]}　기본 → 보완</h3><p>주문 ${r.base.order} → ${r.lesson.order}건<br>세 판단과 주문 ${r.base.result} → ${r.lesson.result}건<br>근거까지 모두 ${r.base.full} → ${r.lesson.full}건</p><small>각 판단과 근거를 한 쌍씩 세면 24개 중 ${r.base.reasons} → ${r.lesson.reasons}개</small></section>`).join('')}
+ <h2>출제와 채점도 다시 살폈다</h2>
+ <p>영업양도 사건은 판결이 먼저인 경우와 영업양도가 먼저인 경우를 모두 물었다. 어느 쪽이 실제 사건인지 가려낼 정보가 부족했는데도 하나의 주문을 요구했다. 네 답안 모두 주문 점수를 잃었다. 정순의 두 답안이 양도 후 소송의 상대효를 충분히 설명했는지에 대해서도 채점자가 갈렸다.</p>
+ <p>원점수는 그대로 두고 이 사건을 뺀 7건을 다시 계산했다. 핵심 근거 누락은 ${withoutR.map((r,i)=>rounds[i]+' '+describe(r)).join(', ')}이다. 주문과 이유까지 맞힌 건수는 ${withoutR.map((r,i)=>rounds[i]+' '+r.base.full+'건 → '+r.lesson.full+'건').join(', ')}이다.</p>
+ <p>세무사 보수 사건에서는 시효 완성 여부를 맞히고도 누구에게 유리한지 거꾸로 읽었다. 세무사가 피고이자 보수채권자였다. 원심이 보수를 일부 배척한 대목은 세무사에게 불리하다. <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=230885" target="_blank" rel="noopener">2021다311111 판결</a>의 주문과 대조했다.</p>
+ <h2>다른 기준으로도 확인하기</h2>
+ <p>채점자별 핵심 근거 누락 수를 따로 보았다. 같은 순서에서 기본과 보완을 비교한다.</p>
+ ${single.map((s,i)=>`<p>채점자 ${i+1}<br>${s.map((r,j)=>rounds[j]+'　'+describe(r)).join('<br>')}</p>`).join('')}
+ <p>${less[0].base.n===8?'구체적 사실과 결론을 미리 기억한다고 신고한 사건은 없었다.':'누군가 미리 기억한다고 신고한 사건을 제외하면 '+less[0].base.n+'건이 남는다. '+less.map((r,i)=>rounds[i]+' '+describe(r)).join(', ')+'.'} 신고하지 않은 사전 지식은 남을 수 있다.</p>
+ <h2>다음 답안에 남길 두 문장</h2>
+ <p class="standard">시효가 완성되지 않았다. 따라서 보수채권자인 피고가 패소한 부분을 파기해야 한다.</p>
+ <p>주문을 쓰기 전 권리자와 패소자를 대조한다. 피고라는 지위만 보고 채무자로 단정하지 않는다.</p>
+ <p class="standard">최고를 받은 채무자가 6개월 안에 채무를 승인한 경우에는 민법 제174조를 유추 적용하여 최고 시에 시효가 중단된 것으로 본다.</p>
+ <p>목록에 없는 조치라도 같은 취지로 다룰 수 있는 이유를 붙인다. 여기서는 채무자가 이미 빚을 인정해 다시 재판을 요구할 필요가 없다는 점이다.</p>
+ <p class="notice">판결을 읽은 출제자가 이전 오류를 재검사할 사건을 골랐다. 원심 판단과 쟁점도 제공했다. 전체 판례의 예측 정확도나 시험 성적으로 환산할 수 없다.</p></section>`;
+ $('next').innerHTML='<button data-route="pilot">첫 측정 다시 읽기</button>'
 }

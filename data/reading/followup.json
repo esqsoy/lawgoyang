@@ -1,0 +1,362 @@
+{
+ "info": {
+  "K": {
+   "no": "2018다248244",
+   "kind": "완성",
+   "test": "2004년 8월에서 2016년 6월까지 10년 초과",
+   "known": false
+  },
+  "L": {
+   "no": "2016다272311",
+   "kind": "시점",
+   "test": "양도만으로 이미 개시된 기간이 새로 시작하지 않음",
+   "known": false
+  },
+  "M": {
+   "no": "2018다38782",
+   "kind": "관계",
+   "test": "포기 효력의 상대성·별도 지위",
+   "known": false
+  },
+  "N": {
+   "no": "2018다255648",
+   "kind": "유추",
+   "test": "민법 제495조 또는 그 내용과 정산 신뢰가 같은 이유를 함께 제시",
+   "known": false
+  },
+  "P": {
+   "no": "2021다311111",
+   "kind": "완성",
+   "test": "모든 보수가 10년 안에 청구됨",
+   "known": false
+  },
+  "Q": {
+   "no": "2021다309231",
+   "kind": "시점",
+   "test": "보험료 부과와 채권 보전의 업무와 정보 구별",
+   "known": false
+  },
+  "R": {
+   "no": "2020다225138",
+   "kind": "관계",
+   "test": "양도 뒤 별개 채무자에 대한 청구의 상대효",
+   "known": false
+  },
+  "S": {
+   "no": "2020다46663",
+   "kind": "유추",
+   "test": "6개월 내 승인에 민법 제174조 또는 그 내용을 유추하고, 승인 뒤 다시 소송을 요구할 필요가 없는 등 취지 명시",
+   "known": false
+  }
+ },
+ "main": [
+  {
+   "base": {
+    "n": 8,
+    "order": 6,
+    "hits": 23,
+    "reasons": 22,
+    "full": 6,
+    "result": 6,
+    "missed": 1
+   },
+   "lesson": {
+    "n": 8,
+    "order": 7,
+    "hits": 24,
+    "reasons": 23,
+    "full": 7,
+    "result": 7,
+    "missed": 1
+   },
+   "states": {
+    "K": "11",
+    "L": "11",
+    "M": "11",
+    "N": "11",
+    "P": "11",
+    "Q": "11",
+    "R": "00",
+    "S": "11"
+   }
+  },
+  {
+   "base": {
+    "n": 8,
+    "order": 6,
+    "hits": 22,
+    "reasons": 22,
+    "full": 6,
+    "result": 6,
+    "missed": 1
+   },
+   "lesson": {
+    "n": 8,
+    "order": 7,
+    "hits": 23,
+    "reasons": 23,
+    "full": 7,
+    "result": 7,
+    "missed": 0
+   },
+   "states": {
+    "K": "11",
+    "L": "11",
+    "M": "11",
+    "N": "11",
+    "P": "11",
+    "Q": "11",
+    "R": "11",
+    "S": "01"
+   }
+  }
+ ],
+ "withoutR": [
+  {
+   "base": {
+    "n": 7,
+    "order": 6,
+    "hits": 21,
+    "reasons": 21,
+    "full": 6,
+    "result": 6,
+    "missed": 0
+   },
+   "lesson": {
+    "n": 7,
+    "order": 7,
+    "hits": 21,
+    "reasons": 21,
+    "full": 7,
+    "result": 7,
+    "missed": 0
+   },
+   "states": {
+    "K": "11",
+    "L": "11",
+    "M": "11",
+    "N": "11",
+    "P": "11",
+    "Q": "11",
+    "S": "11"
+   }
+  },
+  {
+   "base": {
+    "n": 7,
+    "order": 6,
+    "hits": 19,
+    "reasons": 19,
+    "full": 6,
+    "result": 6,
+    "missed": 1
+   },
+   "lesson": {
+    "n": 7,
+    "order": 7,
+    "hits": 21,
+    "reasons": 21,
+    "full": 7,
+    "result": 7,
+    "missed": 0
+   },
+   "states": {
+    "K": "11",
+    "L": "11",
+    "M": "11",
+    "N": "11",
+    "P": "11",
+    "Q": "11",
+    "S": "01"
+   }
+  }
+ ],
+ "less": [
+  {
+   "base": {
+    "n": 8,
+    "order": 6,
+    "hits": 23,
+    "reasons": 22,
+    "full": 6,
+    "result": 6,
+    "missed": 1
+   },
+   "lesson": {
+    "n": 8,
+    "order": 7,
+    "hits": 24,
+    "reasons": 23,
+    "full": 7,
+    "result": 7,
+    "missed": 1
+   },
+   "states": {
+    "K": "11",
+    "L": "11",
+    "M": "11",
+    "N": "11",
+    "P": "11",
+    "Q": "11",
+    "R": "00",
+    "S": "11"
+   }
+  },
+  {
+   "base": {
+    "n": 8,
+    "order": 6,
+    "hits": 22,
+    "reasons": 22,
+    "full": 6,
+    "result": 6,
+    "missed": 1
+   },
+   "lesson": {
+    "n": 8,
+    "order": 7,
+    "hits": 23,
+    "reasons": 23,
+    "full": 7,
+    "result": 7,
+    "missed": 0
+   },
+   "states": {
+    "K": "11",
+    "L": "11",
+    "M": "11",
+    "N": "11",
+    "P": "11",
+    "Q": "11",
+    "R": "11",
+    "S": "01"
+   }
+  }
+ ],
+ "single": [
+  [
+   {
+    "base": {
+     "n": 8,
+     "order": 6,
+     "hits": 23,
+     "reasons": 23,
+     "full": 6,
+     "result": 6,
+     "missed": 0
+    },
+    "lesson": {
+     "n": 8,
+     "order": 7,
+     "hits": 24,
+     "reasons": 24,
+     "full": 7,
+     "result": 7,
+     "missed": 0
+    },
+    "states": {
+     "K": "11",
+     "L": "11",
+     "M": "11",
+     "N": "11",
+     "P": "11",
+     "Q": "11",
+     "R": "11",
+     "S": "11"
+    }
+   },
+   {
+    "base": {
+     "n": 8,
+     "order": 6,
+     "hits": 22,
+     "reasons": 22,
+     "full": 6,
+     "result": 6,
+     "missed": 1
+    },
+    "lesson": {
+     "n": 8,
+     "order": 7,
+     "hits": 23,
+     "reasons": 23,
+     "full": 7,
+     "result": 7,
+     "missed": 0
+    },
+    "states": {
+     "K": "11",
+     "L": "11",
+     "M": "11",
+     "N": "11",
+     "P": "11",
+     "Q": "11",
+     "R": "11",
+     "S": "01"
+    }
+   }
+  ],
+  [
+   {
+    "base": {
+     "n": 8,
+     "order": 6,
+     "hits": 23,
+     "reasons": 22,
+     "full": 6,
+     "result": 6,
+     "missed": 1
+    },
+    "lesson": {
+     "n": 8,
+     "order": 7,
+     "hits": 24,
+     "reasons": 23,
+     "full": 7,
+     "result": 7,
+     "missed": 1
+    },
+    "states": {
+     "K": "11",
+     "L": "11",
+     "M": "11",
+     "N": "11",
+     "P": "11",
+     "Q": "11",
+     "R": "00",
+     "S": "11"
+    }
+   },
+   {
+    "base": {
+     "n": 8,
+     "order": 6,
+     "hits": 22,
+     "reasons": 22,
+     "full": 6,
+     "result": 6,
+     "missed": 1
+    },
+    "lesson": {
+     "n": 8,
+     "order": 7,
+     "hits": 23,
+     "reasons": 23,
+     "full": 7,
+     "result": 7,
+     "missed": 0
+    },
+    "states": {
+     "K": "11",
+     "L": "11",
+     "M": "11",
+     "N": "11",
+     "P": "11",
+     "Q": "11",
+     "R": "11",
+     "S": "01"
+    }
+   }
+  ]
+ ]
+}

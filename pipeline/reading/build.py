@@ -264,7 +264,22 @@ def assemble():
         require(all(sum(v[k] for v in spans.values())==t for k,t in sample['total'].items()),arm)
         require(len(sample['missed'])==sample['total']['cases']-sample['total']['reason'] and set(sample['missed'])<=set(notes),arm)
         require(sample['first']==next(k for k,v in sorted(spans.items()) if v['reason']==v['cases']>0),arm)
-    return dict(pilot=pilot,quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
+    followup=read(EDIT/'followup.json')
+    info=followup['info']
+    require(len(info)==len({r['no'] for r in info.values()})==8 and
+            all(r['no'] in notes and r['test'] for r in info.values()),'후속 진단 사건')
+    for batch in [followup['main'],followup['less'],followup['withoutR'],*followup['single']]:
+        require(len(batch)==2,'두 문제 순서')
+        for trial in batch:
+            ids={k for k,v in info.items() if batch is not followup['less'] or not v['known']}
+            if batch is followup['withoutR']:ids.remove('R')
+            require(set(trial['states'])==ids and all(v in ('00','01','10','11') for v in trial['states'].values()),'문제별 진단')
+            for idx,name in enumerate(['base','lesson']):
+                r=trial[name]
+                require(r['n']==len(ids) and 0<=r['full']<=r['result']<=r['order']<=r['n']
+                        and 0<=r['reasons']<=r['hits']<=3*r['n']
+                        and r['missed']==sum(v[idx]=='0' for v in trial['states'].values()),name)
+    return dict(followup=followup,pilot=pilot,quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
 
 
 def render():

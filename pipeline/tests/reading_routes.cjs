@@ -81,6 +81,12 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    assert.equal(await p.locator('.pilotPeriod').count(),8);
    assert.match(await p.innerText('#pilotResults'),/검색 6|6\/8/);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await click('#next [data-route="followup"]');await p.reload();
+   assert.equal(await p.locator('#followupResults .followCase').count(),8);
+   assert.equal(await p.locator('#followupResults .followCase a[href^="#quarters/"]').count(),8);
+   assert.ok(!/undefined|NaN|\[object Object\]/.test(await p.innerText('#followupResults')));
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await click('#next [data-route="pilot"]');await p.waitForSelector('#pilotResults');
    await route('quarters');assert.equal(await p.locator('#routeList option').count(),44);
    await p.fill('#q-183411','전부명령');await p.reload();assert.equal(await p.inputValue('#q-183411'),'전부명령');
    assert.equal(await p.locator('#routeText textarea').count(),2);

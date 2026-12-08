@@ -2,6 +2,10 @@
 
 [현재 인계로 돌아가기](../HANDOFF.md) · [현행 기록 원칙](../PRINCIPLES.md#8-기록하는-법)
 
+## 2026년 12월 8일 · 후속 진단 전
+
+[첫 측정 직후 인계](https://github.com/esqsoy/lawgoyang/blob/c2acde58367bc28f88594ab5bf44016ba19fc8ca/HANDOFF.md) · [첫 측정 집계](https://github.com/esqsoy/lawgoyang/blob/c2acde58367bc28f88594ab5bf44016ba19fc8ca/data/reading/pilot.json). 시효 완성의 명시, 권리 발생 시점, 당사자 사이의 효력, 준용과 유추 적용을 다시 묻기로 한 경위를 보존했다.
+
 ## 2026년 12월 8일 · 첫 가림 진단 직전
 
 [이전 인계](https://github.com/esqsoy/lawgoyang/blob/ea909e3e727e6197cfb196438112e815f3c2c2db/HANDOFF.md) · [당시 분기별 원고](https://github.com/esqsoy/lawgoyang/tree/ea909e3e727e6197cfb196438112e815f3c2c2db/data/reading). 이 판본의 2016~2017년 수록 재판을 빠짐없이 대조했다.
