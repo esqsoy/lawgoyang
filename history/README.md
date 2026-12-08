@@ -42,7 +42,7 @@
 - [조문별 이견과 직접 검수 대상](https://github.com/esqsoy/lawgoyang/blob/bbb447b2bb59c9a125f9c74ce9ccb9742d499292/HANDOFF.md#L166-L214)
 - [독학 교재에서 판례 암기장으로 방향을 바꾼 경위와 재검수 결과](https://github.com/esqsoy/lawgoyang/blob/bbb447b2bb59c9a125f9c74ce9ccb9742d499292/WORK_LOG.md#L832-L911)
 
-오프라인에서도 원래 문구와 순서를 확인할 수 있게 네 파일을 그대로 보관했다. 원본에 적힌 상대 경로가 현재 경로와 혼동되지 않도록 파일명에만 .txt를 붙였다.
+오프라인에서도 원래 문구와 순서를 확인할 수 있게 네 파일을 그대로 보관했다. 다만 26.12.08 공개 저장소 점검에서 비공개 운영 체계를 가리키는 말 두 곳을 지웠다(이 폴더의 다른 파일도 같다). 나머지 문구는 원본과 같다. 원본에 적힌 상대 경로가 현재 경로와 혼동되지 않도록 파일명에만 .txt를 붙였다.
 
 [안내](20261208-bbb447b/README.md.txt) · [인계](20261208-bbb447b/HANDOFF.md.txt) · [원칙](20261208-bbb447b/PRINCIPLES.md.txt) · [작업 기록](20261208-bbb447b/WORK_LOG.md.txt)
 

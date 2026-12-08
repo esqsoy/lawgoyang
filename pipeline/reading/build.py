@@ -374,6 +374,10 @@ def assemble():
 def render():
     data = assemble()
     shell = (HERE/'book.html').read_text()
+    # 기출 출처 꼬리말(book.html)이 덮는 범위: 다른 시험·연도·과목을 넣으면 꼬리말 출처부터 고친다(PRINCIPLES 4, 26.12.08 가이)
+    exams = {tuple(k.split('-')[:3]) for k in read(EDIT/'questions.json')['groups']}
+    require(all(e in ('법무사','법행') and '2006'<=y<='2015' and s=='민법' for e,y,s in exams),'기출 출처 꼬리말 범위 밖 기출: book.html 출처부터 고칠 것')
+    require('기출 출처: 법원행정처' in shell and '출제 기관과 관계없는' in shell,'기출 출처 꼬리말')
     base = (HERE.parent/'game.html').read_text()
     transfer = base.split('<!-- RECORD_TRANSFER_UI_START -->')[1].split('<!-- RECORD_TRANSFER_UI_END -->')[0].rstrip()
     require(len(transfer)<3000,'기록 옮기기 범위')
