@@ -279,7 +279,40 @@ def assemble():
                 require(r['n']==len(ids) and 0<=r['full']<=r['result']<=r['order']<=r['n']
                         and 0<=r['reasons']<=r['hits']<=3*r['n']
                         and r['missed']==sum(v[idx]=='0' for v in trial['states'].values()),name)
-    return dict(followup=followup,pilot=pilot,quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
+    census=read(EDIT/'census.json')
+    rows=census['rows']
+    post=[r for r in rows if r['date']>='2018']
+    require(len(rows)==len({r['no'] for r in rows})==len({r['serial'] for r in rows})==118
+            and len(post)==107 and sum(r['card'] for r in rows)==79
+            and {r['no'] for r in rows if r['prior']}=={r['no'] for r in info.values()},'전수 대조 범위')
+    require(rows==sorted(rows,key=lambda r:(r['date'],r['no'])),'전수 대조 선고 순서')
+    titles=read(EDIT/'census-titles.json')
+    focus=read(EDIT/'census-focus.json')
+    require(set(focus)=={r['no'] for r in rows},'판단 항목 범위')
+    require({r['no'] for r in rows if r['card']}==set(notes) and
+            {r['no'] for r in rows if not r['card']}==set(titles),'전수 대조 제목')
+    for r in rows:
+        no=r['no']
+        require(len(r['disputed'])==2 and all(type(x) is bool for x in r['disputed']),'판단별 채점 이견')
+        r['focus']=focus[no]
+        require(len(r['focus'])==2 and all(r['focus']),'판단 항목')
+        r['title']=notes[no]['title'] if r['card'] else titles[no]
+        if no=='2018다275888':
+            require((r['serial'],r['date'])==('216667','20210507'),'별도 원문 대조')
+        else:
+            doc=read(ROOT/'sources/api/prec'/f'{no}.json')
+            require(all(doc[k]==r[k] for k in ('no','serial','date')) and doc['court']=='대법원',no)
+        require(len(r['scores'])==4 and r['serial'].isdigit() and r['date'].isdigit(),'사건 정보')
+        for x in r['scores']:
+            require(len(x)==5 and x[0] in ('-' if r['no']=='2020다225138' else '01')
+                    and all(x[i:i+2] in ('00','10','11') for i in (1,3)),'전수 대조 채점')
+    require(len(census['judges'])==2,'채점자 수')
+    for pair in census['judges']:
+        require(len(pair)==2,'채점 회차')
+        for v in pair:
+            require(v['n']==len(post)*2 and v['base']==v['gain']+v['both']
+                    and v['lesson']==v['loss']+v['both'] and v['base']+v['loss']<=v['n'],'채점자별 집계')
+    return dict(census=census,followup=followup,pilot=pilot,quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
 
 
 def render():

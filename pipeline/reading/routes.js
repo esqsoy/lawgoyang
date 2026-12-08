@@ -1,6 +1,6 @@
 // 출제된 설문을 연도별로 다시 읽되 한 설문에 붙은 판시는 함께 둔다.
 function examTabs(){
- const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['pilot','첫 측정'],['followup','후속 측정'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 ① 폐점'],['rent','커피숍 ② 차임 압류'],['delay','커피숍 ③ 지체'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
+ const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['pilot','첫 측정'],['followup','후속 측정'],['census','전수 대조'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 ① 폐점'],['rent','커피숍 ② 차임 압류'],['delay','커피숍 ③ 지체'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
  return '<nav class="choice routes" aria-label="기출과 판결 대조 방식">'+items.map(([k,t])=>
  `<button class="${k===examView?'on':''}" aria-pressed="${k===examView}" data-exam-view="${k}">${t}</button>`).join('')+
  '</nav><label class="compactRoute">읽을 내용<select id="examRoute">'+items.map(([k,t])=>`<option value="${k}" ${k===examView?'selected':''}>${t}</option>`).join('')+'</select></label>'
@@ -359,5 +359,74 @@ function followupPage(){
  <p class="standard">최고를 받은 채무자가 6개월 안에 채무를 승인한 경우에는 민법 제174조를 유추 적용하여 최고 시에 시효가 중단된 것으로 본다.</p>
  <p>목록에 없는 조치라도 같은 취지로 다룰 수 있는 이유를 붙인다. 여기서는 채무자가 이미 빚을 인정해 다시 재판을 요구할 필요가 없다는 점이다.</p>
  <p class="notice">판결을 읽은 출제자가 이전 오류를 재검사할 사건을 골랐다. 원심 판단과 쟁점도 제공했다. 전체 판례의 예측 정확도나 시험 성적으로 환산할 수 없다.</p></section>`;
- $('next').innerHTML='<button data-route="pilot">첫 측정 다시 읽기</button>'
+ $('next').innerHTML='<button data-route="census">118건 전체 대조</button><button data-route="pilot">첫 측정 다시 읽기</button>'
+}
+
+// 같은 사건의 같은 판단을 짝지어 센다. 순서 두 번을 독립 사건 수로 더하지 않는다.
+function censusPairs(rows,kind='reason'){
+ const values=x=>kind==='order'?[x[0]]:kind==='full'?[x.includes('-')?'-':x==='11111'?'1':'0']:kind==='judgment'?[x[1],x[3]]:[x[2],x[4]];
+ return [0,2].map(i=>{
+  const r={n:0,base:0,lesson:0,gain:0,loss:0};
+  for(const {scores:s} of rows){
+   const a=values(s[i]),b=values(s[i+1]);
+   a.forEach((v,j)=>{
+    if(v==='-')return;
+    r.n++;r.base+=v==='0';r.lesson+=b[j]==='0';
+    r.gain+=v+b[j]==='01';r.loss+=v+b[j]==='10'
+   })
+  }
+  return r
+ })
+}
+function censusPage(){
+ const {rows,judges}=BOOK.census;
+ const post=rows.filter(r=>r.date>='2018'),primary=censusPairs(post);
+ const decisions=censusPairs(post,'judgment');
+ const rounds=['첫 순서','역순'],diff=primary.map(r=>r.base-r.lesson);
+ const result=diff.every(x=>x>0)?'두 번 모두 누락이 줄었다.':diff.every(x=>x<0)?'두 번 모두 누락이 늘었다.':diff.every(x=>!x)?'두 번 모두 누락 수가 같았다.':'두 번의 비교에서 같은 방향의 변화는 확인되지 않았다.';
+ const arrow=r=>r.base+' → '+r.lesson;
+ const pair=a=>a.map((v,i)=>rounds[i]+' '+arrow(v)).join(' · ');
+ const recurring=post.flatMap(r=>[2,4].filter(j=>!r.disputed[j/2-1]&&r.scores.every(s=>s[j]==='0')).map(j=>({r,j})));
+ const repeat=pattern=>post.reduce((n,r)=>n+[2,4].filter(j=>r.scores.map(x=>x[j]).join('')===pattern).length,0);
+ const subgroup=(label,set)=>`<p><b>${label} ${set.length}건</b><br>${pair(censusPairs(set))}</p>`;
+ const other=(label,kind)=>{const a=censusPairs(post,kind);return `<p><b>${label} · ${a[0].n}개 중</b><br>${pair(a)}</p>`};
+ $('intro').innerHTML=`<div class="tagline">전수 대조　·　2016–2026년 118건</div><h1>오답을 고쳐 읽으면<br>다음 판결도 더 잘 쓸까?</h1><p class="lead">${result} 보완 자료를 만든 시기 이후의 107건에서 판단 두 개씩, 총 214개를 비교했다. 역순에서는 차이가 한 개에 그쳤다.</p>`;
+ $('page').innerHTML=examTabs()+`<section id="censusResults">
+ <div class="diagram"><b>결론이나 근거를 놓친 판단 · 214개 중</b><div class="fork">${primary.map((r,i)=>`<div><strong>${rounds[i]}</strong><b>${arrow(r)}</b><span>기본 → 보완</span></div>`).join('')}</div></div>
+ <p>2015년 말까지의 선행판례 350건을 양쪽에 똑같이 주었다. 한쪽만 첫 진단의 오답 네 개를 고쳐 쓴 글을 더 읽었다. 시효 완성, 판단의 기준 시점, 효력이 미치는 사람, 유추 적용의 이유를 다룬 글이다. 선고 연도와 사건의 사실관계를 주고 주문과 이유를 쓰게 했다. 다른 두 응시자에게는 순서를 뒤집어 같은 일을 맡겼다.</p>
+ <h2>새로 맞힌 만큼, 새로 놓친 것도 본다</h2>
+ ${primary.map((r,i)=>`<p>${rounds[i]}에서는 보완한 쪽만 맞힌 판단이 <b>${r.gain}개</b>, 기본 쪽만 맞힌 판단이 <b>${r.loss}개</b>였다. 두 쪽 모두 놓친 판단은 ${r.base-r.gain}개였다.</p>`).join('')}
+ <p class="standard">두 번 다 보완한 쪽만 맞힌 판단은 ${repeat('0101')}개, 두 번 다 기본 쪽만 맞힌 판단은 ${repeat('1010')}개였다. 네 답안 모두에서 놓친 판단은 ${repeat('0000')}개다.</p>
+ <p>두 차례 모두 보완한 쪽만 충족한 항목은 다음 세 가지다. 서로 다른 사건의 판단이므로 같은 보완 문장이 세 차례 효과를 냈다고 볼 수는 없다.</p>
+ ${post.flatMap(r=>[2,4].filter(j=>r.scores.map(x=>x[j]).join('')==='0101').map(j=>`<p>${source(r.no,r.no,r.serial)}<br>${esc(r.focus[j/2-1])}</p>`)).join('')}
+ <h2>결론과 주문을 따로 보면</h2><p class="caption">아래 수치는 모두 놓친 개수다. 왼쪽은 기본, 오른쪽은 보완이다.</p>
+ ${other('판단의 결론만','judgment')}
+ <p><b>결론은 맞고 근거만 놓친 판단 · 214개 중</b><br>${pair(primary.map((r,i)=>({base:r.base-decisions[i].base,lesson:r.lesson-decisions[i].lesson})))}</p>
+ ${other('주문과 그 범위','order')}${other('주문·두 판단·두 근거 중 하나라도 누락','full')}
+ <p>영업양도 사건은 지문만으로 두 사실의 선후를 확정할 수 없다. 양쪽의 법리 판단은 채점하되 주문과 전체 일치에서는 제외했다.</p>
+ <h2>이전 여덟 건을 빼도 같은가?</h2>
+ ${subgroup('앞서 다룬',post.filter(r=>r.prior))}${subgroup('그 밖의',post.filter(r=>!r.prior))}
+ ${subgroup('출발기인 2016–2017년',rows.filter(r=>r.date<'2018'))}${subgroup('출발기를 포함한 전체',rows)}
+ <p>앞선 여덟 건을 빼면 역순의 차이가 사라진다. 후속 107건에서 관찰한 감소가 새 사건에 안정적으로 이어졌다고 말하기는 어렵다.</p>
+ <p class="caption">앞선 여덟 건도 이번에는 사건마다 두 판단을 평가했다. 한 판단만 골라 본 <a href="#followup">지난 측정</a>과 점수를 직접 비교할 수 없다. 출발기에는 보완 자료의 바탕이 된 사건이 포함돼 있다.</p>
+ <h2>두 채점자의 눈이 달랐을 때</h2>
+ <p>답안마다 어느 조건인지 가리고 순서를 섞었다. 두 채점자가 모두 결론과 근거를 인정해야 통과시켰다. 한 사람씩 따로 집계하면 다음과 같다.</p>
+ ${judges.map((a,i)=>`<p>채점자 ${i+1} · 214개 중 누락<br>${pair(a)}</p>`).join('')}
+ ${post.some(r=>r.known)?subgroup('미리 기억한다고 신고한 사건을 뺀',post.filter(r=>!r.known)):'<p>후속 사건 중 사실과 결론을 미리 기억한다고 신고한 건은 없었다.</p>'}
+ <p>역순에서는 어느 채점자의 기준을 쓰는지에 따라 차이의 방향까지 바뀐다. 2024다310980의 역순 보완 답안은 채점용 사본을 만든 뒤 한 차례 고쳐졌다. 모든 집계에는 두 사람이 실제로 채점한 첫 답안을 썼다.</p>
+ <p class="notice">법학고양이 확보한 대법원 원문 중 2016년 이후 자료를 기준으로 했다. 카드 79건과 카드로 만들지 않은 39건을 포함한다. 출제자는 원문을 읽었고 응시자도 판결을 이미 알 수 있다. 응시자 차이도 있어 보완 자료의 인과효과나 실제 시험 성적을 뜻하지 않는다.</p>
+ <h2>다음에는 어디부터 고칠까?</h2>
+ <p>네 답안 모두 놓친 ${repeat('0000')}개 중 두 채점자가 모든 답안의 결론과 근거에 같은 판정을 내린 항목은 ${recurring.length}개다. 먼저 지문에 필요한 사실이 갖춰졌는지 확인하고, 답안에서 빠진 부분을 원문과 대조할 수 있다.</p>
+ <details id="repeatList" class="censusPeriod"><summary>이견 없이 네 번 놓친 판단 ${recurring.length}개</summary>${recurring.map(({r,j})=>`<p>${source(r.no,r.no,r.serial)}<br>${esc(r.focus[j/2-1])}<br><span class="caption">${r.scores.every(s=>s[j-1]==='1')?'네 답안 모두 결론은 맞고 근거가 부족했다.':r.scores.every(s=>s[j-1]==='0')?'네 답안 모두 결론부터 다시 살펴야 한다.':'결론이 빠진 답안과 근거가 부족한 답안이 섞여 있다.'}</span></p>`).join('')}</details>
+ <h2>선고 순서로 다시 보기</h2><p>각 분기에 놓친 판단 수를 표시했다. 분기를 펼치면 사건별 결과와 국가법령정보센터 원문을 볼 수 있다. 자료가 없는 분기는 건너뛰었다.</p>
+ <div id="censusPeriods"></div></section>`;
+ const periods=new Map();
+ for(const r of rows){
+  const period=r.date.slice(0,4)+'년 '+Math.ceil(+r.date.slice(4,6)/3)+'분기';
+  if(!periods.has(period))periods.set(period,[]);
+  periods.get(period).push(r)
+ }
+ const detail=x=>['주문','첫 판단','둘째 판단'].map((t,i)=>!i?x[0]==='-'?'주문 유보':x[0]==='1'?'주문 일치':'주문 불일치':t+(x[2*i]==='1'?' 충족':x[2*i-1]==='1'?' 근거 누락':' 결론 불충족')).join(' · ');
+ $('censusPeriods').innerHTML=Array.from(periods,([q,set])=>`<details class="censusPeriod"><summary>${q}　${set.length}건<span>${pair(censusPairs(set))}</span></summary>${set.map(r=>`<section class="censusCase"><h3>${esc(r.title)}</h3><p class="caption">${source(r.no,r.no,r.serial)} · ${r.date.slice(0,4)}. ${+r.date.slice(4,6)}. ${+r.date.slice(6)}. · ${r.card?'수록':'원문 대조'}${r.prior?' · 앞서 다룬 사건':''}</p><p>첫 판단　${esc(r.focus[0])}<br>둘째 판단　${esc(r.focus[1])}</p>${rounds.map((t,i)=>`<p><b>${t}</b><br>기본　${detail(r.scores[2*i])}<br>보완　${detail(r.scores[2*i+1])}</p>`).join('')}</section>`).join('')}</details>`).join('');
+ $('next').innerHTML='<button data-route="followup">후속 여덟 사건 다시 읽기</button><button data-route="quarters">분기별 판결 읽기</button>'
 }

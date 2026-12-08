@@ -1,0 +1,2166 @@
+{
+ "rows": [
+  {
+   "date": "20160829",
+   "no": "2015다236547",
+   "serial": "183411",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "11011",
+    "11111"
+   ]
+  },
+  {
+   "date": "20160930",
+   "no": "2016다218713",
+   "serial": "183463",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "10011",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20161125",
+   "no": "2016다211309",
+   "serial": "183674",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11110",
+    "11110",
+    "11111"
+   ]
+  },
+  {
+   "date": "20170309",
+   "no": "2015다217980",
+   "serial": "184481",
+   "card": true,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11110",
+    "11111",
+    "11110",
+    "11111"
+   ]
+  },
+  {
+   "date": "20170322",
+   "no": "2016다258124",
+   "serial": "184647",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20170407",
+   "no": "2016다204783",
+   "serial": "184688",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20170407",
+   "no": "2016다35451",
+   "serial": "184690",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11110",
+    "11111",
+    "11110",
+    "11111"
+   ]
+  },
+  {
+   "date": "20170619",
+   "no": "2017다215070",
+   "serial": "195458",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20170711",
+   "no": "2014다32458",
+   "serial": "185362",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11111",
+    "10011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20170711",
+   "no": "2014다89355",
+   "serial": "195445",
+   "card": false,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "10010",
+    "11110",
+    "11110",
+    "11110"
+   ]
+  },
+  {
+   "date": "20170718",
+   "no": "2016다35789",
+   "serial": "185412",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20180410",
+   "no": "2016다272311",
+   "serial": "194899",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": true,
+   "scores": [
+    "11011",
+    "10011",
+    "11011",
+    "10011"
+   ]
+  },
+  {
+   "date": "20180424",
+   "no": "2017다205127",
+   "serial": "195386",
+   "card": false,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "10011",
+    "11111",
+    "11111",
+    "10011"
+   ]
+  },
+  {
+   "date": "20180515",
+   "no": "2016다211620",
+   "serial": "196007",
+   "card": false,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11110",
+    "10010",
+    "10010",
+    "10010"
+   ]
+  },
+  {
+   "date": "20180615",
+   "no": "2017다248803",
+   "serial": "197600",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "10011",
+    "11011",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20180712",
+   "no": "2015다36167",
+   "serial": "199862",
+   "card": true,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11010",
+    "11010",
+    "11010",
+    "11010"
+   ]
+  },
+  {
+   "date": "20180719",
+   "no": "2018다22008",
+   "serial": "199841",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20181018",
+   "no": "2015다232316",
+   "serial": "204185",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20181109",
+   "no": "2018다240462",
+   "serial": "206338",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20181109",
+   "no": "2018다38782",
+   "serial": "206337",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": true,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20181115",
+   "no": "2018다248244",
+   "serial": "206335",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": true,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20181129",
+   "no": "2015다19827",
+   "serial": "204275",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20190117",
+   "no": "2018다24349",
+   "serial": "618347",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "11111",
+    "11011"
+   ]
+  },
+  {
+   "date": "20190131",
+   "no": "2017다228618",
+   "serial": "204476",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20190314",
+   "no": "2018다255648",
+   "serial": "206147",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": true,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20190314",
+   "no": "2018다277785",
+   "serial": "206148",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01100",
+    "01000",
+    "01000",
+    "01100"
+   ]
+  },
+  {
+   "date": "20190314",
+   "no": "2018두56435",
+   "serial": "206144",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "00000",
+    "00000",
+    "00000",
+    "00000"
+   ]
+  },
+  {
+   "date": "20190403",
+   "no": "2018다296878",
+   "serial": "206293",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20190411",
+   "no": "2018다203715",
+   "serial": "208412",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "00000",
+    "00000",
+    "00000",
+    "00000"
+   ]
+  },
+  {
+   "date": "20190516",
+   "no": "2017다226629",
+   "serial": "207484",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20190725",
+   "no": "2019다203811",
+   "serial": "225415",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01100",
+    "01100",
+    "11100",
+    "11100"
+   ]
+  },
+  {
+   "date": "20190725",
+   "no": "2019다212945",
+   "serial": "208790",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11110",
+    "11110",
+    "11111"
+   ]
+  },
+  {
+   "date": "20190829",
+   "no": "2017다276679",
+   "serial": "225455",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "10011",
+    "10011",
+    "10011",
+    "10011"
+   ]
+  },
+  {
+   "date": "20200206",
+   "no": "2019다223723",
+   "serial": "210799",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "10011",
+    "10011",
+    "10011",
+    "10011"
+   ]
+  },
+  {
+   "date": "20200213",
+   "no": "2017다234965",
+   "serial": "211461",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01110",
+    "01110",
+    "01110",
+    "01110"
+   ]
+  },
+  {
+   "date": "20200312",
+   "no": "2019다283794",
+   "serial": "226191",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20200326",
+   "no": "2018다221867",
+   "serial": "211319",
+   "card": false,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "00011",
+    "01011",
+    "01000",
+    "01011"
+   ]
+  },
+  {
+   "date": "20200521",
+   "no": "2018다287522",
+   "serial": "226319",
+   "card": false,
+   "disputed": [
+    true,
+    true
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "11010",
+    "11010",
+    "11010",
+    "11010"
+   ]
+  },
+  {
+   "date": "20200521",
+   "no": "2018다879",
+   "serial": "226321",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "01110",
+    "01111",
+    "01111",
+    "01111"
+   ]
+  },
+  {
+   "date": "20200625",
+   "no": "2019다218684",
+   "serial": "212981",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01111",
+    "01111",
+    "01111",
+    "01111"
+   ]
+  },
+  {
+   "date": "20200709",
+   "no": "2016다244224",
+   "serial": "211709",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "01111",
+    "01111",
+    "01111",
+    "01111"
+   ]
+  },
+  {
+   "date": "20210204",
+   "no": "2018다271909",
+   "serial": "226785",
+   "card": true,
+   "disputed": [
+    true,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11010",
+    "11010",
+    "11010",
+    "11111"
+   ]
+  },
+  {
+   "date": "20210210",
+   "no": "2017다258787",
+   "serial": "213721",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20210225",
+   "no": "2016다232597",
+   "serial": "214227",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20210429",
+   "no": "2020다206564",
+   "serial": "219153",
+   "card": true,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11111",
+    "11011",
+    "10011"
+   ]
+  },
+  {
+   "date": "20210507",
+   "no": "2018다275888",
+   "serial": "216667",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20210513",
+   "no": "2020다71690",
+   "serial": "219535",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01111",
+    "01111",
+    "01111",
+    "01111"
+   ]
+  },
+  {
+   "date": "20210527",
+   "no": "2020다295885",
+   "serial": "219527",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20210721",
+   "no": "2020다300893",
+   "serial": "217361",
+   "card": true,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01110",
+    "01010",
+    "01010",
+    "01110"
+   ]
+  },
+  {
+   "date": "20210722",
+   "no": "2019다277812",
+   "serial": "217339",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11000",
+    "11111",
+    "11011"
+   ]
+  },
+  {
+   "date": "20210722",
+   "no": "2020다284977",
+   "serial": "217343",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20210909",
+   "no": "2018다284233",
+   "serial": "217425",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11110",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20210909",
+   "no": "2020다299122",
+   "serial": "226975",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01100",
+    "01100",
+    "01000",
+    "01000"
+   ]
+  },
+  {
+   "date": "20210930",
+   "no": "2019다266409",
+   "serial": "218191",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01100",
+    "01100",
+    "11110",
+    "01100"
+   ]
+  },
+  {
+   "date": "20210930",
+   "no": "2021다239745",
+   "serial": "218187",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20211028",
+   "no": "2018다223023",
+   "serial": "218455",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "10011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20211111",
+   "no": "2021다258777",
+   "serial": "223413",
+   "card": false,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "10000",
+    "11100",
+    "10000",
+    "10000"
+   ]
+  },
+  {
+   "date": "20211125",
+   "no": "2017다226483",
+   "serial": "228517",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11110",
+    "11110",
+    "11110",
+    "11110"
+   ]
+  },
+  {
+   "date": "20211125",
+   "no": "2020다294516",
+   "serial": "219769",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01011",
+    "01111",
+    "01111",
+    "01111"
+   ]
+  },
+  {
+   "date": "20220114",
+   "no": "2018다295103",
+   "serial": "219727",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01000",
+    "01000",
+    "01000",
+    "01000"
+   ]
+  },
+  {
+   "date": "20220428",
+   "no": "2018다222723",
+   "serial": "232971",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20220428",
+   "no": "2020다251403",
+   "serial": "232957",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20220428",
+   "no": "2020다268265",
+   "serial": "220871",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11100",
+    "11100",
+    "11100"
+   ]
+  },
+  {
+   "date": "20220512",
+   "no": "2021다244",
+   "serial": "235501",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11110",
+    "11100",
+    "11110",
+    "11110"
+   ]
+  },
+  {
+   "date": "20220526",
+   "no": "2020다206625",
+   "serial": "222001",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20220728",
+   "no": "2020다46663",
+   "serial": "237075",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": true,
+   "scores": [
+    "11100",
+    "01100",
+    "11110",
+    "11100"
+   ]
+  },
+  {
+   "date": "20220728",
+   "no": "2022스613",
+   "serial": "227859",
+   "card": true,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11010",
+    "11010",
+    "11010",
+    "11010"
+   ]
+  },
+  {
+   "date": "20220819",
+   "no": "2020다220140",
+   "serial": "228547",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "10000",
+    "10011",
+    "01100",
+    "11111"
+   ]
+  },
+  {
+   "date": "20220825",
+   "no": "2019다229202",
+   "serial": "233945",
+   "card": true,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "11111",
+    "01100",
+    "01110",
+    "01110"
+   ]
+  },
+  {
+   "date": "20220825",
+   "no": "2021다311111",
+   "serial": "230885",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": true,
+   "scores": [
+    "11010",
+    "11010",
+    "11000",
+    "11010"
+   ]
+  },
+  {
+   "date": "20220831",
+   "no": "2019다298802",
+   "serial": "235323",
+   "card": false,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01000",
+    "01000",
+    "01100",
+    "11110"
+   ]
+  },
+  {
+   "date": "20220831",
+   "no": "2022다217124",
+   "serial": "235619",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11110",
+    "11111"
+   ]
+  },
+  {
+   "date": "20220929",
+   "no": "2019다204593",
+   "serial": "231445",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11100",
+    "11100",
+    "11100"
+   ]
+  },
+  {
+   "date": "20221110",
+   "no": "2022다268511",
+   "serial": "239653",
+   "card": true,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20230112",
+   "no": "2021다201184",
+   "serial": "234721",
+   "card": false,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11100",
+    "11100",
+    "11100"
+   ]
+  },
+  {
+   "date": "20230202",
+   "no": "2022다276307",
+   "serial": "233871",
+   "card": true,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "10000",
+    "11110",
+    "11110",
+    "11110"
+   ]
+  },
+  {
+   "date": "20230223",
+   "no": "2021다304045",
+   "serial": "239569",
+   "card": false,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11000",
+    "01000",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20230413",
+   "no": "2021다309231",
+   "serial": "234575",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": true,
+   "scores": [
+    "11011",
+    "11111",
+    "11011",
+    "11111"
+   ]
+  },
+  {
+   "date": "20230413",
+   "no": "2022다300019",
+   "serial": "239527",
+   "card": false,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11110",
+    "11110",
+    "11010",
+    "11000"
+   ]
+  },
+  {
+   "date": "20230629",
+   "no": "2022다244928",
+   "serial": "237055",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11100",
+    "11100",
+    "11100"
+   ]
+  },
+  {
+   "date": "20230831",
+   "no": "2023다240428",
+   "serial": "240247",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20230921",
+   "no": "2023다249739",
+   "serial": "240311",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20230921",
+   "no": "2023다249876",
+   "serial": "240309",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20231018",
+   "no": "2023다237804",
+   "serial": "237863",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20231026",
+   "no": "2023다239084",
+   "serial": "239505",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11111",
+    "11111",
+    "11011"
+   ]
+  },
+  {
+   "date": "20231207",
+   "no": "2020다225138",
+   "serial": "238785",
+   "card": true,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": true,
+   "scores": [
+    "-0011",
+    "-0011",
+    "-0011",
+    "-0011"
+   ]
+  },
+  {
+   "date": "20231214",
+   "no": "2023다248903",
+   "serial": "238927",
+   "card": true,
+   "disputed": [
+    true,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11000",
+    "00000",
+    "01011",
+    "11000"
+   ]
+  },
+  {
+   "date": "20240312",
+   "no": "2021다309927",
+   "serial": "239907",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20240312",
+   "no": "2023다301682",
+   "serial": "239915",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11110",
+    "11110",
+    "11110",
+    "11110"
+   ]
+  },
+  {
+   "date": "20240627",
+   "no": "2020다259100",
+   "serial": "241937",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11011",
+    "11011",
+    "11100"
+   ]
+  },
+  {
+   "date": "20240627",
+   "no": "2023다302920",
+   "serial": "601953",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20240627",
+   "no": "2024다212178",
+   "serial": "241943",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "01110",
+    "01111",
+    "01111"
+   ]
+  },
+  {
+   "date": "20240711",
+   "no": "2023다316820",
+   "serial": "599855",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01000",
+    "01000",
+    "01000",
+    "01000"
+   ]
+  },
+  {
+   "date": "20240718",
+   "no": "2018스724",
+   "serial": "241015",
+   "card": true,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "11010",
+    "11011",
+    "11111",
+    "11110"
+   ]
+  },
+  {
+   "date": "20240927",
+   "no": "2024다249729",
+   "serial": "241627",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "00011",
+    "00011",
+    "01111",
+    "01000"
+   ]
+  },
+  {
+   "date": "20241025",
+   "no": "2024다233212",
+   "serial": "241885",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01110",
+    "01111",
+    "01111",
+    "01111"
+   ]
+  },
+  {
+   "date": "20241031",
+   "no": "2024다241169",
+   "serial": "605039",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11110",
+    "11110",
+    "11110",
+    "11110"
+   ]
+  },
+  {
+   "date": "20241031",
+   "no": "2024다255328",
+   "serial": "241873",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20241224",
+   "no": "2022다216688",
+   "serial": "609435",
+   "card": false,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "00010",
+    "00011",
+    "00010",
+    "00010"
+   ]
+  },
+  {
+   "date": "20250327",
+   "no": "2024다302217",
+   "serial": "605337",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11010",
+    "01010",
+    "11010",
+    "01010"
+   ]
+  },
+  {
+   "date": "20250515",
+   "no": "2023다290416",
+   "serial": "613095",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20250515",
+   "no": "2024다310980",
+   "serial": "606201",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11111",
+    "11100",
+    "11100"
+   ]
+  },
+  {
+   "date": "20250515",
+   "no": "2024다317783",
+   "serial": "606193",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20250724",
+   "no": "2023다240299",
+   "serial": "607827",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11000",
+    "11011",
+    "11000"
+   ]
+  },
+  {
+   "date": "20250828",
+   "no": "2024다326022",
+   "serial": "615651",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": true,
+   "prior": false,
+   "scores": [
+    "11011",
+    "11011",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20250911",
+   "no": "2025다212338",
+   "serial": "609521",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20250925",
+   "no": "2024다254387",
+   "serial": "609581",
+   "card": true,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11010",
+    "11010",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20251023",
+   "no": "2021다252977",
+   "serial": "612987",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11000",
+    "11100",
+    "11100",
+    "11100"
+   ]
+  },
+  {
+   "date": "20251204",
+   "no": "2022다299829",
+   "serial": "613207",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01010",
+    "11011",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20260115",
+   "no": "2024스876",
+   "serial": "616015",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01000",
+    "01000",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20260122",
+   "no": "2023다285162",
+   "serial": "616527",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11100",
+    "11100",
+    "11100"
+   ]
+  },
+  {
+   "date": "20260226",
+   "no": "2025다215255",
+   "serial": "618179",
+   "card": true,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "01100",
+    "01100",
+    "01100"
+   ]
+  },
+  {
+   "date": "20260312",
+   "no": "2020다288436",
+   "serial": "618543",
+   "card": false,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "00000",
+    "01110",
+    "10011",
+    "01111"
+   ]
+  },
+  {
+   "date": "20260812",
+   "no": "2026다200535",
+   "serial": "624501",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11000",
+    "11011",
+    "11011",
+    "11011"
+   ]
+  },
+  {
+   "date": "20260812",
+   "no": "2026다202857",
+   "serial": "624553",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11111",
+    "11111",
+    "11111",
+    "11111"
+   ]
+  },
+  {
+   "date": "20260903",
+   "no": "2024다297384",
+   "serial": "625403",
+   "card": false,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "01110",
+    "01110",
+    "01110",
+    "11110"
+   ]
+  },
+  {
+   "date": "20260923",
+   "no": "2024다202935",
+   "serial": "625907",
+   "card": false,
+   "disputed": [
+    false,
+    true
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "10011",
+    "10000",
+    "10011",
+    "10011"
+   ]
+  },
+  {
+   "date": "20260929",
+   "no": "2023다275578",
+   "serial": "625939",
+   "card": true,
+   "disputed": [
+    false,
+    false
+   ],
+   "known": false,
+   "prior": false,
+   "scores": [
+    "11100",
+    "11100",
+    "11100",
+    "11100"
+   ]
+  }
+ ],
+ "judges": [
+  [
+   {
+    "n": 214,
+    "base": 96,
+    "lesson": 86,
+    "gain": 20,
+    "loss": 10,
+    "both": 76
+   },
+   {
+    "n": 214,
+    "base": 81,
+    "lesson": 80,
+    "gain": 10,
+    "loss": 9,
+    "both": 71
+   }
+  ],
+  [
+   {
+    "n": 214,
+    "base": 91,
+    "lesson": 79,
+    "gain": 20,
+    "loss": 8,
+    "both": 71
+   },
+   {
+    "n": 214,
+    "base": 72,
+    "lesson": 73,
+    "gain": 11,
+    "loss": 12,
+    "both": 61
+   }
+  ]
+ ]
+}

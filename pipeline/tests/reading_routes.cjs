@@ -86,6 +86,23 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    assert.equal(await p.locator('#followupResults .followCase a[href^="#quarters/"]').count(),8);
    assert.ok(!/undefined|NaN|\[object Object\]/.test(await p.innerText('#followupResults')));
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await click('#next [data-route="census"]');await p.reload();
+   await p.waitForSelector('#censusResults');
+   const census=await p.evaluate(()=>{
+    const rows=BOOK.census.rows,post=rows.filter(r=>r.date>='2018');
+    const periods=[...document.querySelectorAll('#censusPeriods .censusPeriod')];
+    $('repeatList').open=true;periods.forEach(el=>el.open=true);
+    const links=[...document.querySelectorAll('.censusCase a')];
+    const metrics=censusPairs(post);
+    return [document.querySelectorAll("#repeatList a").length,periods.length,links.length,new Set(links.map(a=>a.href)).size,
+      links.every(a=>a.href.startsWith('https://www.law.go.kr/LSW/precInfoP.do?precSeq=')),
+      metrics.every(r=>r.n===214&&r.base-r.lesson===r.gain-r.loss),
+      censusPairs(post,'order')[0].n,censusPairs(post,'full')[1].n,
+      document.documentElement.scrollWidth<=innerWidth,
+      !/undefined|NaN|\[object Object\]/.test($('censusResults').innerText)]
+   });
+   assert.deepEqual(census,[49,36,118,118,true,true,106,106,true,true]);
+   await click('#next [data-route="followup"]');
    await click('#next [data-route="pilot"]');await p.waitForSelector('#pilotResults');
    await route('quarters');assert.equal(await p.locator('#routeList option').count(),44);
    await p.fill('#q-183411','전부명령');await p.reload();assert.equal(await p.inputValue('#q-183411'),'전부명령');

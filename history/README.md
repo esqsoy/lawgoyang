@@ -2,6 +2,10 @@
 
 [현재 인계로 돌아가기](../HANDOFF.md) · [현행 기록 원칙](../PRINCIPLES.md#8-기록하는-법)
 
+## 2026년 12월 8일 · 보유 판결 전수 대조 전
+
+[여덟 사건을 대조한 직후 인계](https://github.com/esqsoy/lawgoyang/blob/70572079dd441dcd13505d87f15db7757df70c40/HANDOFF.md) · [당시 채점 결과](https://github.com/esqsoy/lawgoyang/blob/70572079dd441dcd13505d87f15db7757df70c40/data/reading/followup.json). 한 사건에서 미리 고른 한 판단을 본 기준과 영업양도 사건의 출제 결함을 보존한다. 전수 대조에서는 사건마다 두 판단을 물었다.
+
 ## 2026년 12월 8일 · 후속 진단 전
 
 [첫 측정 직후 인계](https://github.com/esqsoy/lawgoyang/blob/c2acde58367bc28f88594ab5bf44016ba19fc8ca/HANDOFF.md) · [첫 측정 집계](https://github.com/esqsoy/lawgoyang/blob/c2acde58367bc28f88594ab5bf44016ba19fc8ca/data/reading/pilot.json). 시효 완성의 명시, 권리 발생 시점, 당사자 사이의 효력, 준용과 유추 적용을 다시 묻기로 한 경위를 보존했다.
