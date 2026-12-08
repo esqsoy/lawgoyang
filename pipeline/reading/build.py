@@ -339,7 +339,36 @@ def assemble():
             for t,name in enumerate(['base','lesson']):
                 require(0<=v[name]<=sum(outcomes[r['no']]['scores'][2*i+t][j]=='0'
                         for r in post for j in (2,4)),'교집합보다 많은 누락')
-    return dict(cycle2=cycle2,census=census,followup=followup,pilot=pilot,quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
+    reasoning=read(EDIT/'reasoning.json')
+    more=reasoning['outcome']
+    require(set(more)==set(outcomes) and len(reasoning['lengths'])==4,'강도 비교의 범위')
+    for no,r in more.items():
+        require(len(r['scores'])==4 and len(r['disputed'])==2 and
+                all(type(x) is bool for x in [r['known'],*r['disputed']]),'강도 비교 형식')
+        for x in r['scores']:
+            require(len(x)==5 and x[0] in ('-' if no=='2020다225138' else '01')
+                    and all(x[i:i+2] in ('00','10','11') for i in (1,3)),'강도 비교 점수')
+    repeat={(n,i) for n,i in expected if not outcomes[n]['disputed'][i-1]
+            and all(x[i*2]=='0' for x in outcomes[n]['scores'])}
+    lost={(r['no'],i) for r in post for i in [1,2] if all(x[2*i]=='1' for x in r['scores'])
+          and all(x[2*i]=='0' for x in outcomes[r['no']]['scores'])}
+    repair=read(EDIT/'repair.json')
+    require(len(repeat)==18 and lost=={('2019다203811',1)} and len(repair)==19 and
+            {(a['no'],a['item']) for a in repair}==repeat|lost,'반복 누락·회귀 대조')
+    previous={r['no']:r for r in post}
+    for a in repair:
+        require(all(a[k].strip() for k in ('fact','line','limit')),'이유 보충')
+        a['repeat']=(a['no'],a['item']) in repeat
+        a['pastHits']=sum(x[2*a['item']-1]=='1' for d in (previous,outcomes) for x in d[a['no']]['scores'])
+    require([sum(a['repeat'] and a['pastHits']==t for a in repair) for t in (0,8)]==[8,5],'반복 누락의 결론과 이유')
+    reasoning['repair']=repair
+    require(len(reasoning['judges'])==2,'강도 비교 검수자 수')
+    for judge in reasoning['judges']:
+        for k,n in [('target',18),('remaining',196),('post',214)]:
+            require(len(judge[k])==2 and all(v['n']==n and v['base']==v['gain']+v['both']
+                    and v['lesson']==v['loss']+v['both'] and v['base']+v['loss']<=n
+                    for v in judge[k]),'강도 비교 검수자별 집계')
+    return dict(reasoning=reasoning,cycle2=cycle2,census=census,followup=followup,pilot=pilot,quarters=quarters,studies=studies,changes=changes,deposit=deposit,pairs=pairs,questions=questions,traces=traces,cards=cards,opinions=opinions,articles=articles,apps=apps,sources=sources,citations=citations)
 
 
 def render():

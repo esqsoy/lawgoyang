@@ -1,6 +1,6 @@
 // 출제된 설문을 연도별로 다시 읽되 한 설문에 붙은 판시는 함께 둔다.
 function examTabs(){
- const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['pilot','첫 측정'],['followup','후속 측정'],['census','전수 대조'],['cycle2','두 번째 전수 대조'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 ① 폐점'],['rent','커피숍 ② 차임 압류'],['delay','커피숍 ③ 지체'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
+ const items=[['notebook','기출 암기장'],['group','판단별 쓰기'],['years','연도별 기출'],['quarters','분기별 판결'],['pilot','첫 측정'],['followup','후속 측정'],['census','전수 대조'],['cycle2','두 번째 전수 대조'],['reasoning','판결 이유 보충'],['compare','선행판결 대조'],['pairs','두 사건 비교'],['deposit','공탁금 사건'],['benefit','창호공사'],['shop','커피숍 ① 폐점'],['rent','커피숍 ② 차임 압류'],['delay','커피숍 ③ 지체'],['tenant','아파트 임차인'],['registration','가처분'],['permit','토지 매매'],['wages','체불임금'],['standing','추심명령'],['changes','조문 연혁']];
  return '<nav class="choice routes" aria-label="기출과 판결 대조 방식">'+items.map(([k,t])=>
  `<button class="${k===examView?'on':''}" aria-pressed="${k===examView}" data-exam-view="${k}">${t}</button>`).join('')+
  '</nav><label class="compactRoute">읽을 내용<select id="examRoute">'+items.map(([k,t])=>`<option value="${k}" ${k===examView?'selected':''}>${t}</option>`).join('')+'</select></label>'
@@ -533,5 +533,79 @@ function cyclePage(){
   return `<details class="censusPeriod"><summary>${y}년 · ${part.length}건<span>${pair(censusPairs(part))}</span></summary>${part.map(r=>`<article class="censusCase"><h3>${esc(r.title)}</h3><p>${source(r.no,r.no,r.serial)} · ${+r.date.slice(4,6)}월 ${+r.date.slice(6)}일</p><p>첫 판단　${esc(r.focus[0])}<br>둘째 판단　${esc(r.focus[1])}</p>${names.map((t,i)=>`<p><b>${t}</b><br>기존　${describe(r.scores[i*2])}<br>추가　${describe(r.scores[i*2+1])}</p>`).join('')}</article>`).join('')}</details>`
  }).join('')}</div></section>`;
  emphasize();
- $('next').innerHTML='<button data-route="census">첫 전수 대조 다시 읽기</button><button data-route="quarters">분기별 판결 읽기</button>'
+ $('next').innerHTML='<button data-route="reasoning">빠진 이유를 한 문장으로</button><button data-route="census">첫 전수 대조 다시 읽기</button><button data-route="quarters">분기별 판결 읽기</button>'
+}
+
+// 같은 판단끼리 비교한다. 두 번째 전수 대조에서 회귀한 항목은 반복 누락에 넣지 않는다.
+function reasoningData(){
+ const {outcome,repair,judges,lengths}=BOOK.reasoning;
+ const rows=BOOK.census.rows.map(r=>({...r,...outcome[r.no]}));
+ const post=rows.filter(r=>r.date>='2018');
+ const titles=new Map(repair.map(a=>[a.no+'-'+a.item,a]));
+ const cells=post.flatMap(r=>[1,2].map(i=>({r,i,a:titles.get(r.no+'-'+i)})));
+ const target=cells.filter(c=>c.a?.repeat),rest=cells.filter(c=>!c.a?.repeat);
+ const hits=list=>censusPairs(list.map(({r,i})=>({scores:r.scores.map(s=>s[2*i])})),'single');
+ return {rows,post,judges,lengths,cells,target,rest,hits}
+}
+function reasoningPage(){
+ const {rows,post,judges,lengths,cells,target,rest,hits}=reasoningData();
+ const names=['첫 순서','역순'],main=hits(target),other=hits(rest);
+ const arrow=v=>(v.n-v.base)+' → '+(v.n-v.lesson);
+ const compare=arr=>arr.map((r,i)=>names[i]+' '+arrow(r)).join(' · ');
+ const line=(title,arr)=>`<p><b>${title}</b><br>${compare(arr)}</p>`;
+ const verdict=main.every(v=>v.gain>v.loss)?'두 번 모두 더 많은 판단을 맞혔다.':main.every(v=>v.gain<v.loss)?'두 번 모두 맞힌 판단이 줄었다.':main.every(v=>v.gain===v.loss)?'두 번 모두 맞힌 수가 같았다.':'첫 순서에서는 맞힌 수가 줄었고, 역순에서는 늘었다.';
+ const state=(s,i)=>s[2*i]==='1'?'충족':s[2*i-1]==='1'?'근거 부족':'결론 미충족';
+ const entry=({r,i,a})=>`<section class="reasonCase">
+ <p class="caption">${source(a.no,a.no,r.serial)}　${r.date.slice(0,4)}. ${+r.date.slice(4,6)}. ${+r.date.slice(6)}.</p>
+ <h3>${esc(r.focus[i-1])}</h3>
+ ${a.repeat?`<p class="caption">이전 여덟 답안 중 결론을 맞힌 답안 ${a.pastHits}개</p>`:''}
+ <p>${esc(a.fact)}</p>
+ <p class="standard">${esc(a.line)}</p>
+ <p class="caption">${esc(a.limit)}</p>
+ <p class="caption">${names.map((n,j)=>n+'　'+state(r.scores[2*j],i)+' → '+state(r.scores[2*j+1],i)).join('<br>')}</p></section>`;
+ const transition=pattern=>target.filter(({r,i})=>r.scores.map(x=>x[2*i]).join('')===pattern).length;
+ const regression=cells.find(c=>c.a&&!c.a.repeat);
+ $('intro').innerHTML=`<div class="tagline">세 번째 전수 대조　·　118건</div><h1>강도를 높이면<br>이유까지 맞힐까?</h1><p class="lead">앞서 여덟 답안이 모두 놓친 판단 18개를 다시 물었다. 같은 자료로 추론 강도를 한 단계 높였을 때 ${verdict}</p>`;
+ $('page').innerHTML=examTabs()+`<section id="reasonResults">
+ <div class="diagram"><b>결론과 이유를 모두 맞힌 판단 · 18개 중</b><div class="fork">${main.map((r,i)=>`<div><strong>${names[i]}</strong><b>${arrow(r)}</b><span>높음 → 한 단계 높임</span></div>`).join('')}</div></div>
+ <p>이번에는 <b>맞힌 수</b>를 센다. 선행판례 350건과 첫 보완 문단을 똑같이 제공했다. 두 번째 실험의 추가 점검 질문은 양쪽 모두 빼고 지문과 채점 기준은 유지했다.</p>
+ ${main.map((r,i)=>`<p>${names[i]}에서 강도를 높인 쪽만 맞힌 판단은 ${r.gain}개, 기존 쪽만 맞힌 판단은 ${r.loss}개였다.</p>`).join('')}
+ <p class="standard">두 순서에서 모두 강도를 높인 쪽만 맞힌 판단은 ${transition('0101')}개다. 네 답안 모두 놓친 판단은 ${transition('0000')}개다.</p>
+ <p>반복 누락 18개 중 두 순서에서 공통으로 상향 조건만 맞힌 판단은 없었다. 지금은 일괄 상향보다 남은 13개에서 빠진 결론이나 근거를 원문에서 직접 확인하는 편이 더 유용하다.</p>
+ <h2>결론을 놓쳤을까, 이유를 놓쳤을까?</h2>
+ <p>같은 오답으로 기록됐어도 앞선 여덟 답안에서 어디까지 썼는지는 달랐다. 다음은 채점 도중에 추가한 분석이다. 숫자는 이번에 결론과 이유를 함께 맞힌 판단의 수다.</p>
+ ${line('결론은 여덟 번 모두 맞힌 5개',hits(target.filter(c=>c.a.pastHits===8)))}
+ ${line('결론부터 여덟 번 모두 놓친 8개',hits(target.filter(c=>c.a.pastHits===0)))}
+ ${line('답안마다 달랐던 5개',hits(target.filter(c=>c.a.pastHits>0&&c.a.pastHits<8)))}
+ <h2>다른 판단도 함께 확인했다</h2>
+ ${line('나머지 판단 196개',other)}
+ ${line('후속 107건의 판단 214개',hits(cells))}
+ ${line('출발기까지 포함한 118건의 판단 236개',censusPairs(rows))}
+ ${line('후속 주문과 범위 · 106건',censusPairs(post,'order'))}
+ ${line('주문과 두 판단의 근거까지 전부 일치 · 106건',censusPairs(post,'full'))}
+ <p class="caption">영업양도 사건은 지문으로 선후를 확정하기 어려워 주문과 전체 일치의 분모에서만 제외했다. 같은 사건을 두 번 풀었으므로 결과를 더하지 않는다.</p>
+ <p>후속 전체에서 이유까지 갖춘 판단은 두 차례 모두 늘었다. 반면 주문만 따로 보면 두 번 모두 줄었다. 강도를 높여 쓴 답안이라도 누가 어느 범위에서 불복했는지는 현행 방식으로 다시 대조할 필요가 있다.</p>
+ <h2>더 따져 본 끝에 결론이 달라진 사건</h2>
+ <p>${source('2024스876','재산분할 사건',rows.find(r=>r.no==='2024스876').serial)}에서 원심은 개인회생 때 제출된 재산목록에 적힌 기계 가액을 받아들였다. 강도를 높인 두 답안 모두 그 자료만으로 당시 시가를 확정하기 어렵다며 다시 심리해야 한다고 썼다.</p>
+ <p>대법원은 기록을 검토한 뒤 원심의 평가와 청구인 몫 40%를 유지하고 두 재항고를 모두 기각했다. 짧은 지문만으로는 자료가 실제로 불충분했는지 확인할 수 없다. 자료의 신빙성을 의심할 여지와 원심의 잘못이 입증된 경우를 구별해야 한다.</p>
+ <p class="caption">이 사건의 점수는 그대로 두었다. 다음 검수에서는 대법원이 어떤 결정을 했는지 기억하는 문제와, 제시된 사실만으로 그 결정을 도출할 수 있는 문제를 구분한다.</p>
+ <h2>판결 이유를 한 문장씩 보충하면</h2>
+ <p>반복해서 놓친 18개 판단은 판결 17건에 들어 있다. 지문에 주어진 사실에 이어, 판결문을 바탕으로 다시 쓴 문장을 색으로 표시했다. 그 아래에는 지문에서 알 수 없는 내용이나 적용할 때 주의할 점을 붙였다. 응시자는 이 글을 받지 않았다.</p>
+ <div id="reasonNotes">${target.map(entry).join('')}</div>
+ <h2>한 번 맞혔다가 놓친 판단</h2>
+ <p>다음 판단은 첫 전수 대조에서 네 답안이 모두 맞혔고 두 번째에는 모두 놓쳤다. 같은 사건의 배당금 문제를 고치면서 매수인의 손해에 관한 설명이 어떻게 달라졌는지 따로 본다. 위 18개에는 넣지 않았다.</p>
+ ${entry(regression)}
+ <h2>채점자가 달라도 같은가?</h2>
+ ${judges.map((v,i)=>line('채점자 '+(i+1)+' · 반복 누락 18개',v.target)+line('채점자 '+(i+1)+' · 후속 전체 214개',v.post)).join('')}
+ <p>두 사람이 모두 인정한 답만 본점수에 넣었다. 각 순서에서 평균 답안 길이는 ${lengths[0]}자와 ${lengths[1]}자, ${lengths[2]}자와 ${lengths[3]}자였다. 같은 분량을 권했지만 실제 길이와 검색 방식은 달랐다.</p>
+ ${post.some(r=>r.known)?line('미리 기억한 사건을 뺀 후속 '+post.filter(r=>!r.known).length+'건',censusPairs(post.filter(r=>!r.known))):'<p>구체적 사실과 결론을 미리 기억한다고 신고한 후속 사건은 없었다.</p>'}
+ <p class="notice">강도별로 다른 응시자가 풀어 개인차가 섞여 있다. 이미 여러 차례 본 판결을 다시 비교한 결과라서 독립적인 예측 정확도나 실제 시험 성적으로 볼 수 없다.</p>
+ <h2>118건의 판단을 선고일순으로</h2>
+ <p>각 줄에서 첫 판단, 둘째 판단, 주문 순으로 결과를 읽는다.</p>
+ <div id="reasonCases">${[...new Set(rows.map(r=>r.date.slice(0,4)))].map(y=>{
+  const part=rows.filter(r=>r.date.startsWith(y));
+  const detail=s=>[state(s,1),state(s,2),s[0]==='-'?'주문 유보':s[0]==='1'?'주문 일치':'주문 불일치'].join(' · ');
+  return `<details class="censusPeriod"><summary>${y}년 · ${part.length}건<span>${compare(censusPairs(part))}</span></summary>${part.map(r=>`<article class="censusCase"><h3>${esc(r.title)}</h3><p>${source(r.no,r.no,r.serial)} · ${+r.date.slice(4,6)}월 ${+r.date.slice(6)}일</p><p>첫 판단　${esc(r.focus[0])}<br>둘째 판단　${esc(r.focus[1])}</p>${names.map((t,i)=>`<p><b>${t}</b><br>높음　${detail(r.scores[i*2])}<br>상향　${detail(r.scores[i*2+1])}</p>`).join('')}</article>`).join('')}</details>`
+ }).join('')}</div></section>`;
+ $('next').innerHTML='<button data-route="cycle2">두 번째 전수 대조</button><button data-route="quarters">분기별 판결</button>'
 }

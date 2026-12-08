@@ -124,6 +124,19 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
       !/undefined|NaN|\[object Object\]/.test($('cycleResults').innerText)]
    });
    assert.deepEqual(cycle,[107,64,49,11,118,118,true,true,true]);
+   await click('#next [data-route="reasoning"]');await p.reload();
+   await p.waitForSelector('#reasonResults');
+   const reason=await p.evaluate(()=>{
+    const {target,rest,cells,hits}=reasoningData(),a=hits(target),b=hits(rest);
+    document.querySelectorAll('#reasonCases details').forEach(el=>el.open=true);
+    const refs=[...document.querySelectorAll('#reasonCases a')].map(el=>el.href);
+    return [target.length,rest.length,document.querySelectorAll('#reasonNotes .reasonCase').length,
+      document.querySelectorAll('#reasonResults .reasonCase').length,refs.length,new Set(refs).size,
+      hits(cells).every((r,i)=>r.n===214&&Object.keys(r).every(k=>r[k]===a[i][k]+b[i][k])),
+      document.documentElement.scrollWidth<=innerWidth,!/undefined|NaN|\[object Object\]/.test($('reasonResults').innerText)]
+   });
+   assert.deepEqual(reason,[18,196,18,19,118,118,true,true,true]);
+   await click('#next [data-route="cycle2"]');await p.waitForSelector('#cycleResults');
    await click('#next [data-route="census"]');await p.waitForSelector('#censusResults');
    await click('#next [data-route="followup"]');
    await click('#next [data-route="pilot"]');await p.waitForSelector('#pilotResults');

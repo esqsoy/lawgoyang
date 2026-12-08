@@ -2,6 +2,10 @@
 
 [현재 인계로 돌아가기](../HANDOFF.md) · [현행 기록 원칙](../PRINCIPLES.md#8-기록하는-법)
 
+## 2026년 12월 8일 · 추론 강도 대조 전
+
+[두 번째 전수 대조 직후 인계](https://github.com/esqsoy/lawgoyang/blob/9d38f574c0ab9770a3acd21758d8aee8d5463d18/HANDOFF.md) · [당시 판정 및 지문 검수](https://github.com/esqsoy/lawgoyang/blob/9d38f574c0ab9770a3acd21758d8aee8d5463d18/data/reading/cycle2.json). 선고일과 사건번호에 이어 각 사건의 첫째·둘째 판단을 구별한다. 양쪽 실험에서 공통으로 놓친 18개와 2019다203811의 첫 판단을 구분했다.
+
 ## 2026년 12월 8일 · 두 번째 전수 대조 전
 
 [첫 전수 대조 직후 인계](https://github.com/esqsoy/lawgoyang/blob/af6e333a2aedf09c9046231a4f9e10ef7a72fd30/HANDOFF.md) · [당시 118건의 결과](https://github.com/esqsoy/lawgoyang/blob/af6e333a2aedf09c9046231a4f9e10ef7a72fd30/data/reading/census.json). 네 답안이 모두 놓친 판단 62개 중 두 검수자의 이견이 없는 49개를 추린 경위와 원래의 점수를 보존했다.
