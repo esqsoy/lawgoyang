@@ -374,7 +374,10 @@ def c7(L):
 
 
 def edition(L, cutoff):
-    """기준일 판본에 들어갈 것(설계 §9): 기준일 이전 출제 설문, 그 연결, 그 연결의 판결, 그해 조문. 카드 본문은 넣지 않는다."""
+    """기준일 판본에 들어갈 것(설계 §9): 기준일 이전 출제 설문, 그 연결, 그 연결의 판결, 그해 조문. 카드 본문은 넣지 않는다.
+
+    고른 칸만 담는다. questions.json의 after·later와 화면 자료(data/reading의 페이지)는 담지 않는다.
+    동결본을 만드는 도구도 이 함수를 그대로 쓴다. 그래야 검사 9가 본 것과 동결본이 같다(26.12.09)."""
     year = int(cutoff[:4])
     groups = {g: v for g, v in L.q['groups'].items() if exam_year(g) <= year}
     rows = [(src, r) for src in ('cases', 'lower') for r in L.q[src] if any(g in groups for g in r['targets'])]
@@ -433,7 +436,43 @@ def c9(L, cutoff='2015-12-31'):
         scan(f"rel:{e.get('source') or e.get('later')}", e)
     for src, a in apps:
         scan(f"{src}:{a['card']}:{a['group']}", a.get('reason'))
+
+    # 숫자 없이 뒤의 변화를 알리는 말(26.12.09 재검산: '2011년 당시에는 …'이 숫자 검사를 지나갔다)
+    def hint(where, obj):
+        for t in texts_of(obj):
+            for m in HINT.finditer(t):
+                out.append(F(9, '표시', f'{where}:{m.group(0)}',
+                             f"뒤의 변화를 암시하는 말: …{t[max(0, m.start() - 20):m.end() + 20]}…"))
+    for g, v in groups.items():
+        hint(f'groups:{g}', v)
+    for src, r in rows:
+        hint(f"{src}:{r['no']}", {k: r[k] for k in r if k not in ('targets', 'needle', 'no', 'date', 'serial')})
+    for e in cites + rel:
+        d = L.prec.get(e.get('later') or '')
+        if e.get('role') == '폐기' and d and d['date'] <= cut:
+            continue  # 기준일 전 판결이 앞선 판결을 폐기한 관계는 학습 판본에 들어가도 된다
+        hint(f"rel:{e.get('source') or e.get('later')}", e)
+    for src, a in apps:
+        hint(f"{src}:{a['card']}:{a['group']}", a.get('reason'))
+
+    # 사후 칸(after): 학습 판본에서 빼는 칸이다. 판결 구절에 붙어 있어야 하고, 정말 기준일 뒤 이야기여야 한다.
+    needles = {(r['no'], r['needle']) for s in ('cases', 'lower') for r in L.q[s]}
+    for i, a in enumerate(L.q.get('after') or []):
+        key = f"after:{a.get('no')}:{i}"
+        if (a.get('no'), a.get('needle')) not in needles:
+            out.append(F(9, '막음', key, '사후 칸이 붙을 판결 구절(no, needle)이 cases·lower에 없다'))
+        t = a.get('text') or ''
+        later_no = any((lambda d: d and d['date'] > cut)(L.prec.get(''.join(m.groups()))) or
+                       int(m.group(1)) % 100 + (1900 if int(m.group(1)) % 100 >= 50 else 2000) > year
+                       for m in CASE_NO.finditer(t))
+        later_year = any(int(y) > year for y in re.findall(r'(?<!\d)(20\d\d)(?!\d)', t))
+        if not (later_no or later_year or re.search(r'변경|폐기', t)):
+            out.append(F(9, '표시', key, '사후 칸인데 기준일 뒤 판결·연도·변경 표지가 없다. 학습 판본에 넣어도 되는 글인지 본다'))
     return out
+
+
+HINT = re.compile(r'(?:19|20)\d\d년\s*당시|당시에는|(?<![가-힣])이제(?![가-힣]*까지)|변경(?:했|되|된|하였|한다|하기로)|폐기'
+                  r'|종전\s*(?:판례|법리|입장)')
 
 
 def c10(L):
@@ -593,6 +632,17 @@ def s9(L):
     return 9, '2017다12345'
 
 
+def s9c(L):
+    r = first(r for r in L.q['cases'] if all(exam_year(g) <= 2015 for g in r['targets']) and '당시에는' not in r['scope'])
+    r['scope'] = '2010년 당시에는 ' + r['scope']
+    return 9, f"cases:{r['no']}:2010년 당시"
+
+
+def s9d(L):
+    L.q.setdefault('after', []).append({'no': '2000다69026', 'needle': '없는 구절', 'text': '2021년 판결이 바꾸었다.'})
+    return 9, f"after:2000다69026:{len(L.q['after']) - 1}"
+
+
 def s9b(L):
     r = first(r for r in L.q['cases'] if all(exam_year(g) <= 2015 for g in r['targets']))
     r['date'] = '20160105'
@@ -625,7 +675,7 @@ def s13b(L):
     return 13, f'prec:{no}:홍길동'
 
 
-SEEDS = [s1, s2, s3, s4, s5, s6, s7, s9, s9b, s10, s12, s13, s13b]
+SEEDS = [s1, s2, s3, s4, s5, s6, s7, s9, s9b, s9c, s9d, s10, s12, s13, s13b]
 
 
 def selftest(base):

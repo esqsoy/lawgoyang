@@ -115,12 +115,12 @@ law.go.kr Open API로 오늘 시행 중인 조문을 받는다(시행일 법령 
 ```bash
 python3 -I pipeline/fetch_api.py --history 160862-20151016=548,186   # 옛 시행본 조문 → sources/api/laws/history/
 python3 -I pipeline/fetch_api.py --full 2009다4787 --prec-dir <저장소 밖 폴더>   # 판결 원문은 가린 뒤에 들인다
-python3 -I pipeline/name_sweep.py --candidates 2009다4787           # 이름 후보 → 판정(저장소 밖) → --apply → --stamp
+python3 -I pipeline/name_sweep.py --candidates 2009다4787           # 이름 후보 → 판정(저장소 밖) → --apply → --stamp … --by 벤
 python3 -I pipeline/check_ledgers.py                                 # 카드 장부와 판결 읽기 장부 사이 검사
 python3 -I pipeline/check_ledgers.py --selftest                      # 검사마다 오류를 하나씩 심어 잡는지 본다
 ```
 
-판결 읽기(`data/reading`)는 출제 당시 시행본을 쓴다. 옛 판본은 `history/<mst>-<시행일>.json`에 두고 지금 판본 폴더에는 넣지 않는다. `reading/build.py`·`verify_machine.py`·`update_check.py`가 법령마다 판본 하나만 보기 때문이다. 새로 받은 판결 원문은 `name_sweep.py` 순서로 이름을 가리고 `names_checked`를 단 뒤에 `sources/api/prec/`에 들인다. 판정 기준은 당사자·소외인·증인은 가리고 법관·소송대리인은 두는 것이다. 판결 원문이 늘면 `reading/history.py`가 세는 분기 평가의 앞선 판결 목록도 늘어날 수 있다. 그러니 들이기 전에 `reading/build.py --check`를 돌린다. `check_ledgers.py`는 [장부 합치기 설계](../design/ledger-merge-20261209.md) §4의 검사다. 지금은 읽기만 하고 조립을 막지 않는다. 막음이 하나라도 있으면 끝 코드가 1이다.
+판결 읽기(`data/reading`)는 출제 당시 시행본을 쓴다. 옛 판본은 `history/<mst>-<시행일>.json`에 두고 지금 판본 폴더에는 넣지 않는다. `reading/build.py`·`verify_machine.py`·`update_check.py`가 법령마다 판본 하나만 보기 때문이다. 새로 받은 판결 원문은 `name_sweep.py` 순서로 이름을 가리고 `names_checked`를 단 뒤에 `sources/api/prec/`에 들인다. 판정 기준은 당사자·소외인·증인은 가리고 법관·소송대리인은 두는 것이다. 분기 평가는 26.12.09부터 `data/reading/quarter-sources-20261208.json`에 고정한 원문 목록으로 센다. 그래서 원문을 들여도 평가 글이 멈추지 않는다. 들인 뒤에는 `reading/history.py --new`로 목록 밖에서 새로 보이는 앞선 판결을 본다. `check_ledgers.py`는 [장부 합치기 설계](../design/ledger-merge-20261209.md) §4의 검사다. 26.12.09부터 `reading/build.py`가 2015년 말 기준으로 돌려 켜진 검사의 막음이 있으면 조립을 멈춘다. 표시는 멈추지 않는다. 혼자 돌릴 때도 막음이 하나라도 있으면 끝 코드가 1이다.
 
 ```bash
 python3 -I pipeline/update_check.py                    # 지난 점검(data/updates/last.json)부터 오늘까지

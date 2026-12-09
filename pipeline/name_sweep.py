@@ -8,7 +8,7 @@
   2. 판정 파일(저장소 밖)에 가릴 이름만 적는다: {"no": 사건번호, "name": 이름, "person": 1}
      기준(26.11.30부터): 당사자·소외인·증인·관계인은 가린다. 법관과 소송대리인, 단체·지명은 둔다.
   3. python3 -I pipeline/name_sweep.py --apply <판정 파일>      사람마다 다른 표지(○○○1, ○○○2 …)로 본문과 요지 칸을 가린다
-  4. python3 -I pipeline/name_sweep.py --stamp 사건번호…         훑기를 마친 원문에 names_checked를 단다(가릴 이름이 없어도)
+  4. python3 -I pipeline/name_sweep.py --stamp 사건번호… --by 벤   훑기를 마친 원문에 names_checked를 단다(가릴 이름이 없어도). 팀 이름은 꼭 적는다
 판정 파일에는 실명이 들어가므로 저장소 안 경로는 받지 않는다.
 """
 import argparse
@@ -107,8 +107,11 @@ def main():
     ap.add_argument('--candidates', nargs='+', metavar='사건번호')
     ap.add_argument('--apply', metavar='판정 파일')
     ap.add_argument('--stamp', nargs='+', metavar='사건번호')
-    ap.add_argument('--by', default='가이 팀', help='표시에 적을 팀(가이 팀, 벤)')
+    # 기본값을 두지 않는다. 26.12.09 벤이 기본값 그대로 찍어 벤의 판정에 '가이 팀'이 남았다.
+    ap.add_argument('--by', choices=['가이 팀', '벤'], help='표시에 적을 팀. --stamp에는 꼭 적는다')
     a = ap.parse_args()
+    if a.stamp and not a.by:
+        ap.error('--stamp에는 --by(가이 팀 또는 벤)를 적는다')
     if a.candidates:
         candidates(a.candidates)
     if a.apply:
