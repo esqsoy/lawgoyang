@@ -56,7 +56,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
     for(const g of groups){chosen=g;mode='exam';render();$('examCheck').click();exercised+=$('paper').querySelectorAll('.standard').length}
     return {problems,count:all.length,exercised};
    });
-   assert.deepEqual(report,{problems:[],count:284,exercised:85});assert.deepEqual(errors,[]);
+   assert.deepEqual(report,{problems:[],count:284,exercised:87});assert.deepEqual(errors,[]);
    console.log(width,report);await page.close();
   }
  }finally{await browser.close()}

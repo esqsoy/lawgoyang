@@ -52,7 +52,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
     assert.ok((await p.innerText('#page')).includes(term));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.equal(await p.locator('#page .event a').count(),{rent:2,delay:3,shop:4,benefit:0,tenant:3,permit:5,wages:6}[key]);
     await p.check('#every');
-    assert.equal(await p.locator('.annotated span.active').count(),{rent:10,delay:7,shop:14,benefit:7,tenant:20,wages:21,permit:48}[key]);
+    assert.equal(await p.locator('.annotated span.active').count(),{rent:10,delay:8,shop:14,benefit:7,tenant:20,wages:21,permit:48}[key]);
     await p.locator('.annotated sup a').first().click();await p.reload();
     assert.ok(await p.locator('.notes li:target').count());
     await p.click('.notes li:target a[href^="#"]');
@@ -148,15 +148,16 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    await p.fill('#q-183411',' ');assert.ok(await p.isDisabled('#review-183411'));
    await click('#next button:last-child');assert.match(await p.innerText('#routeText'),/2002다52657/);
    const qreport=await p.evaluate(()=>{
-    let n=0,bad=[];
+    let n=0,added=0,bad=[];
     for(const [i,q] of BOOK.quarters.entries()){
      $('routeList').selectedIndex=i;$('routeList').dispatchEvent(new Event('change'));
      n+=$('routeText').querySelectorAll('[data-card]').length;
+     added+=$('routeText').querySelectorAll('.supplement a').length;
      if($('routeText').querySelectorAll('textarea').length!==q.items.length||$('routeText').querySelectorAll('select').length!==q.items.length)bad.push(q.key);
      if(document.documentElement.scrollWidth>innerWidth||/원문 미확보|undefined/.test($('routeText').innerText))bad.push(q.key)
     }
-    return [n,bad]
-   });assert.deepEqual(qreport,[79,[]]);
+    return [n,added,bad]
+   });assert.deepEqual(qreport,[79,5,[]]);
    await p.goto(url+'#quarters/2016Q4');await p.waitForSelector('#q-183674');await p.reload();
    assert.match(await p.innerText('#routeText'),/차임/);
    assert.equal(await p.locator('#yearReview [data-paper]').count(),0);
@@ -174,6 +175,9 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
    assert.equal(await p.locator('#page blockquote').count(),2);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await click('#next [data-group]');assert.equal(await p.locator('#paper textarea').count(),9);
+   await click('#examCheck');
+   assert.equal(await p.locator('#paper .notice').filter({hasText:'2015년 이후 대조'}).count(),5);
+   assert.match(await p.innerText('footer'),/기출 출처: 법원행정처/);
    await click('#page [data-route="standing"]');await click('#next [data-route="tenant"]');
    await click('#next [data-route="registration"]');
    await p.reload();assert.equal(await p.inputValue('#studyNote'),'');
@@ -192,7 +196,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
      panel.querySelectorAll('[data-group]').forEach(b=>groupsSeen.add(b.dataset.group))
     }
     return [BOOK.changes.length,groupsSeen.size,bad]
-   });assert.deepEqual(results,[23,24,[]]);
+   });assert.deepEqual(results,[23,25,[]]);
    await click('#routeText [data-group]');await click('#examCheck');assert.ok(await p.locator('#appendix .changeNote').count());
    await route('pairs');
    assert.equal(await p.locator('#routeList option').count(),6);
@@ -232,8 +236,8 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../..
     return {overflow,invalid,nodes,refs,comparisons,checks,changes,cited:chronological.length};
    });
    console.log(width,report);assert.deepEqual(errors,[]);assert.deepEqual(report.invalid,[]);assert.deepEqual(report.overflow,[]);
-   assert.equal(report.nodes,445);assert.equal(report.comparisons,250);assert.equal(report.checks,85);
-   assert.equal(report.cited,32);assert.equal(report.changes,23);await p.close();
+   assert.equal(report.nodes,446);assert.equal(report.refs,301);assert.equal(report.comparisons,250);assert.equal(report.checks,87);
+   assert.equal(report.cited,32);assert.equal(report.changes,24);await p.close();
   }
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

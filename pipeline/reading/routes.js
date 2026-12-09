@@ -102,7 +102,7 @@ function depositPage(){
  <p class="notice">${esc(rows[0].appeal)}</p>
  <h3>설문에 맞춰 쓴 답안</h3><div class="prose">${d.model.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
  <p class="caption">${esc(d.caution)}</p><h2>판결 이유에서 확인할 대목</h2>
- ${rows.map((r,i)=>`<section class="routeStep"><b>${i+1}. 판단 ${r.targets[d.group].join(' · ')}</b><p>${esc(r.scope)}</p><p class="caption">원문에서 찾기　“${esc(r.needle)}”</p></section>`).join('')}
+ ${rows.map((r,i)=>`<section class="routeStep"><b>${i+1}. 판단 ${r.targets[d.group].join(' · ')}</b><p>${esc(r.scope)}</p>${afterNote(r)}<p class="caption">원문에서 찾기　“${esc(r.needle)}”</p></section>`).join('')}
  ${source(d.no,'부산고등법원 판결 전문',d.serial)}`;
  emphasize();
  const note=$('depositNote');note.value=get('deposit-note');note.oninput=()=>put('deposit-note',note.value);
@@ -232,12 +232,13 @@ function quarterPage(){
    ${r.old.length?'<p>2015년 말까지 선고된 판결<br>'+links(r.old)+'</p>':''}
    ${extra.length?'<p>원문을 따로 찾아 대조한 선례<br>'+links(extra)+'</p>':''}
    ${r.new.length?'<p>2016년부터 직전 분기까지 추가된 판결<br>'+links(r.new)+'</p>':''}
-   ${!r.old.length&&!r.new.length?'<p class="caption">보유한 자료 중 앞선 분기까지의 사건번호가 본문에서 확인되지 않았다.</p>':''}
+   ${!r.old.length&&!r.new.length?'<p class="caption">12월 8일 조사 자료 중 앞선 분기까지의 사건번호가 본문에서 확인되지 않았다.</p>':''}
    ${d?`<h3><label for="q-${r.serial}">${esc(d.question)}</label></h3><textarea id="q-${r.serial}" rows="4" placeholder="결론을 가르는 사실과 그 이유"></textarea><small>이 브라우저에만 저장돼.</small><h3>대법원의 판단과 주문</h3><p class="prose">${esc(d.decision)}</p><p class="standard">${esc(d.limits)}</p>
    <label class="grade">내 답과 대조<select id="review-${r.serial}"><option value="">검토 전</option><option value="again">결론부터 다시 보기</option><option value="decision">결론만 일치</option><option value="reason">이유까지 일치</option></select></label>`:''}
+   ${d?.supplement?`<aside class="notice supplement"><b>조사 뒤에 확인한 선례</b> · ${links([d.supplement.no])}<p>${esc(d.supplement.note)}</p></aside>`:''}
    ${button(r.card,'이 사건의 판례문언 읽기')}</section>`
   }).join(''):'<p>이 분기에 선고된 판결이 현재 카드에 없어. 다음 분기로 넘어가면 돼.</p>')+
-  `<p class="caption">보유 판결의 사건번호를 본문에서 찾은 결과야. 2015년 말까지 선고된 판결이 등장한 사건은 ${count(r=>r.old.length)}건이고, 직전 분기까지 넓히면 총 ${count(r=>r.old.length||r.new.length)}건이야. 별도로 찾은 선례는 이 수치에서 뺐어. 번호만으로는 판례를 따랐는지 알 수 없어. ${count(r=>r.note)}건은 이유와 주문까지 대조했어. 독립 평가와 기준 도달 시점은 아직 측정하지 않았어.</p>`;
+  `<p class="caption">2026년 12월 8일 조사에 쓴 원문 468건을 기준으로 센 결과야. 이후 확인한 판결은 아래 수치에서 제외했어. 2015년 말까지 선고된 판결이 등장한 사건은 ${count(r=>r.old.length)}건이고, 직전 분기까지 넓히면 총 ${count(r=>r.old.length||r.new.length)}건이야. 별도로 찾은 선례는 이 수치에서 뺐어. 번호만으로는 판례를 따랐는지 알 수 없어. ${count(r=>r.note)}건은 이유와 주문까지 대조했어. 독립 평가와 기준 도달 시점은 아직 측정하지 않았어.</p>`;
   const year=row.key.slice(0,4);
   $('routeText').insertAdjacentHTML('beforeend','<div id="yearReview"></div>');
   const tally=()=>{$('yearReview').innerHTML=yearReview(year)};

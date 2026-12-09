@@ -240,12 +240,16 @@ function startView(view,remember=true){
  if(remember&&location.hash!=='#'+view)location.hash=view;
  render();window.scrollTo(0,0)
 }
+function afterNote(r){
+ const note=material.after.find(n=>n.no===r.no&&n.needle===r.needle);
+ return note?`<p class="notice"><b>2015년 이후 대조</b> ${esc(note.text)}</p>`:'';
+}
 function references(g,node){
  const y=g.split('-')[1],list=material.cases.filter(r=>r.targets[g]?.includes(node.key));
  const readings=list.map(r=>{
   const year=r.date.slice(0,4);
   const edges=material.citations.filter(x=>x.later===r.no&&x.needle===r.needle);
-  return `<section class="routeStep">${source(r.no,lawDate(r.date)+' '+r.no,r.serial)} <small>${year<y?'이전 연도 선고':year===y?'같은 해 선고 · 시험일 대조 필요':'후행판결 · 사후 대조'}</small><p>${esc(r.scope)}</p><p class="caption">원문에서 찾기　“${esc(r.needle)}”</p>${edges.map(e=>{const t=material.cases.find(x=>x.no===e.earlier);return `<p><b>${esc(e.role)}</b> · ${source(t.no,t.no,t.serial)}　${esc(e.note)}</p>`}).join('')}</section>`
+  return `<section class="routeStep">${source(r.no,lawDate(r.date)+' '+r.no,r.serial)} <small>${year<y?'이전 연도 선고':year===y?'같은 해 선고 · 시험일 대조 필요':'후행판결 · 사후 대조'}</small><p>${esc(r.scope)}</p>${afterNote(r)}<p class="caption">원문에서 찾기　“${esc(r.needle)}”</p>${edges.map(e=>{const t=material.cases.find(x=>x.no===e.earlier);return `<p><b>${esc(e.role)}</b> · ${source(t.no,t.no,t.serial)}　${esc(e.note)}</p>`}).join('')}</section>`
  }).join('');
  const lower=material.lower.filter(r=>r.targets[g]?.includes(node.key));
  if(lower.length)return readings+lower.map(r=> '<div class="routeStep"><b>하급심 대조</b> · '+source(r.no,r.court+' '+r.no,r.serial)+'<p>'+esc(r.scope)+'</p><p class="caption">대법원 판결과 별도로 대조한 자료야. 실제 출제 경위는 확인되지 않았어.</p><button class="inline" data-route="deposit">사건의 전말과 기출 답안</button></div>').join('');

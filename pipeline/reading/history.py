@@ -30,8 +30,13 @@ def questions(cards):
     return grouped
 
 
-def audit():
+def audit(*, current=False):
     docs = {p.stem:json.loads(p.read_text()) for p in sorted((ROOT/'sources/api/prec').glob('*.json'))}
+    if not current:
+        scope = json.loads((ROOT/'data/reading/quarter-sources-20261208.json').read_text())['cases']
+        if len(scope)!=len(set(scope)) or set(scope)-docs.keys():
+            raise ValueError('분기 조사 원문 누락·중복 확인 필요')
+        docs = {n:docs[n] for n in scope}
     cards = [json.loads(p.read_text()) for p in sorted((ROOT/'data/precedents').glob('*.json'))]
     nos = {c['case']['no'] for c in cards}
     # 필요한 사건번호의 완전 일치만 센다. 인용 방향, 다수의견 채택 여부는 별도 검토한다.
@@ -101,6 +106,15 @@ def render():
 
 
 if __name__=='__main__':
+    if sys.argv[1:]==['--new']:
+        def refs(current):
+            periods, _, _ = audit(current=current)
+            return {n:set(old+new) for rows in periods.values() for n,old,new in rows}
+        baseline = refs(False)
+        for no, numbers_now in sorted(refs(True).items()):
+            for ref in sorted(numbers_now - baseline[no]):
+                print(no, ref, '기준 목록 밖')
+        sys.exit(0)
     result = render()
     if sys.argv[1:]==['--write']:
         DOC.write_text(result)

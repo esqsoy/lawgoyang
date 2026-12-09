@@ -36,6 +36,11 @@ def check(data, apps):
             for k in keys:
                 require((g,k) in labels,(n,g,k))
                 targets.add((n,g,k))
+    annotated = set()
+    for note in data['after']:
+        key = (note['no'],note['needle'])
+        require(key in phrases and key not in annotated and note['text'].strip(),key)
+        annotated.add(key)
     for a in apps:
         g,k=a['group'],a['key']
         require(a['label']==labels[g,k] and (a['card'].split('#')[0],g,k) in targets,a['card'])

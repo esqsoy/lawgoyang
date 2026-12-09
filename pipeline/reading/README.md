@@ -38,3 +38,8 @@ node pipeline/tests/reading_routes.cjs
 ~~~
 
 브라우저 검사는 Playwright와 Chrome이 필요하다. 마지막 명령에 배포용 HTML 파일 경로를 추가하면 같은 과제를 그 파일로 다시 검사한다. 검수 질문은 [인계서](../../HANDOFF.md)에서 확인한다. 카드나 색인이 바뀌면 reading_links.py --write로 대조 목록을 갱신하고 변경 전후 차이를 본다. 로컬 자료가 있으면 local/pipeline/team.py --check와 local/pipeline/review.py도 실행한다.
+
+## 12월 9일 이후 재검사
+
+- 조립은 check_ledgers.py의 활성 검사에서 막음이 있으면 중단한다. 표시까지 보려면 `python3 -I pipeline/check_ledgers.py --all`을 쓴다. 학습용 추출에서는 questions.json의 after와 later를 제외한다. 열람본은 after를 해당 판시 바로 아래에 표시한다.
+- `python3 -I pipeline/reading/history.py --check`는 quarter-sources-20261208.json에 든 당시 원문을 기준으로 한다. `--new`는 당시 목록 밖의 선행판결을 전부 보인다. 인용한 의견과 이유를 확인한 뒤 해당 분기 파일의 supplement에 no, anchor, note를 넣는다. 사후 대조는 refs의 역사적 집계와 구분한다.

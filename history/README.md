@@ -2,6 +2,10 @@
 
 [현재 인계로 돌아가기](../HANDOFF.md) · [현행 기록 원칙](../PRINCIPLES.md#8-기록하는-법)
 
+## 2026년 12월 9일 · 교차검산 반영 전
+
+[가이 팀의 인계 전문](https://github.com/esqsoy/lawgoyang/blob/92d8970a17276f75c1d2bea6cd0385a142167c0c/HANDOFF.md) · [당시 열람본](https://github.com/esqsoy/lawgoyang/blob/92d8970a17276f75c1d2bea6cd0385a142167c0c/index.html) · [반영 범위와 남은 판단](../design/ben-merge-20261209.md)
+
 ## 2026년 12월 8일 · 추론 강도 대조 전
 
 [두 번째 전수 대조 직후 인계](https://github.com/esqsoy/lawgoyang/blob/9d38f574c0ab9770a3acd21758d8aee8d5463d18/HANDOFF.md) · [당시 판정 및 지문 검수](https://github.com/esqsoy/lawgoyang/blob/9d38f574c0ab9770a3acd21758d8aee8d5463d18/data/reading/cycle2.json). 선고일과 사건번호에 이어 각 사건의 첫째·둘째 판단을 구별한다. 양쪽 실험에서 공통으로 놓친 18개와 2019다203811의 첫 판단을 구분했다.

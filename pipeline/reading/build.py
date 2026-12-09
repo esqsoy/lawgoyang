@@ -8,6 +8,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
 import reading_links as links
 import check_lineage
+import check_ledgers
 sys.path.insert(0,str(HERE))
 import history
 import question_check
@@ -37,6 +38,9 @@ def paragraph(p):
 
 
 def assemble():
+    blocks = [x for x in check_ledgers.run(check_ledgers.Ledger(), cutoff='2015-12-31')
+              if x.level=='막음']
+    require(not blocks, ('장부 사이 검사', blocks))
     cards, laws, articles, sources = {}, {}, {}, {}
     originals = files('precedents')
     needed = {a['law'] for c in originals for a in c['articles']}
@@ -165,6 +169,14 @@ def assemble():
                     require(all(note[k].strip() for k in ('title','prior','question','decision','limits')),no)
                     require(set(note['refs'])<=history.numbers(doc['body']+chr(10)+doc['refs_cases']),no)
                     require(note['refs']==old+new+(['2002다52657'] if no=='2016다211309' else []),no)
+                if note.get('supplement'):
+                    extra = note['supplement']
+                    n = extra['no']
+                    before = links.case_document(n)
+                    require(n not in note['refs'] and n in history.numbers(doc['body'])
+                            and extra['anchor'] in doc['body'] and extra['note'].strip()
+                            and history.quarter(before['date'])<key and before['court']=='대법원', no)
+                    sources[n] = before['serial']
                 for n in old+new:
                     before = links.case_document(n)
                     require(history.quarter(before['date'])<key and (n in old)==(before['date']<'20160101'),n)
