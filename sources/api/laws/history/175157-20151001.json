@@ -1,0 +1,20 @@
+{
+ "law": "소송촉진 등에 관한 특례법 제3조제1항 본문의 법정이율에 관한 규정",
+ "mst": "175157",
+ "efYd": "20151001",
+ "header": "[시행 2015. 10. 1.] [대통령령 제26553호, 2015. 9. 25., 전부개정]",
+ "fetched": "2026-12-09",
+ "source": "law.go.kr Open API (DRF lawService target=eflaw, MST·efYd, JSON)",
+ "articles": {
+  "0": {
+   "title": "",
+   "paras": [
+    {
+     "no": null,
+     "text": "「소송촉진 등에 관한 특례법」 제3조제1항 본문에 따른 법정이율은 연 100분의 15로 한다."
+    }
+   ],
+   "notes": []
+  }
+ }
+}

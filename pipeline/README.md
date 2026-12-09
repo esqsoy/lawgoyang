@@ -113,6 +113,16 @@ python3 -I pipeline/fetch_api.py --compare sources/web/laws --cache <같은 폴�
 law.go.kr Open API로 오늘 시행 중인 조문을 받는다(시행일 법령 `target=eflaw`. 그냥 '현행'은 시행 전 조항이 섞여 온다, PRINCIPLES 2). 키(OC)는 저장소에 두지 않고 `LAW_OC` 환경변수나 `~/.config/lawgoyang/oc`에서 읽는다. 키는 맥미니 IP로 등록했다. 법령 전체 응답은 cache(기본 `~/.cache/lawgoyang-api`)에 두고, `sources/api/laws/`에는 원장 조문과 세트 카드가 인용한 조문을 웹 임시본과 같은 꼴로 쓴다(같은 판·같은 글이면 처음 받은 날을 그대로 둔다). `index.json`의 `pending`은 공포됐지만 시행 전인 개정판의 [시행일, 공포번호, 법령일련번호]다(시행예정 판은 일련번호+시행일로만 받힌다). `--show`는 조문 하나를 바로 보여 주고, `--compare`는 웹 임시본과 글자 단위로 대조한다. `--case 2019다12345 …`는 판결(대법원)·결정(헌재) 원문의 판시사항·요지·참조조문·주문을 보여 준다. 세트의 바탕 판결과 카드 판결은 여기서 확인한 것만 적는다.
 
 ```bash
+python3 -I pipeline/fetch_api.py --history 160862-20151016=548,186   # 옛 시행본 조문 → sources/api/laws/history/
+python3 -I pipeline/fetch_api.py --full 2009다4787 --prec-dir <저장소 밖 폴더>   # 판결 원문은 가린 뒤에 들인다
+python3 -I pipeline/name_sweep.py --candidates 2009다4787           # 이름 후보 → 판정(저장소 밖) → --apply → --stamp
+python3 -I pipeline/check_ledgers.py                                 # 카드 장부와 판결 읽기 장부 사이 검사
+python3 -I pipeline/check_ledgers.py --selftest                      # 검사마다 오류를 하나씩 심어 잡는지 본다
+```
+
+판결 읽기(`data/reading`)는 출제 당시 시행본을 쓴다. 옛 판본은 `history/<mst>-<시행일>.json`에 두고 지금 판본 폴더에는 넣지 않는다. `reading/build.py`·`verify_machine.py`·`update_check.py`가 법령마다 판본 하나만 보기 때문이다. 새로 받은 판결 원문은 `name_sweep.py` 순서로 이름을 가리고 `names_checked`를 단 뒤에 `sources/api/prec/`에 들인다. 판정 기준은 당사자·소외인·증인은 가리고 법관·소송대리인은 두는 것이다. 판결 원문이 늘면 `reading/history.py`가 세는 분기 평가의 앞선 판결 목록도 늘어날 수 있다. 그러니 들이기 전에 `reading/build.py --check`를 돌린다. `check_ledgers.py`는 [장부 합치기 설계](../design/ledger-merge-20261209.md) §4의 검사다. 지금은 읽기만 하고 조립을 막지 않는다. 막음이 하나라도 있으면 끝 코드가 1이다.
+
+```bash
 python3 -I pipeline/update_check.py                    # 지난 점검(data/updates/last.json)부터 오늘까지
 python3 -I pipeline/update_check.py --since 20260101   # 시작일을 정해서
 ```

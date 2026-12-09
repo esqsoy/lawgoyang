@@ -1,0 +1,20 @@
+{
+ "law": "민사소송법",
+ "mst": "73176",
+ "efYd": "20060701",
+ "header": "[시행 2006. 7. 1.] [법률 제07849호, 2006. 2. 21., 타법개정]",
+ "fetched": "2026-12-09",
+ "source": "law.go.kr Open API (DRF lawService target=eflaw, MST·efYd, JSON)",
+ "articles": {
+  "474": {
+   "title": "지급명령의 효력",
+   "paras": [
+    {
+     "no": null,
+     "text": "지급명령에 대하여 이의신청이 없거나, 이의신청을 취하하거나, 각하결정이 확정된 때에는 지급명령은 확정판결과 같은 효력이 있다."
+    }
+   ],
+   "notes": []
+  }
+ }
+}

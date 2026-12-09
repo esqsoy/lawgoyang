@@ -7,6 +7,10 @@
     법령 전체 응답(JSON)은 cache에 두고, outdir에는 원장 조문만 웹 임시본과 같은 꼴로 쓴다(index.json 포함).
   python3 -I pipeline/fetch_api.py --compare sources/web/laws --cache <같은 폴더>
     웹 임시본의 조문마다 API 글과 제목·항·호·목을 글자 단위로 대조한다(HANDOFF: 키가 오면 웹 임시본과 대조).
+  python3 -I pipeline/fetch_api.py --history 160862-20151016=548,186 67271-20060401=162
+    옛 시행본(법령일련번호 MST와 시행일)의 조문만 sources/api/laws/history/<mst>-<시행일>.json에 쓴다.
+    조 대신 '*'를 주면 그 판본의 조문을 모두 쓴다. 지금 판본 폴더(sources/api/laws/)에는 넣지 않는다:
+    reading/build.py, verify_machine.py, update_check.py는 법령마다 판본 하나만 본다(26.12.09 가이).
 
 키(OC)는 저장소에 두지 않는다. 환경변수 LAW_OC 또는 ~/.config/lawgoyang/oc 에서 읽는다.
 조문 꼴: {title, paras:[{no, text, ho:[{no, text, mok:[{no, text}]}]}], notes}. 항 번호는 숫자(①→1), 항이 없으면 no=None.
@@ -20,7 +24,8 @@ TODAY = datetime.date.today().isoformat()
 CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'
 NOTE = re.compile(r'\s*(?:<(?:개정|신설|전문개정|본조신설|제목개정|타법개정)[^>]*>|\[(?:개정|신설|전문개정|본조신설|제목개정|타법개정|시행일|종전|제\d+조)[^\]]*\])\s*')
 ALIAS = {'헌법': '대한민국헌법'}  # 원장 이름 → law.go.kr 정식 이름
-HEAD = re.compile(r'^제(\d+)조(?:의(\d+))?(?:\(([^)]*)\))?\s*')
+# 옛 판본은 '제231조 (전부명령의 효과)'처럼 조 번호와 괄호 사이를 띄운다(26.12.09 옛 시행본을 받다가 찾음).
+HEAD = re.compile(r'^제(\d+)조(?:의(\d+))?\s*(?:\(([^)]*)\))?\s*')
 
 
 def oc():
@@ -126,9 +131,10 @@ def fetch_prec_full(no):
     판시사항·판결요지는 따로 headnote 칸에 출처와 함께 둔다(PRINCIPLES 4, 26.11.28). 받은 뒤 `python3 -I pipeline/verify_machine.py --headnotes`를 돌린다."""
     tgt = 'detc' if '헌' in no else 'prec'
     root, key, sid = {'prec': ('PrecSearch', 'prec', '판례일련번호'), 'detc': ('DetcSearch', 'Detc', '헌재결정례일련번호')}[tgt]
-    same = lambda x: re.sub(r'\s+', '', x.get('사건번호', '')) == no
+    # 병합 사건(2009다7212,7229)은 검색 목록에 첫 번호만 나오고 본문 응답에는 둘 다 나온다(26.12.09).
+    same = lambda x: re.sub(r'\s+', '', x.get('사건번호', '')) in (no, no.split(',')[0])
     found = []
-    for params in ([{'nb': no}] if tgt == 'prec' else []) + [{'query': no, 'display': 100}]:
+    for params in ([{'nb': no.split(',')[0]}] if tgt == 'prec' else []) + [{'query': no.split(',')[0], 'display': 100}]:
         found = [x for x in as_list(call('lawSearch.do', {'target': tgt, 'type': 'JSON', 'display': 20, **params}).get(root, {}).get(key)) if same(x)]
         if found:
             break
@@ -198,8 +204,10 @@ def shape_law(d):
     law = d['법령']
     info = law['기본정보']
     arts = {}
-    for u in as_list(law.get('조문', {}).get('조문단위')):
-        if u.get('조문여부') != '조문':
+    units = as_list(law.get('조문', {}).get('조문단위'))
+    whole = not any(u.get('조문여부') == '조문' for u in units)  # 조 없이 본문 한 줄인 규정은 '전문' 단위 하나로 온다
+    for u in units:
+        if u.get('조문여부') != '조문' and not (whole and u.get('조문번호') == '0'):
             continue
         key = u['조문번호'] + (f"의{u['조문가지번호']}" if u.get('조문가지번호') else '')
         arts[key] = shape_unit(u)
@@ -249,6 +257,7 @@ def main():
     ap.add_argument('--body', action='store_true', help='--prec-search를 처음부터 본문 검색으로')
     ap.add_argument('--until', metavar='YYYYMMDD', help='--prec-search 결과에서 이 날짜 뒤에 선고된 판결·결정을 숨긴다(맞히기 구간 보호): --until 20231231')
     ap.add_argument('--full', nargs='+', metavar='사건번호', help='판결 원문(판례내용)을 받아 sources/api/prec/<번호>.json에 둔다. 판시사항·요지 등 전체 응답은 --cache에만 둔다: --full 2009다4787')
+    ap.add_argument('--history', nargs='+', metavar='MST-시행일=조,조', help="옛 시행본의 조문을 sources/api/laws/history/에 쓴다: --history 160862-20151016=548,186 ('*'는 전부)")
     ap.add_argument('--force-full', action='store_true', help='--full이 이름을 가린(redacted) 본문도 덮어쓴다')
     ap.add_argument('--prec-dir', default=str(Path(__file__).resolve().parent.parent / 'sources' / 'api' / 'prec'))
     ap.add_argument('--case', nargs='+', metavar='사건번호', help='판결·결정을 사건번호로 찾아 판시사항·요지·참조조문·주문을 보여 준다: --case 2023다240299 2017헌가16')
@@ -302,6 +311,31 @@ def main():
             print(f"== {'판례' if tgt == 'prec' else '헌재'} '{q}' {how} 검색 {len(xs)}건(50건까지)")
             for x in xs[:20]:
                 print(f"{x.get('사건번호')} {x.get('법원명') or ('헌법재판소' if tgt == 'detc' else (x.get('데이터출처명') or '법원명 없음'))} {x.get('선고일자') or x.get('종국일자') or ''} {x.get('판결유형') or ''} {(x.get('사건명') or '')[:80]}")
+        return
+
+    if a.history:
+        outdir = Path(__file__).resolve().parent.parent / 'sources' / 'api' / 'laws' / 'history'
+        outdir.mkdir(parents=True, exist_ok=True)
+        for spec in a.history:
+            m = re.fullmatch(r'(\d+)-(\d{8})=(.+)', spec)
+            if not m:
+                sys.exit(f'꼴이 틀렸다: {spec} (MST-시행일=조,조)')
+            mst, ef, jos = m.group(1), m.group(2), m.group(3).split(',')
+            doc = shape_law(fetch_full({'id': mst, 'mst': mst, 'ef': ef, 'by_mst': True}, a.cache))
+            if doc['efYd'] != ef:
+                sys.exit(f'{spec}: 응답 시행일이 {doc["efYd"]}이다')
+            got = dict(doc['articles']) if jos == ['*'] else {j: doc['articles'].get(j) for j in jos}
+            miss = [j for j, v in got.items() if not v]
+            if miss:
+                sys.exit(f'{spec}: 조문이 응답에 없다 {miss}')
+            p = outdir / f'{mst}-{ef}.json'
+            if p.exists():  # 앞서 받은 조문은 두고 더한다
+                got = {**json.loads(p.read_text(encoding='utf-8'))['articles'], **got}
+            out = {'law': doc['law'], 'mst': mst, 'efYd': ef, 'header': doc['header'], 'fetched': TODAY,
+                   'source': 'law.go.kr Open API (DRF lawService target=eflaw, MST·efYd, JSON)',
+                   'articles': dict(sorted(got.items(), key=lambda kv: split_jo(kv[0])))}
+            p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+            print(f"== {doc['law']} {mst}-{ef}: 조문 {len(out['articles'])} → {p.name}")
         return
 
     if a.full:

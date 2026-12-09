@@ -1,0 +1,22 @@
+{
+ "law": "상법",
+ "mst": "61157",
+ "efYd": "20020701",
+ "header": "[시행 2002. 7. 1.] [법률 제06545호, 2001. 12. 29., 일부개정]",
+ "fetched": "2026-12-09",
+ "source": "law.go.kr Open API (DRF lawService target=eflaw, MST·efYd, JSON)",
+ "articles": {
+  "54": {
+   "title": "상사법정이율",
+   "paras": [
+    {
+     "no": null,
+     "text": "상행위로 인한 채무의 법정이율은 연6분으로 한다."
+    }
+   ],
+   "notes": [
+    "<개정 1962.12.12>"
+   ]
+  }
+ }
+}
